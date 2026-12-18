@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fafaf7">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="按《考前那一页》48 页编排的 408 互动图解。数据结构、计算机组成原理、操作系统、计算机网络，附可调演示与自测。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2303584c'/%3E%3Cpath d='M8 12L20 6L32 12V27L20 34L8 27ZM8 12L20 19L32 12M20 19V34' stroke='%23e2fab1' fill='none' stroke-width='2.7'/%3E%3C/svg%3E">
+<title>考前那一页 · 408 图解笔记</title>
+<style>/* Base and shell */
+:root{color-scheme:light;--paper:#fff;--canvas:#f5f7f6;--side:#f7f9f8;--text:#152827;--body:#314746;--muted:#607371;--line:#dfe7e4;--softline:#ebefed;--brand:#075e50;--soft:#e1f3eb;--good:#0c7553;--rightbg:#e9f7ef;--bad:#a83933;--wrong:#fff1ec;--mustard:#935312;--warm:#fff7e9;--lime:#dbf595;--a:#096c59;--light:#e7f5ee;--deep:#095345;--mid:#8ecbb6;--stage:#f5faf7;--dotted:#d6e7df;--shadow:0 8px 26px #18382e0c;--h:68px;--sd:264px;--rail:208px;--scale:1;--face:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono","Noto Sans Mono CJK SC",monospace}
+:root[data-theme=dark]{color-scheme:dark;--paper:#141e20;--canvas:#101819;--side:#111a1c;--text:#edf5f2;--body:#d0dfdb;--muted:#a4b7b5;--line:#334447;--softline:#26373a;--brand:#91e3c7;--soft:#21423a;--good:#88ddbb;--rightbg:#1a3c31;--bad:#ffb5a4;--wrong:#442825;--warm:#3e3221;--mustard:#f6cc8d;--shadow:none}
+[data-sub="0"]{--a:#086d59;--deep:#075646;--light:#e3f4eb;--mid:#88c5ad;--stage:#f5faf7;--dotted:#d3e6dc}
+[data-sub="1"]{--a:#5854aa;--deep:#454286;--light:#eeecfc;--mid:#b6afe4;--stage:#f8f8fd;--dotted:#dedef2}
+[data-sub="2"]{--a:#9e501f;--deep:#82451f;--light:#fdf0df;--mid:#e4b17c;--stage:#fefaf4;--dotted:#eedfca}
+[data-sub="3"]{--a:#126795;--deep:#135178;--light:#e2f3fc;--mid:#8bc6e0;--stage:#f5fafc;--dotted:#d1e4ef}
+[data-theme=dark] [data-sub="0"]{--a:#83dfbf;--deep:#b2f6da;--light:#1c4038;--mid:#508f7f;--stage:#162926;--dotted:#28443d}
+[data-theme=dark] [data-sub="1"]{--a:#c0baff;--deep:#d8d4ff;--light:#333050;--mid:#7874b0;--stage:#212133;--dotted:#383552}
+[data-theme=dark] [data-sub="2"]{--a:#ffbc88;--deep:#ffdbb2;--light:#462e20;--mid:#996a43;--stage:#2b231e;--dotted:#46382e}
+[data-theme=dark] [data-sub="3"]{--a:#8bd4ff;--deep:#bde5ff;--light:#18394a;--mid:#487b9c;--stage:#152835;--dotted:#273f51}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:var(--paper);font:15px/1.65 var(--face);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+[hidden]{display:none!important}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit;color:inherit;min-width:0}button{cursor:pointer;padding:0;border:0;background:none;line-height:1.45}button:disabled{cursor:default;opacity:.46}button,a,summary,[role=button],input,select,textarea{touch-action:manipulation;-webkit-tap-highlight-color:transparent}button,a{transition:background .15s,color .15s,border-color .15s}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+svg{vertical-align:middle}.ic{flex-shrink:0;display:inline-block}button .ic,a .ic{pointer-events:none}::selection{background:var(--mid);color:var(--text)}
+h1,h2,h3,h4,p,figure,pre,blockquote{margin:0}h1,h2,h3,h4{line-height:1.42;letter-spacing:-.025em;text-wrap:pretty}b,strong,h1,h2,h3{font-weight:700}small{font-size:12px}em{font-style:normal}sub,sup{line-height:0;font-size:.75em}kbd{font:12px/19px var(--mono);border:1px solid var(--line);min-width:20px;border-radius:4px;background:var(--paper);color:var(--muted)}
+input,select,textarea{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:8px 10px;max-width:100%}
+input[type=range]{padding:0;accent-color:var(--a);height:27px;cursor:pointer;border:none;background:transparent;min-width:0;margin:0;width:100%}
+.skip{position:fixed;top:0;left:20px;padding:10px 24px;background:var(--paper);z-index:500;transform:translateY(-150%)}.skip:focus{transform:none}
+#header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:var(--paper)}
+.topbar{height:var(--h);display:flex;align-items:center;gap:22px;max-width:1560px;margin:auto;padding:0 30px}
+.brand,.topnav,.topnav a,.toptools,.searchbtn,.iconbtn,.plainbtn,.btn,.row,.eyebrow,.eyeline,.heroactions,.labname,.qtitle,.qtitle h2,.legend,.legend span,.labhead,.tip>div,.panelfoot,.panelhead,.setrow,.atlas-title,.explore,.toc a,.p-link,.subhead,.progresshead,.sidefoot,.qhead,.pager a,.related a,.searchbox{display:flex;align-items:center}
+.brand{gap:9px;font-size:18px;white-space:nowrap;min-width:calc(var(--sd) - 22px);font-weight:700;letter-spacing:.01em}
+.brand strong{font:800 23px/1 var(--face);letter-spacing:-.05em}
+.brandmark{width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:#085748;color:#e3f9b3;box-shadow:inset 0 1px #ffffff24}
+.topnav{height:100%;gap:28px;white-space:nowrap}
+.topnav a{gap:7px;font-weight:550;font-size:14px;height:100%;position:relative;color:var(--muted)}
+.topnav [aria-current],.topnav a:hover,#dock [aria-current]{color:var(--brand);font-weight:700}
+.topnav [aria-current]::after{content:"";height:3px;background:var(--brand);position:absolute;bottom:-1px;left:0;right:0;border-radius:4px 4px 0 0}
+.toptools{margin-left:auto;gap:14px}
+.searchbtn{gap:9px;width:208px;color:var(--muted);padding:7px 10px 7px 12px;border-radius:9px;background:var(--side);border:1px solid var(--line);font-size:13px;min-height:38px}
+.searchbtn kbd{margin-left:auto}
+.iconbtn{width:36px;height:36px;justify-content:center;flex-shrink:0;color:var(--muted);border-radius:9px}
+.iconbtn:hover:not(:disabled),.plainbtn:hover:not(:disabled),.searchbtn:hover{background:var(--canvas);color:var(--text)}
+.iconbtn.has{color:var(--a);background:var(--light)}
+.iconbtn[data-act=bookmark].has .ic{fill:currentColor}
+.mobmenu,#dock,.smalltoc,.inline-related{display:none}
+.frame{display:grid;grid-template-columns:var(--sd) minmax(0,1fr) var(--rail);max-width:1560px;margin:auto;min-height:calc(100dvh - var(--h) - 1px)}
+#sidebar,#rail{position:sticky;top:calc(var(--h) + 1px);align-self:start;max-height:calc(100dvh - var(--h) - 1px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#sidebar{height:calc(100dvh - var(--h) - 1px);background:var(--side);border-right:1px solid var(--line)}
+.sbody{padding:30px 16px 20px}
+.progresshead{justify-content:space-between;margin:0 10px 10px;font-size:13px}
+.progresshead span{font:700 14px var(--mono);color:var(--brand)}.progresshead em{color:var(--muted);font-weight:400}
+.progress{background:var(--line);border-radius:20px;height:6px;overflow:hidden}.sbody>.progress{margin:0 10px 30px}
+.progress i{display:block;background:var(--brand);height:100%;border-radius:20px;transition:width .3s}
+.sidetitle,.toc h3,.related h3,.list-heading{color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.06em}
+.sidetitle{margin:0 10px 10px}
+.subgroup{margin:7px 0}
+.subhead{gap:9px;width:100%;padding:7px 9px 7px 7px;min-height:46px;text-align:left;border-radius:9px}
+.subhead b{font-size:14px;flex:1;white-space:nowrap}
+.subhead>i{display:grid;place-items:center;border-radius:8px;width:29px;height:29px;color:var(--a);background:var(--light)}
+.subhead small,.subhead>.ic{color:var(--muted)}
+.subhead small{font:12px var(--mono)}
+.subgroup nav{padding:2px 0 4px;display:flex;flex-direction:column;gap:2px}
+.subgroup nav a{position:relative;font-size:13.5px;line-height:1.5;display:flex;gap:10px;align-items:center;padding:10px 9px 10px 14px;border-radius:8px;color:var(--body);min-height:40px}
+.subgroup nav a span:first-child,.pnum{font:500 12px var(--mono);font-variant-numeric:tabular-nums;color:var(--muted)}
+.subgroup nav a .ic{margin-left:auto;color:var(--a)}
+.subgroup nav a[aria-current],.subgroup nav a[aria-current] span:first-child{font-weight:700;color:var(--a)}
+.subgroup nav a[aria-current]{background:var(--light)}
+.subgroup nav a[aria-current]::before{content:"";position:absolute;left:0;width:3px;height:18px;background:var(--a);border-radius:5px}
+.subhead:hover,.subgroup nav a:hover:not([aria-current]){background:var(--softline)}
+.sidefoot{margin:22px 7px 0;padding-top:18px;border-top:1px solid var(--line);gap:9px;align-items:start;flex-direction:column}
+.sidefoot small,.meta{color:var(--muted)}.sidefoot .plainbtn{padding-left:1px}
+#main{min-width:0;outline:none;padding:38px clamp(34px,4.35vw,72px) 72px;scroll-margin-top:calc(var(--h) + 16px)}
+.article,.wide{max-width:850px;margin:auto;overflow-wrap:anywhere}.wide{max-width:920px}
+#root:not([data-route=page]) #main{grid-column:2/4}#root:not([data-route=page]) #rail{display:none}
+#rail{padding:44px 26px 40px 0}
+.toc h3,.related h3{margin-bottom:15px}
+.toc a{gap:8px;align-items:flex-start;font-size:13px;line-height:1.55;padding:6px 0;color:var(--muted)}
+.toc a i{width:5px;height:5px;border-radius:50%;background:var(--line);margin:7px 5px 0;flex-shrink:0}
+.toc a .ic{margin-top:2px;color:var(--a)}
+.toc a.here,.toc a:hover,.related a:hover{color:var(--a);font-weight:650}
+.toc a.here i{background:var(--a)}
+.railtools,.related{margin-top:24px;border-top:1px solid var(--line);padding-top:22px}
+.railtools{display:grid;gap:9px}
+.btn,.play,.plainbtn,.minor{font-weight:600;display:inline-flex;justify-content:center;align-items:center;gap:7px;min-height:40px;border-radius:9px;font-size:14px;padding:8px 16px;line-height:1.45}
+.btn.primary,.play{background:var(--a);color:var(--paper);border:1px solid transparent}
+.btn.primary:hover:not(:disabled),.play:hover{background:var(--deep)}
+.btn.secondary,.minor{border:1px solid var(--line);background:var(--paper);color:var(--body)}
+.btn.secondary:hover:not(:disabled),.minor:hover,.btn[aria-pressed=true]{background:var(--light);color:var(--a);border-color:var(--mid)}
+.plainbtn{font-size:13px;color:var(--muted);padding:6px 9px;min-height:34px}
+.row{gap:10px;flex-wrap:wrap}
+.related a{gap:9px;color:var(--body);font-size:13px;margin:12px 0;line-height:1.55;align-items:baseline}
+.related small{font:12px var(--mono);color:var(--muted)}
+/* Reading */
+.eyeline{justify-content:space-between;gap:10px}
+.eyebrow{font-size:13px;line-height:1.5;letter-spacing:.035em;color:var(--a);font-weight:650;gap:8px}
+.eyebrow i{width:3px;height:3px;border-radius:50%;background:var(--a);margin:0 2px}
+.heroactions{gap:3px}
+h1{font-size:clamp(29px,2.65vw,41px);line-height:1.28;font-weight:760;letter-spacing:-.035em;margin:14px 0 16px}
+.lead,.sectiontitle p{font-size:calc(17px * var(--scale));line-height:1.87;color:var(--body);text-wrap:pretty}
+.prior{display:flex;gap:12px;font-size:calc(14px * var(--scale));line-height:1.85;color:var(--muted);align-items:baseline;margin:15px 0 0}
+.prior b{font-size:12px;color:var(--a);white-space:nowrap;background:var(--light);line-height:23px;padding:0 7px;border-radius:5px}
+.content,.plain{font-size:calc(16px * var(--scale));color:var(--body);line-height:1.95}
+.content>p,.plain p,.plain pre{margin:16px 0}
+.content>p strong{font-weight:700;color:var(--a)}
+.sec,#questions,.lab,.question,[id^="read-"]{scroll-margin-top:calc(var(--h) + 20px)}
+.sec{margin:44px 0 15px;display:flex;gap:14px;align-items:baseline;line-height:1.48;font-size:calc(23px * var(--scale));color:var(--text)}
+.sec>span{font:600 15px var(--mono);color:var(--a);border-bottom:2px solid var(--a);padding-bottom:3px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;margin:20px 0;font-size:calc(14px * var(--scale));line-height:1.75;background:var(--paper);scrollbar-width:thin}
+table{border-collapse:collapse;width:100%;text-align:left;overflow-wrap:break-word}
+th,td{padding:12px 15px;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--light);color:var(--deep);font-size:.96em;font-weight:650;text-align:left}
+tbody th{font-weight:650;color:var(--text);min-width:6em;max-width:13em}
+tbody tr:last-child>*{border-bottom:0}
+tbody tr:hover{background:var(--stage)}
+.long th,.long td{padding:11px 10px}
+.tip,.recap{border-radius:12px;padding:17px 21px;margin:21px 0;background:var(--canvas);color:var(--body);font-size:calc(15px * var(--scale));line-height:1.88}
+.tip>div,.recap>div{color:var(--a);font-size:13px;gap:7px;margin-bottom:6px;display:flex;align-items:center;font-weight:700}
+.care{background:var(--warm)}.care>div{color:var(--mustard)}
+.equation{line-height:1.85;font-weight:600;letter-spacing:.02em;color:var(--deep);background:var(--stage);border-left:3px solid var(--a);padding:13px 18px;margin:18px 0;font-size:calc(16px * var(--scale));font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.equation+.equation{margin-top:-14px}
+.recap{margin:38px 0;background:var(--light);font-size:calc(16px * var(--scale));color:var(--deep)}
+.endref{margin:25px 0;color:var(--muted);font-size:12px;line-height:1.8}
+#endtools,.pager{display:flex;align-items:center;gap:10px;margin-top:26px}
+.pager{justify-content:space-between;border-top:1px solid var(--line);padding-top:22px;align-items:flex-start;gap:18px}
+.pager a{gap:10px;font-size:14px;line-height:1.6;font-weight:600;color:var(--body);max-width:50%}
+.pager a:hover{color:var(--a)}
+.pager a:last-child{text-align:right}
+.pager small{display:block;font-size:12px;color:var(--muted);font-weight:400;margin-bottom:4px}
+/* Interactive figures */
+.lab{border-radius:17px;margin:28px 0 38px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--paper);font-size:14px;line-height:1.65;color:var(--body);isolation:isolate}
+.labhead{justify-content:space-between;align-items:flex-start;padding:21px 24px 16px;gap:8px}
+.labhead>div{min-width:0}
+.labname{gap:7px;color:var(--a);font-size:12px;font-weight:700;letter-spacing:.04em}
+.labname i{display:grid;place-content:center}
+.labname em{font-family:var(--mono);font-size:12px;margin-left:1px}
+.labhead h2{font-size:calc(19px * var(--scale));color:var(--text);margin:8px 0 5px}
+.labhead p{font-size:calc(14px * var(--scale));line-height:1.7;color:var(--muted)}
+.labhead .iconbtn{border:1px solid var(--line);width:33px;height:33px;align-self:flex-start;background:var(--paper)}
+.labhead .iconbtn .ic{width:16px}
+.labctrl:empty,.labplayer:empty{display:none}
+.labctrl{padding:0 24px 18px}
+.controls,.pickline,.menuline,.pick,.filters,.inputList,.inputList label{display:flex;flex-wrap:wrap;align-items:center}
+.controls{gap:12px 18px}
+.controls+.controls{margin-top:12px}
+.pickline,.menuline{gap:8px;max-width:100%}
+.fieldlabel,.menuline,.range>span,.inputList label{font-size:13px;font-weight:550;color:var(--body);line-height:1.55}
+.pick,.filters{gap:3px;padding:4px;border-radius:10px;background:var(--canvas);max-width:100%}
+.pick button,.filters button,.choice,.suggestions button{font-size:13px;font-weight:550;line-height:1.45;padding:7px 12px;color:var(--muted);border-radius:7px;min-height:33px;overflow-wrap:anywhere}
+.pick button[aria-pressed=true],.filters button[aria-pressed=true],.choice[aria-pressed=true]{color:var(--a);background:var(--paper);box-shadow:0 1px 4px #10251d17;font-weight:700}
+.pick button:hover,.filters button:hover,.choice:hover,.suggestions button:hover{color:var(--a)}
+.choice{background:var(--paper);border:1px solid var(--line);margin:3px}
+.choice[aria-pressed=true]{background:var(--light);border-color:var(--a)}
+.menuline select,.menuline input{font-size:14px;padding:7px 10px;min-height:38px}
+.textline{flex:1 1 180px}.textline input{flex:1 1 100px}
+.range{display:flex;flex:1 1 128px;min-width:min(125px,100%);max-width:100%;flex-direction:column;justify-content:center;padding:4px 0 0}
+.range>span{display:flex;gap:8px;align-items:baseline;justify-content:space-between}
+.range output{font:600 14px var(--mono);color:var(--a)}
+.inputList{width:100%;gap:8px}
+.inputList label{flex:1 1 150px;gap:8px}
+.inputList input{flex:1 1 130px;font-size:15px;line-height:1.4}
+.minor{font-size:13px;min-height:38px;padding:7px 14px}
+.labvisual{background-color:var(--stage);background-image:radial-gradient(var(--dotted) .85px,transparent .95px);background-size:16px 16px;background-position:center;padding:21px 24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;line-height:1.65;font-size:14px;color:var(--text);font-variant-numeric:tabular-nums}
+.plainstage{background-image:none}
+.labvisual>*+*{margin-top:16px}.labvisual .tablewrap{margin:12px 0;background:var(--paper);font-size:13px}.labvisual .tablewrap td,.labvisual .tablewrap th{padding:7px 10px}
+.labvisual .caption,.caption{color:var(--muted);text-align:center;font-size:12.5px;line-height:1.7;margin-top:14px;text-wrap:pretty}
+.labplayer{display:flex;align-items:center;gap:9px;padding:11px 21px;background:var(--paper);border-bottom:1px solid var(--softline);font-weight:550}
+.labplayer .play{flex-shrink:0;min-height:35px;font-size:13px;padding:7px 13px;gap:6px}
+.labplayer .iconbtn{color:var(--body);border:1px solid var(--line);width:33px;height:33px}
+.labplayer .timeline{flex:1;margin:0 5px}
+.labplayer .counter{font-family:var(--mono);font-size:12px;font-weight:550;color:var(--body);font-variant-numeric:tabular-nums;min-width:45px;text-align:center;white-space:nowrap}
+.labexplain{display:flex;gap:10px;align-items:flex-start;font-size:calc(14px * var(--scale));line-height:1.8;padding:16px 22px;color:var(--body)}
+.labexplain b{margin-right:9px;color:var(--a);font-weight:700}.whyicon{color:var(--a);line-height:24px;flex-shrink:0}
+.figure{display:block;margin-left:auto;margin-right:auto;width:100%;height:auto;overflow:visible;font-family:var(--face);user-select:none}
+.figure text{fill:var(--body);font-weight:550;pointer-events:none}
+.figure .faint{fill:var(--muted)}.figure .bold{fill:var(--text);font-weight:730}.figure .strong,.figure .t-tint{fill:var(--a);font-weight:700}
+.figure .wire{stroke:var(--mid)}.figure .wire2{stroke:var(--muted)}
+.figure .hotwire{stroke:var(--a)}.figure .wrongwire{stroke:var(--bad)}.figure .warmwire{stroke:var(--mustard)}
+.figure .gridwire{stroke:var(--line)}.figure .node{fill:var(--paper);stroke:var(--mid)}.figure .ghost{fill:var(--canvas);stroke:var(--line)}
+.figure .tint{fill:var(--light);stroke:var(--a)}.figure .active{fill:var(--a);stroke:var(--a)}.figure .notice{fill:var(--warm);stroke:var(--mustard)}.figure .err{fill:var(--wrong);stroke:var(--bad)}
+.figure .night{fill:#22353b;stroke:#15272f}.figure .red{fill:#bb4344;stroke:#952928}
+.figure .t-active{fill:var(--paper);font-weight:700}
+.figure .t-night,.figure .t-red{fill:white;font-weight:700}
+.figure .t-err,.figure .badtext{fill:var(--bad);font-weight:650}.figure .t-notice,.figure .warmtext{fill:var(--mustard);font-weight:650}
+.figure .mono,.mono{font-family:var(--mono);font-weight:600}
+.svg-action{cursor:pointer}.svg-action:hover>circle,.svg-action:focus>circle,.svg-action:hover>rect,.svg-action:focus>rect{stroke:var(--a);stroke-width:3;filter:drop-shadow(0 3px 4px #0a4c3620)}
+.legend{justify-content:center;gap:8px 18px;flex-wrap:wrap;font-size:12px;color:var(--muted);line-height:1.5}.legend span{gap:6px}.legend i{display:block;width:11px;height:11px;border-radius:3px;background:var(--paper);border:1px solid var(--mid)}
+.legend i.dash{width:18px;height:0;border:0;border-top:2px dashed var(--mustard)}.legend i.red{background:#bb4344;border-color:#bb4344}.legend i.night{background:#22353b;border-color:#22353b}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(124px,100%),1fr));border:1px solid var(--line);background:var(--paper);border-radius:11px;overflow:hidden}
+.stats>div{display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px 9px 13px;gap:4px;min-width:0;box-shadow:1px 0 var(--line),0 1px var(--line)}
+.stats span,.diagram-label{font-size:12px;font-weight:550;color:var(--muted)}
+.stats b{font-size:18px;line-height:1.45;color:var(--a);font-variant-numeric:tabular-nums;text-wrap:balance}
+.stats .bad b{color:var(--bad)}
+.diagram-label{margin-bottom:9px;line-height:1.5;text-align:center;letter-spacing:.02em}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:center}
+.split>div{min-width:0}.split>div>*+*{margin-top:10px}.split>div:only-child{grid-column:1/-1}
+.cellline,.flow,.cells{display:flex;align-items:center;flex-wrap:wrap;gap:5px;min-width:0}
+.cellline{gap:10px;justify-content:center}.cellline>span{font-size:13px;color:var(--muted);font-weight:600}
+.cells{justify-content:center}.cells>span,.flow>div,.chipbox{display:flex;justify-content:center;align-items:center;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:7px 10px;min-width:37px;min-height:37px;font-size:14px;font-weight:600;line-height:1.5;text-align:center}
+.cells>span small{font-size:11px;color:var(--muted);font-weight:400}.flow{justify-content:center;gap:8px}.flow .arrow{color:var(--a);font-size:17px}
+.lines{display:flex;flex-direction:column;gap:6px;min-width:0}
+.lines>div,.stack>div{border-radius:8px;background:var(--paper);border:1px solid var(--line);padding:9px 12px;display:flex;align-items:center;font-size:13px;line-height:1.65;gap:12px}
+.lines>div>b{min-width:4em;flex-shrink:0;max-width:45%}.lines>div>span{flex:1;min-width:0}
+.stack{width:100%;max-width:460px;margin-left:auto;margin-right:auto;display:grid;gap:5px}
+.stack>div{justify-content:space-between}.stack>div>b{min-width:32%}.stack>div>span{text-align:right}
+.labvisual .on,.cells>span.on,.labvisual .on small{background-color:var(--a);color:var(--paper);border-color:var(--a)}
+.labvisual .seen,.cells>span.seen{background-color:var(--light);color:var(--deep);border-color:var(--mid)}
+.labvisual .hot,.cells>span.hot{background-color:var(--warm);border-color:var(--mustard);color:var(--mustard)}
+.labvisual .bad,.cells>span.bad{background-color:var(--wrong);color:var(--bad);border-color:var(--bad)}
+.labvisual .dim{color:var(--muted);background-color:var(--canvas)}
+@media(prefers-reduced-motion:no-preference){.figure .active,.cells .on,.lines .on,.flow .on{animation:enter .26s ease-out}.labexplain>div{animation:explain .23s ease-out}@keyframes enter{from{opacity:.6;transform:translateY(-2px)}to{opacity:1;transform:translateY(0)}}@keyframes explain{from{opacity:.65}to{opacity:1}}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* Quizzes and indexes */
+#questions{margin-top:42px}
+.qtitle{justify-content:space-between;margin-bottom:22px}.qtitle h2{font-size:23px;gap:8px}.qtitle h2 .ic{color:var(--a)}
+.qtitle>span,.resultcount{font-size:13px;color:var(--muted)}
+.question{padding:23px 0;border-top:1px solid var(--line)}
+.qhead{align-items:baseline;gap:12px}
+.qhead>span{font:600 14px var(--mono);color:var(--a)}
+.qhead h3{font-size:calc(16px * var(--scale));font-weight:650;line-height:1.75}
+.options{margin-top:16px;display:grid;gap:9px}
+.options button{display:flex;align-items:center;gap:12px;text-align:left;border:1px solid var(--line);border-radius:10px;padding:12px 15px;color:var(--body);line-height:1.7;opacity:1;font-size:calc(15px * var(--scale));overflow-wrap:anywhere}
+.options button>span{font:600 13px var(--mono);width:23px;height:23px;border-radius:6px;background:var(--canvas);display:grid;place-items:center;color:var(--muted);flex-shrink:0}
+.options .ic{margin-left:auto}.options button:hover:not(:disabled){background:var(--stage);border-color:var(--mid)}
+.options button.correct{background:var(--rightbg);border-color:var(--good);color:var(--good)}
+.options button.incorrect{background:var(--wrong);border-color:var(--bad);color:var(--bad)}
+.feedback{background:var(--canvas);padding:15px 17px;margin-top:12px;border-radius:10px;font-size:calc(14px * var(--scale));line-height:1.8;outline:none;scroll-margin-bottom:90px}
+.feedback b{color:var(--good)}.feedback.miss b{color:var(--bad)}
+.feedback a,.feedback button{display:flex;width:max-content;color:var(--a);align-items:center;gap:6px;padding:4px 0 0;margin-top:6px}
+.sectiontitle{margin:12px 0 29px}.sectiontitle h1{font-size:32px}
+.filters{width:max-content;max-width:100%;margin:18px 0;gap:4px}
+.filters button{padding:8px 15px;font-size:14px}
+.wide>.filters+.filters{background:none;padding:0}.wide>.filters+.filters button{border-radius:20px;background:var(--side);font-size:13px;border:1px solid var(--line)}
+.wide>.filters+.filters [aria-pressed=true]{background:var(--light);border-color:var(--mid);box-shadow:none}
+.atlas-list{margin-top:22px}.atlas-item{border-top:1px solid var(--line);padding:22px 0 14px}
+.atlas-title,.explore{gap:10px;font-size:16px;font-weight:650;margin-bottom:14px}
+.explore{font-size:14px;font-weight:500;padding:12px 15px;margin-bottom:6px;color:var(--body);background:var(--stage);border-radius:9px}
+.explore .ic,.atlas-title .ic{color:var(--a)}.explore .ic:last-child,.atlas-title .ic:last-child{margin-left:auto}.explore:hover,.atlas-title:hover{color:var(--a)}
+.quicktable{margin:12px 0 16px}.quicktable summary{cursor:pointer;font-size:14px;color:var(--body)}
+.p-link{gap:14px;border-bottom:1px solid var(--softline);padding:16px 6px;line-height:1.65}
+.p-link>div{min-width:0;flex:1}
+.p-link:hover,.p-link.selected{background:var(--canvas);border-radius:9px}
+.p-link p{font-size:14px;color:var(--muted);margin:4px 0 0}
+.p-link .ic{color:var(--muted)}
+.pnum{display:inline-grid;place-items:center;min-width:36px;height:33px;background:var(--light);border-radius:8px;color:var(--a);font-weight:700;font-size:14px;align-self:flex-start}
+.reviewgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:30px 0}
+.reviewgrid a{border:1px solid var(--line);border-radius:12px;padding:18px}
+.reviewgrid a:hover{border-color:var(--mid)}
+.reviewgrid a>div:first-child{display:flex;align-items:center;gap:7px;font-weight:600;font-size:14px;color:var(--a)}
+.reviewgrid b{display:block;font-size:24px;margin:13px 0 6px}
+.reviewgrid b small{font-size:13px;color:var(--muted);font-weight:400}
+.reviewgrid .progress i{background:var(--a)}
+.practice-panel{border:1px solid var(--line);background:var(--stage);border-radius:16px;display:flex;gap:22px;justify-content:space-between;padding:28px;align-items:center;margin:25px 0 36px;flex-wrap:wrap}
+.practice-panel>div:first-child .ic{color:var(--a)}
+.practice-panel h2{margin:12px 0 6px}.practice-panel p{font-size:14px;color:var(--muted)}
+.list-heading{font-size:16px;margin-top:26px}
+.savednote{padding:0 0 18px;border-bottom:1px solid var(--line)}
+.savednote p{white-space:pre-wrap;font-size:15px;line-height:1.9;margin:12px 6px 4px;color:var(--body)}
+.testing .eyeline{margin:28px 0 12px}.testing>.progress{margin-bottom:26px}
+.empty{padding:44px 18px;background:var(--side);border-radius:14px;text-align:center;color:var(--muted);font-size:14px;line-height:1.8;margin-top:24px}
+.empty>.ic{color:var(--a)}
+.empty b{display:block;font-size:17px;color:var(--text);margin:16px 0 7px}
+.empty .btn{margin-top:20px}
+/* Dialogs */
+body.modal{overflow:hidden}
+dialog{padding:0;width:min(560px,calc(100vw - 30px));max-height:84dvh;max-width:none;overflow:hidden;background:var(--paper);border:1px solid var(--line);border-radius:18px;color:var(--text);box-shadow:0 25px 90px #10221f3b}
+dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#11292563;backdrop-filter:blur(3px)}
+.panelhead{justify-content:space-between;padding:16px 20px 16px 24px;gap:10px;border-bottom:1px solid var(--line)}
+.panelhead h2{font-size:19px}
+.panelbody{padding:22px 24px 25px;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+.panelbody p{color:var(--body);line-height:1.85;margin:12px 0}
+.panelbody .meta{font-size:13px;color:var(--muted)}
+.panelfoot{padding:14px 24px;gap:9px;justify-content:flex-end;border-top:1px solid var(--line);flex-wrap:wrap}
+.notelabel{font-size:14px;color:var(--muted)}
+textarea{display:block;width:100%;font-size:16px;line-height:1.8;resize:vertical;margin-top:10px;color:var(--text)}
+.abouttext h3{font-size:16px}.abouttext p{font-size:14px;margin:8px 0 22px}
+.setrow{gap:12px;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--softline);padding:15px 0;font-size:14px}
+.setrow:first-child{padding-top:0}.setrow .filters{margin:0}.setrow .filters button{font-size:13px;padding:7px 12px}
+dialog.search{width:min(660px,calc(100vw - 30px));height:min(700px,85dvh)}
+.searchbox{position:sticky;top:-22px;padding:12px 0;background:var(--paper);gap:10px;z-index:1}
+.searchbox .ic{position:absolute;left:13px;color:var(--muted)}
+.searchbox input{padding:12px 12px 12px 42px;width:100%;font-size:16px}
+.suggestions{display:flex;gap:6px;flex-wrap:wrap}
+.suggestions button{background:var(--canvas);padding:6px 10px;border-radius:25px}
+.resultcount{margin:18px 0 7px}
+#results .p-link{padding:13px 11px;scroll-margin-top:68px}#results p{font-size:13px;margin:4px 0}
+dialog.contents{margin:0;width:min(344px,90vw);height:100dvh;max-height:100dvh;border-radius:0 16px 16px 0}
+.contents .panelbody{padding:0;background:var(--side)}.contents .sbody{padding-top:20px}
+.contentsList a{display:flex;align-items:center;gap:9px;font-size:14px;line-height:1.6;padding:13px 6px;border-bottom:1px solid var(--line)}
+.contentsList .ic{color:var(--a)}
+#notice{position:fixed;bottom:calc(28px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,12px);z-index:60;opacity:0;pointer-events:none;transition:.2s ease;background:var(--text);color:var(--paper);font-size:14px;line-height:1.7;padding:10px 19px;max-width:90vw;width:max-content;border-radius:10px;box-shadow:var(--shadow)}
+#notice.visible{opacity:1;transform:translate(-50%,0)}
+.plain{max-width:880px;margin:auto;padding:24px;overflow-wrap:anywhere}.plain nav a{display:block;color:var(--a);margin:8px 0}.plain article{margin:32px 0;border-top:1px solid var(--line);padding:24px 0}.plain pre{white-space:pre-wrap;font-family:inherit;color:var(--a)}.plain blockquote,.plain aside{padding:12px 18px;background:var(--canvas);margin:16px 0}.plain details{margin:9px 0}
+/* Breakpoints */
+@media(min-width:1561px){.frame{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+@media(max-width:1290px){:root{--sd:244px;--rail:184px}.topbar{padding:0 24px}.topnav{gap:20px}#main{padding:33px 36px 68px}.sbody{padding-left:11px;padding-right:11px}.subgroup nav a{font-size:13px;gap:9px;padding-left:11px}.topnav a{font-size:14px}#rail{padding-right:18px}.searchbtn{width:190px}}
+@media(max-width:1110px){:root{--rail:0px}.frame{grid-template-columns:var(--sd) minmax(0,1fr)}#root:not([data-route=page]) #main{grid-column:2/3}#rail{display:none}.smalltoc{display:flex}.inline-related{display:block;margin-top:34px}.inline-related h3{font-size:16px}.topbar{gap:18px}.brand{min-width:200px}.topnav{gap:17px}.topnav a{gap:5px}.searchbtn{width:154px}.toptools{gap:8px}.labhead{padding:19px 20px 14px}.labctrl{padding:0 20px 16px}.labvisual{padding:20px}}
+@media(max-width:935px){.topnav a .ic{display:none}.topnav{gap:14px}.brand{min-width:auto;font-size:16px}.brand strong{font-size:21px}.searchbtn{width:38px;height:38px;justify-content:center;background:none;border:0;padding:0}.searchbtn kbd,.searchbtn span{display:none}.searchbtn .ic{width:21px;height:21px}.topbar{gap:27px}#main{padding:30px 26px 60px}.reviewgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){:root{--h:60px}.frame{display:block}#sidebar{display:none}.mobmenu{display:flex}.topbar{padding:0 16px;gap:13px}.brand{gap:6px}.brandmark{width:32px;height:32px}.brandmark .ic{width:22px;height:22px}.topnav{margin-left:auto}.toptools{margin-left:auto;gap:4px}#main{padding:30px clamp(21px,5vw,40px) 64px}.sec{margin-top:33px;font-size:calc(21px * var(--scale))}}
+@media(max-width:690px){:root{--h:55px}.topnav{display:none}#dock{position:fixed;bottom:0;left:0;right:0;z-index:15;display:flex;justify-content:space-evenly;gap:3px;border-top:1px solid var(--line);background:var(--paper);padding:5px 8px calc(5px + env(safe-area-inset-bottom))}#dock a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;justify-content:center;color:var(--muted);font-size:11px;line-height:1.55;min-height:46px}#dock .ic{height:20px;width:20px}#notice{bottom:calc(71px + env(safe-area-inset-bottom))}html{scroll-padding-bottom:72px}.topbar{padding:0 13px;gap:8px}#main{padding:19px 18px calc(103px + env(safe-area-inset-bottom))}.eyebrow{font-size:12px;gap:6px;letter-spacing:0}h1{font-size:28px;line-height:1.35;margin:10px 0 12px}.pagehero .lead,.sectiontitle p{font-size:calc(16px * var(--scale));line-height:1.8}.prior{gap:8px;margin-top:11px;font-size:calc(13px * var(--scale));line-height:1.75}.prior b{font-size:11px;line-height:21px;padding:0 5px}.heroactions{gap:0}.heroactions .iconbtn{width:34px;height:36px}.heroactions .ic{width:18px}.heroactions .copylink{display:none}.sectiontitle h1{font-size:27px}.sectiontitle{margin:6px 0 22px}.split{grid-template-columns:1fr;gap:14px}.content>p{margin:14px 0}.content{font-size:calc(15.8px * var(--scale));line-height:1.91}.sec{font-size:calc(20px * var(--scale));gap:10px}.sec>span{font-size:13px}.lab{margin:21px 0 30px;border-radius:14px}.labhead{padding:16px 16px 12px;gap:5px}.labhead h2{font-size:calc(18px * var(--scale));margin:6px 0}.labhead p{font-size:calc(13px * var(--scale))}.labname{font-size:11px}.labctrl{padding:0 15px 14px}.controls{gap:9px 13px}.labvisual{padding:16px 13px}.labexplain{font-size:calc(13.5px * var(--scale));padding:13px 15px;gap:7px}.labplayer{gap:6px;padding:10px 12px}.labplayer .timeline{margin:0 3px}.labplayer .play{padding:8px 11px;min-height:38px}.labplayer .iconbtn{height:38px;width:35px}.labplayer .counter{font-size:11px;min-width:36px}.pick button,.choice{padding:8px 11px;font-size:13px;min-height:37px}.range{flex-basis:118px}.stats>div{padding:9px 7px 10px}.stats b{font-size:16px}.stats{grid-template-columns:repeat(auto-fit,minmax(min(104px,100%),1fr))}.cells>span,.flow>div{padding:6px 8px;min-width:31px;font-size:13px}.menuline input,.menuline select,.inputList input{font-size:16px}.pickline{gap:6px}.lines>div,.stack>div{padding:8px 10px;gap:9px}.tip,.recap{padding:15px 16px;font-size:calc(14.5px * var(--scale))}.equation{font-size:calc(15px * var(--scale));padding:11px 14px}.tablewrap{font-size:calc(13.5px * var(--scale));margin:16px 0;line-height:1.7}th,td{padding:10px 9px;overflow-wrap:anywhere}tbody th{min-width:5em}.long table,.long tbody,.long tr,.long th,.long td{display:block}.long thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}.long tr{padding-bottom:9px}.long tr th{max-width:none;background:var(--light);color:var(--deep);padding:10px 13px;border:none;margin-bottom:6px}.long tr td{border:none;display:grid;grid-template-columns:34% 1fr;gap:10px;padding:5px 13px}.long td:before{content:attr(data-th);color:var(--muted);font-weight:500;font-size:.92em}.qhead{gap:8px}.qhead h3{font-size:calc(15.5px * var(--scale))}.options button{font-size:calc(14px * var(--scale));padding:11px 12px}.qtitle h2{font-size:21px}.filters{margin:13px 0}.filters button{font-size:13px;padding:8px 10px}.p-link{gap:10px;padding:14px 3px}.p-link p{font-size:13px}.p-link b{font-size:14px}.pnum{font-size:13px;min-width:30px;height:29px}.reviewgrid{gap:9px;margin:20px 0}.reviewgrid a{padding:13px}.reviewgrid a>div:first-child{font-size:13px}.reviewgrid b{font-size:21px}.btn{font-size:13px;min-height:42px;padding:9px 13px}.practice-panel{padding:20px}.practice-panel h2{font-size:20px}.pager a{font-size:13px;gap:6px}.panelhead{padding:12px 15px}.panelhead h2{font-size:17px}.panelbody{padding:16px}.searchbox{top:-16px}.setrow{gap:9px}.panelfoot{padding:12px 16px}.row{gap:8px}.searchbox input{font-size:16px}.legend{gap:5px 11px}.legend span{font-size:11px}}
+@media(max-width:370px){.brand{font-size:15px}.brand strong{font-size:20px}.topbar{gap:5px;padding:0 9px}.brandmark{width:29px;height:29px}.toptools{gap:0}#main{padding-left:13px;padding-right:13px}.eyebrow{font-size:11px;gap:4px}.heroactions .iconbtn{width:30px}.heroactions .ic{width:16px}.eyeline{gap:2px}h1{font-size:25px}.labhead{padding:14px 12px 10px}.labctrl{padding:0 12px 13px}.labvisual{padding:14px 9px}.labexplain{padding:12px}.labplayer{gap:4px;padding:9px}.labplayer .play{padding:8px}.labplayer .iconbtn{width:31px}.pick button,.filters button{padding:7px 8px;font-size:12px}.sec{font-size:calc(19px * var(--scale))}.prior{gap:7px}.range{flex-basis:113px}.cells>span{min-width:28px}.btn{padding:8px 10px}.stats{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}.reviewgrid a{padding:11px}.reviewgrid a>div:first-child{font-size:12px}}
+@media print{
+ @page{size:A4;margin:15mm}
+ :root,[data-sub]{color-scheme:light!important;--paper:white!important;--text:#142224!important;--body:#253535!important;--muted:#445551!important;--line:#cad4d0!important;--a:#075646!important;--light:#edf6f2!important;--deep:#16453a!important;--stage:#f4faf7!important;--canvas:#f6f7f7!important;--warm:#fff8ed!important;--mustard:#884312!important;--h:0px!important;--scale:1!important}
+ body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.frame{display:block}#sidebar,#header,#rail,#dock,.heroactions,.labplayer,.labhead .iconbtn,.pager,#endtools,.inline-related,#notice,dialog,.plainbtn,.skip,.row,.filters{display:none!important}#main{padding:0}.lab,.tip,.question,.recap,.tablewrap tr,.equation,.p-link{break-inside:avoid;box-shadow:none}.tablewrap{overflow:visible}h1{font-size:24pt}.sec,h2,h3{break-after:avoid}.content,.lead{font-size:11pt!important}.tablewrap,.tip,.prior{font-size:9.5pt!important}.labvisual{background-image:none}.figure{max-height:95mm}.lab{margin:18px 0}.labhead{padding:13px 18px}.labvisual{padding:14px}.labexplain{padding:12px 15px}.labctrl .range input,.labctrl button[aria-pressed=false]{display:none}.progress{height:3px}
+}
+.family-table{display:grid;border-radius:11px;background:var(--paper);border:1px solid var(--line);overflow:hidden;font-size:13px;box-shadow:0 4px 10px #0a452708}
+.family-table>button,.ftop{display:grid;grid-template-columns:1fr 1.1fr 1.4fr;align-items:stretch;min-height:34px;text-align:center}
+.ftop{color:var(--deep);background:var(--light);font-weight:600;font-size:12.5px}
+.family-table>button{border-top:1px solid var(--softline);font-family:var(--mono)}
+.family-table>button:hover{background:var(--stage)}
+.family-table>button span,.ftop b{padding:7px 2px}
+.family-table>button span+span{border-left:1px solid var(--softline)}
+.family-table small{opacity:.76;font-size:11px}
+.family-table>button:focus-visible{outline-offset:-3px}
+@media(max-width:690px){.family-table>button,.ftop{min-height:36px}.lab[data-lab=tree] .figure{max-width:255px!important}.lab[data-lab=traverse] .figure{max-width:244px!important}}
+.mergepieces{display:grid;gap:7px}.mergepieces>div{display:grid;grid-template-columns:58px 1fr 50px;gap:10px;align-items:center;padding:7px 12px;background:var(--paper);border:1px solid var(--line);border-radius:9px;font-size:13px;line-height:1.65}.mergepieces>div>div{display:flex;gap:4px;flex-wrap:wrap}.mergepieces i{display:block;border-radius:2px;width:9px;height:18px;background:var(--a)}.mergepieces strong{justify-self:end;color:var(--a)}.mergepieces b{font-weight:550}
+.ticks{display:grid;gap:4px;overflow:hidden}.ticks>div{display:grid;grid-template-columns:minmax(36px,auto) repeat(var(--cols),minmax(0,1fr));gap:3px;align-items:stretch;font:600 13px/1.45 var(--mono);text-align:center}.ticks>div>b{display:flex;width:58px;align-items:center;justify-content:flex-start;color:var(--muted);font:600 12px var(--face);text-align:left;word-break:break-all}.ticks>div>span{background:var(--paper);color:var(--muted);padding:8px 0;border-radius:5px;display:grid;place-items:center;min-height:34px;overflow-wrap:anywhere}.ticks .tickhead>span{font-size:12px;padding:4px 0;min-height:22px}.ticks>div>.emptytick{background:transparent;border:1px dashed var(--line)}.ticks>div>.future{opacity:.4}.ticks>div>.alt,.labvisual .alt{background:#e6e1fc;color:#554092;border-color:#b6a5e5}.ticks>div>.on{background:var(--a);color:var(--paper)}.ticks>div>.seen{background:var(--light);color:var(--a)}.ticks>div>.hot{background:var(--warm);color:var(--mustard)}.ticks>div>.bad{background:var(--wrong);color:var(--bad)}
+.bitline{display:grid;gap:7px;max-width:590px;margin-left:auto;margin-right:auto}.bitline>div:first-child{font-size:13px;font-weight:600;color:var(--muted)}.bitline>div+div{display:flex;gap:4px}.bitline span{flex:1;border-radius:6px;border:1px solid var(--line);background:var(--paper);color:var(--body);font:600 16px var(--mono);text-align:center;padding:10px 0}.bitline.dense>div+div{gap:2px}.bitline.dense span{font-size:14px}
+.sample-code{max-width:490px;margin-left:auto;margin-right:auto;border-radius:11px;padding:12px 18px 20px;color:#f1f5ef;background:#19292e}.sample-code>div{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff2e;padding-bottom:9px;margin-bottom:13px;font-weight:600}.sample-code span{font-size:12px;color:#b2c5c7}.sample-code code{white-space:pre-wrap;color:#d0f4b8;font:14px/1.8 var(--mono)}
+.floatbits{display:flex;align-items:flex-start;gap:9px;justify-content:center;flex-wrap:wrap}.floatbits>div{max-width:100%}.floatbits>div:last-child{flex:1 1 240px}.floatbits b{font-size:12px;color:var(--muted);display:block;padding-bottom:6px}.floatbits code{font:600 15px/1.7 var(--mono);display:block;padding:9px 13px;background:var(--paper);border-radius:8px;white-space:normal;word-break:normal;overflow-wrap:anywhere}
+.barstrip{width:100%;display:flex;overflow:hidden;border:1px solid var(--line);border-radius:8px;height:22px;margin-bottom:12px}.barstrip>span{transition:width .25s ease}.labvisual .cold{background-color:#ccdfec;border-color:#98cbe7;color:#184d79}
+@media(max-width:690px){.ticks>div{gap:2px;font-size:clamp(10px,2.8vw,12px)}.ticks>div>b{width:38px;font-size:11px}.ticks>div>span{min-height:31px;padding:5px 0;border-radius:4px}.bitline span{font-size:15px}.bitline.dense span{font-size:12px;padding:7px 0}.sample-code{padding:12px}.sample-code code{font-size:13px}.floatbits code{font-size:14px}.floatbits>div:nth-child(2){flex-grow:1}.stats>div>b{overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<noscript><div class="plain"><h1>408 图解笔记</h1><p>当前为纯文本阅读模式。开启 JavaScript 可操作演示并保存进度。</p><nav><a href="#read-1">1　树的存储与遍历</a> <a href="#read-2">2　哈夫曼编码与并查集</a> <a href="#read-3">3　图的存储与最小生成树</a> <a href="#read-4">4　搜索树的平衡</a> <a href="#read-5">5　多路查找与内部排序</a> <a href="#read-6">6　外部排序</a> <a href="#read-7">7　指令集与程序翻译</a> <a href="#read-8">8　性能指标与类型转换</a> <a href="#read-9">9　移位、标志与浮点数</a> <a href="#read-10">10　字节序与存储芯片</a> <a href="#read-11">11　磁盘访问与 RAID</a> <a href="#read-12">12　Cache 映射与写策略</a> <a href="#read-13">13　寻址、寄存器与指令</a> <a href="#read-14">14　指令风格与控制器</a> <a href="#read-15">15　流水线与并行</a> <a href="#read-16">16　总线与异步握手</a> <a href="#read-17">17　从查询到 DMA</a> </nav><article id="read-1"><h2>1　树的存储与遍历</h2><p>一本家谱里，找到小林的父亲和找齐小林的孩子，哪件事更快？答案取决于每个人的记录里写了谁。</p><p>树是一组有层次的结点。最上面的根没有双亲，向下直接相连的是孩子，同一双亲的孩子互为兄弟。</p><h3>把一条关系存在哪一端</h3><p>在纸上，A 和 B 之间的一条线可以向上看也可以向下看。计算机里的指针只记一个方向。假设已知结点的数组下标，找到它自己的记录只花常数时间。</p><div class="tablewrap"><table><tr><th>表示法</th><th>每项写什么</th><th>向上找双亲</th><th>向下找孩子</th></tr><tr><td>双亲表示法</td><td>数据和双亲下标，根可记作 −1</td><td>直接读出，O(1)</td><td>检查所有项，O(n)</td></tr><tr><td>孩子表示法</td><td>数组中放数据和链表头指针，链上依次是孩子</td><td>最坏扫过数组和各链，O(n)</td><td>找到表头后顺链列出 k 个孩子，O(1+k)</td></tr></table></div><blockquote>若 parent = [−1, 0, 0, 1, 1, 2]，从 4 往上读到 1。反过来找 1 的孩子，要找到所有值为 1 的位置，得到 3 和 4。别把数组下标和下标里存的数混在一起。</blockquote><h3>把一棵多叉树折成二叉树</h3><p>森林是若干棵互不相交的树。把每个结点的<strong>第一个孩子放到左边，下一个兄弟放到右边</strong>。多棵树的根也看成兄弟，便能连成一棵二叉树。转完以后，右指针表示同一代的关系。</p><div class="tablewrap"><table><tr><th>何时访问根</th><th>单棵树</th><th>森林</th><th>对应的二叉树</th></tr><tr><td>先访问根，再处理孩子</td><td>先根</td><td>先序</td><td>先序，根左右</td></tr><tr><td>处理完孩子，再访问根</td><td>后根</td><td>中序</td><td>中序，左根右</td></tr></table></div><blockquote>假设 A 的孩子依次是 B、C，B 又有孩子 D。树的后根序列是 D B C A。转成二叉树后，B 的右边接 C，先走完 B 的左边 D，再访问 B、C，最后访问 A，仍是 D B C A。</blockquote><aside>部分教材把森林中序叫作森林后序。判断时看访问动作。二叉树的右边还连着兄弟，若套用二叉后序，兄弟会被排到当前结点之前。</aside><details><summary>已知结点下标，要频繁求双亲，应优先选哪种存法？</summary><p>双亲数组。双亲数组每项已存上级下标。孩子链表从上往下指，层数则不能唯一确定关系。</p></details><details><summary>一棵树的后根遍历，对应左孩子右兄弟二叉树的哪种遍历？</summary><p>中序。左边囊括孩子们，访问完它们应先访问自己，再沿右边转到兄弟，即左、根、右。</p></details><details><summary>双亲数组从 0 编号，值为 [−1,0,0,2,2,3]，谁是 2 的直接孩子？</summary><p>3 和 4。检查值等于 2 的数组位置。5 的双亲是 3，它是 2 的孙辈。</p></details></article><article id="read-2"><h2>2　哈夫曼编码与并查集</h2><p>输入法中常用字若能少敲一下，整段话就会缩短。哈夫曼树把这种直觉变成了一套可计算的规则。</p><p>从根走到一片叶子，经过的边数是路径长度。把左、右两种走法分别记作 0、1，这条路就成了一串二进制码。</p><h3>怎样把常见字符放在浅处</h3><p>定长编码给每个字符相同的位数。变长编码允许常见字符走短路。<strong>前缀编码</strong>让所有字符都停在叶子上，任一码字都不会是另一个码字的开头。读到叶子就可输出一个字符，再回根继续。</p><p>若从权为 w 的叶子向上多走一条边，它对总长度的贡献就增加 w。每轮合并权最小的两棵树，相当于把这次加深的代价尽量压低。二进制哈夫曼算法得到最优前缀编码。等权时的选择和左右安排都可能改变码字，最小代价不变。</p><pre>WPL = Σ(wᵢ × lᵢ) = 各次合并的新权值之和</pre><pre>平均码长 = WPL ÷ Σwᵢ</pre><blockquote>出现次数为 2、3、7、8。先合 2 与 3 得 5，再与 7 合成 12，最后与 8 合成 20。WPL = 5 + 12 + 20 = 37 bit。四个码长依次是 3、3、2、1，均长 37 ÷ 20 = 1.85 bit/字符。定长需要 20 × 2 = 40 bit。</blockquote><aside>权值是出现次数时，WPL 才直接表示总比特数。前缀编码一定唯一可译，逆命题不成立。例如 {0, 01} 可从末尾唯一解码，末位为 1 就取 01，否则取 0，但 0 是 01 的前缀。</aside><p>二叉哈夫曼树每次都让两棵树变成一棵。n 个叶子合到只剩一棵须做 n−1 次，新增 n−1 个分支结点，共 2n−1 个结点，没有只带一个孩子的结点。</p><h3>并查集怎样知道两个人是否同组</h3><p>把每个小组画成一棵沿双亲指针向上走的树，根是代表。集合互不重叠。初始化 Initial 让每人自成一组，Find 从某人向上找根，Union 先找两个根，再把不同的根连起来。同根时什么都不改。</p><div class="tablewrap"><table><tr><th>优化</th><th>发生在何时</th><th>省在哪里</th></tr><tr><td>按大小合并</td><td>合并两个根时，让小树的根挂到大树的根下</td><td>被加深的结点所在树至少翻倍，树高不易失控</td></tr><tr><td>路径压缩</td><td>Find 返回时，把沿途非根结点的双亲改为根</td><td>同一条路下次可以少走几步，集合成员不变</td></tr></table></div><blockquote>判断新边会不会闭合回路，只需看它的两端是否已经同组。这就是下一页 Kruskal 算法使用并查集的原因。</blockquote><details><summary>有 7 个字符的二叉哈夫曼树共有几个结点？</summary><p>13。起初有 7 片叶，6 次合并各添一个内部结点，合计 13。</p></details><details><summary>字符出现 1、2、5 次，最小 WPL 是多少？</summary><p>11。先把 1 和 2 合成 3，再把 3 与 5 合成 8。两轮代价 3 + 8 = 11。</p></details><details><summary>Find(x) 对路径做了压缩，一定不变的是哪一项？</summary><p>x 所属集合及这次查找的根。压缩只在组内改连线。中间双亲可变，树高也可能变小。</p></details></article><article id="read-3"><h2>3　图的存储与最小生成树</h2><p>公交线路可以记成一张站点对照表，也可以只记实际开通的路。存图的选择，往往取决于接下来最常问的问题。</p><p>点是顶点，连接是边。有方向的边叫弧，箭头从弧尾指向弧头。V 表示顶点数，E 表示边数，边上的权可以表示费用。</p><h3>空间花在空位还是指针上</h3><div class="tablewrap"><table><tr><th>图的存法</th><th>适用场景</th><th>怎么找边</th><th>空间量级</th></tr><tr><td>邻接矩阵</td><td>有向、无向，尤其稠密图</td><td>行列定位。简单无向图对一行或一列数相邻点即可求度</td><td>O(V²)</td></tr><tr><td>邻接表</td><td>有向、无向，尤其稀疏图</td><td>每个点只串起邻边。有向图普通出边表求入度需另找</td><td>O(V+E)</td></tr><tr><td>十字链表</td><td>有向图，常查两个方向</td><td>每条弧同时进弧尾的出链、弧头的入链</td><td>O(V+E)</td></tr><tr><td>邻接多重表</td><td>无向图，需要共同维护一条边</td><td>一条边挂在两个端点的链上，只存一份</td><td>O(V+E)</td></tr></table></div><p>无向图的普通邻接表把一条边登记两次。多重表让两端共享同一个边结点，改变边的信息只用改一处。权为 0 也可能是合法边，统计带权矩阵时要按题目给出的无边标记判断。</p><div class="tablewrap"><table><tr><th>结构</th><th>顶点里有什么</th><th>弧或边里有什么</th></tr><tr><td>十字链表</td><td>data、firstin 首条入弧、firstout 首条出弧</td><td>tailvex 弧尾、headvex 弧头、hlink 接同头、tlink 接同尾、info 附加信息</td></tr><tr><td>邻接多重表</td><td>data、firstedge 首条关联边</td><td>ivex 与 jvex 为两端，ilink 跟 i 端走，jlink 跟 j 端走，info 存边信息</td></tr></table></div><h3>最少花多少钱能把所有站连通</h3><p>对带权、连通的无向图，要把 V 个点连起来且不绕圈，恰好需要 V−1 条边。在所有这种生成树里找<strong>边权总和最小</strong>的一棵，即最小生成树，简称 MST。</p><div class="tablewrap"><table><tr><th>方法</th><th>起步与每轮选择</th><th>典型时间与选用</th></tr><tr><td>Prim</td><td>任选一点。只看一端在树内、一端在树外的边，把最便宜的一条连同新点收入</td><td>矩阵实现 O(V²)，适合稠密图</td></tr><tr><td>Kruskal</td><td>先让各点独立。按权从小到大看边，两个端点属于不同连通分量才合并</td><td>排序主导 O(E log₂ E)，适合稀疏图</td></tr></table></div><blockquote>三角形 AB=2、BC=2、AC=3。修最省钱的路选 AB 和 BC，总价 4。从 A 去 C 沿树走要 4，直达只要 3。最短路径树以某个源点为起点，保证去各点的路径最短，目标不同。</blockquote><aside>同一张图的所有 MST 总权值相同。边权全异足以保证唯一，出现相同权值仍可能唯一，例如上面的三角形。原图若就是一棵树，删哪条边都会断开。</aside><details><summary>在十字链表中，从一条入弧继续找同一顶点的下一条入弧，要跟哪个字段？</summary><p>hlink。同一顶点的入弧有相同弧头，head 对应 h。firstout 只定位首条出弧。</p></details><details><summary>无向简单图有 12 条边，普通邻接表与邻接多重表的边结点数分别是多少？</summary><p>24 和 12。普通邻接表在两个端点各登记一次。多重表只存一个共享的边结点。</p></details><details><summary>一个带权连通无向图只有 5 个顶点、4 条边，且有两条边等权。关于 MST 哪句成立？</summary><p>唯一，就是原图。连通且边数为 V−1，原图已经是一棵树，没有可替换的边。</p></details></article><article id="read-4"><h2>4　搜索树的平衡</h2><p>把 1 到 7 依次插入普通搜索树，每次都往右走，最后就得到一条长链。怎样让查找始终只走少数几层？</p><p>从一个结点连同它下面的所有结点，可以取出一棵子树。这里按层数记高度，空树高 0，单个结点高 1。</p><h3>有次序还要控制高度</h3><p>二叉排序树 BST 的每个结点都满足，左子树<strong>所有</strong>关键字小于它，右子树<strong>所有</strong>关键字大于它。这里假设关键字互异。按左、根、右做中序遍历，自然得到递增序列。查找只沿一条路径走，比较次数受树高限制。</p><div class="tablewrap"><table><tr><th>结构</th><th>限制树高的办法</th><th>查找时间</th></tr><tr><td>普通 BST</td><td>没有额外平衡约束。随机排列插入时通常较均衡</td><td>平均 O(log₂ n)，最坏 O(n)</td></tr><tr><td>AVL 平衡二叉树</td><td>每处平衡因子 BF = 左高 − 右高，必须是 −1、0 或 1</td><td>最坏 O(log₂ n)</td></tr><tr><td>红黑树</td><td>用红黑配色限制最长路径与最短路径的比例</td><td>最坏 O(log₂ n)</td></tr></table></div><blockquote>依次插入 30、20、10 后，30 的左高为 2，右高为 0。以 30 为轴右旋，让 20 当根，10 与 30 分居左右。中序仍为 10、20、30，最长查找路径缩短了。</blockquote><h3>红黑树沿路数黑色</h3><p>先看搜索次序，再逐项检查颜色。根为黑色，每个空孩子都看成一个黑色的外部叶结点 NULL。红结点的孩子必须黑，因而不能连续出现两个红结点。从任何结点走向它下方的任一 NULL，沿途经过的黑结点数要一致。</p><pre>黑高 bh(x) 从 x 下方开始数，计入终点黑 NULL，bh(NULL) = 0</pre><blockquote>从黑根 8 走到黑 4，再经过红 2 到 NULL，计入 4 与 NULL，黑高为 2。若从 2 出发，下面只有黑 NULL，黑高为 1。红结点不连续，黑结点数相同，所以最长路径不会任意拉长。</blockquote><aside>有数据的末端结点也可以是红色。“叶黑”里的叶是外部空结点。只检查根的平衡因子也无法断言整棵树是 AVL。</aside><details><summary>AVL 树某结点左高 2、右高 3，平衡因子是多少？</summary><p>−1。按左减右，2−3=−1，满足该处的高度约束。</p></details><details><summary>红黑树中一个有数据的结点左右孩子都为空，它的黑高是多少？</summary><p>1。不计起点，无论沿哪一支，都只数到一个黑 NULL。</p></details><details><summary>只知道一棵互异关键字 BST 的中序序列，能确定什么？</summary><p>序列严格递增。不同形状可有相同的中序。单链也可以满足搜索次序。</p></details></article><article id="read-5"><h2>5　多路查找与内部排序</h2><p>一本字典的目录若写着“到 30 为止”，查 30 能直接停在目录吗？关键取决于目录里有没有记录本身。</p><p>一个结点可以装多个有序的关键字，每个关键字用于划分查找范围。m 阶表示最多 m 个分支。⌈x⌉ 是向上取整。</p><h3>一个关键字管一个区间，还是隔开两个区间</h3><p>B 树把 n 个关键字当作分隔线，划出 n+1 个区间。B+ 树这里采用教材的<strong>子树最大值作索引</strong>的约定，每个关键字负责一棵子树。两者都是平衡多路查找树，同一结点下各子树等高。</p><div class="tablewrap"><table><tr><th>m 阶，n 为关键字数</th><th>B 树</th><th>B+ 树</th></tr><tr><td>分支结点的子树数</td><td>n+1</td><td>n</td></tr><tr><td>非根内部结点</td><td>⌈m/2⌉−1 ≤ n ≤ m−1</td><td>⌈m/2⌉ ≤ n ≤ m</td></tr><tr><td>非叶根结点</td><td>1 ≤ n ≤ m−1</td><td>2 ≤ n ≤ m</td></tr><tr><td>记录与索引</td><td>有关键字处就能存对应记录，每个记录键只出现一次</td><td>记录集中在叶层，上层索引键会在叶层再次出现</td></tr><tr><td>查找和扫描</td><td>内部命中即可停。通常无叶链，不能沿叶链扫描</td><td>内部命中仍下行。沿有序叶链可连续读一个区间</td></tr></table></div><blockquote>5 阶树的非根内部结点至少分 3 路，因此 B 树至少 2 个键，B+ 树至少 3 个键。B+ 树常保留根指针用于查找、最左叶指针用于顺序扫描。</blockquote><aside>有的定义把 B 树的失败结点叫叶。做题遇到“叶结点”先检查图和题意，真题常指最下层含记录的终端结点。</aside><h3>同分的人排完后会交换位置吗</h3><p>给两个值同为 4 的元素贴上甲、乙。如果输入中甲在乙前，排序后对所有输入都保证甲仍在乙前，就称算法稳定。偶然一次没交换，不能证明稳定。</p><div class="tablewrap"><table><tr><th>算法与核心动作</th><th>最好</th><th>平均</th><th>最坏</th><th>平均辅助空间</th><th>稳定</th></tr><tr><td>直接插入，插进有序区</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>是</td></tr><tr><td>冒泡，相邻逆序交换</td><td>O(n)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>是</td></tr><tr><td>简单选择，选最小换到前面</td><td>O(n²)</td><td>O(n²)</td><td>O(n²)</td><td>O(1)</td><td>否</td></tr><tr><td>希尔，按间隔分组插入</td><td>看增量</td><td>看增量</td><td>看增量</td><td>O(1)</td><td>否</td></tr><tr><td>快速，围绕枢轴划分</td><td>O(n log₂ n)</td><td>O(n log₂ n)</td><td>O(n²)</td><td>O(log₂ n)</td><td>否</td></tr><tr><td>堆，反复取堆顶</td><td>O(n log₂ n)</td><td>O(n log₂ n)</td><td>O(n log₂ n)</td><td>O(1)</td><td>否</td></tr><tr><td>二路归并，合并有序段</td><td>O(n log₂ n)</td><td>O(n log₂ n)</td><td>O(n log₂ n)</td><td>O(n)</td><td>是</td></tr><tr><td>基数，逐位分配与收集</td><td>O(d(n+r))</td><td>O(d(n+r))</td><td>O(d(n+r))</td><td>O(r)</td><td>是</td></tr></table></div><p>表中按常考实现。冒泡带提前停止标志，归并相等时先取左段，基数排序用链式桶且每一趟保持顺序，d 是位数，r 是基数。快排若每次只分出一个元素，普通递归最坏要 O(n) 栈空间。希尔的速度取决于增量序列。</p><blockquote>在 [4甲, 4乙, 1] 中，简单选择第一趟把 1 和 4甲 交换，得到 [1, 4乙, 4甲]。一个反例就能说明不稳定。</blockquote><details><summary>7 阶 B 树非根内部结点最少有几个关键字？</summary><p>3。至少 ⌈7/2⌉=4 棵子树，关键字比子树少 1。</p></details><details><summary>按本页 B+ 树约定，在根索引命中某个键，应当怎样做？</summary><p>继续到对应叶结点读记录。内部索引只告诉你往哪走。叶层才存记录。</p></details><details><summary>要求排序稳定，而且最坏时间为 O(n log₂ n)，下面选谁？</summary><p>二路归并。归并在等键时优先左段可保序。堆排序不稳定，常规快排还可能退化为平方时间。</p></details><details><summary>基数排序的 d 和 r 各指什么？</summary><p>关键字位数和基数。十进制四位整数可取 d=4、r=10，每一位分配收集一次。</p></details></article><article id="read-6"><h2>6　外部排序</h2><p>数据多到内存放不下时，最耗时的往往是反复读写磁盘。先把小段排好，再想办法少搬几趟。</p><p>一条归并段是一段已排好序的数据。工作区暂存待排序记录，输入和输出缓冲区则在内存里成批接送磁盘数据。</p><h3>先看趟数，再看每次选谁</h3><p>一次从 k 个有序段各看一个最前面的数，输出最小者，再从它所在段补一个。平衡归并每趟后段数至多按需要分组合并为 ⌈r/k⌉，重复到只剩一段。这里不把生成初始段算进归并趟数。</p><pre>r ≥ 1，k ≥ 2 时，归并趟数 S = ⌈log<sub>k</sub> r⌉，至少 k 个输入缓冲区和 1 个输出缓冲区</pre><blockquote>17 段做 4 路归并，段数 17 → 5 → 2 → 1，共 3 趟。若只有 16 段则 16 → 4 → 1。增大 k 可能减少趟数，代价是需要更多缓冲区。</blockquote><p>朴素做法每次扫描 k 个候选，花 O(k)。败者树的叶子放各段当前的关键字，每场比较把败者的<strong>段号</strong>留在内部结点，胜者继续向上，冠军位置记录最小者的段号。补入新值后沿原路径重赛，调整只需 O(log₂ k)。</p><h3>初始段能不能比工作区更长</h3><p>置换—选择排序每输出一个当前最小值就补进一条。新值若不小于本段最后输出值，继续参赛。更小的先冻结，等本段没有可用记录，再解冻开始下一段。</p><blockquote>工作区只容 3 个数，先放 2、5、9，后续输入为 4、1、8。输出 2 补 4，输出 4 补 1 并冻结，输出 5 补 8。继续输出 8、9，首段已长到 5，下一段从 1 开始。</blockquote><h3>不等长的段，谁先合并</h3><p>一个段越早合并，就可能被反复读写越多次。<strong>最佳归并树</strong>让长段尽量靠近根。二路时反复合并两个最短段，与哈夫曼树同理。k 路时可补最少的零长虚段，使 (段数−1) 能被 (k−1) 整除，再每次取最短的 k 段。</p><blockquote>长度 2、3、10。先合小段，参与归并的长度总和为 5 + 15 = 20，先合 3、10 则为 13 + 15 = 28。每次都读写各一遍时，对应 40 与 56 个单位的 I/O。</blockquote><details><summary>有 26 个初始段，三路平衡归并需要几趟？</summary><p>3。26 → 9 → 3 → 1。第一趟得到 9 段，初始段的生成不计入归并趟数。</p></details><details><summary>败者树取出最小元素后，哪些地方必须重新比较？</summary><p>原冠军所在叶到根的路径。只有冠军段换了候选，沿途和之前留下的败者重赛即可。</p></details><details><summary>工作区已输出 12，新读进 7，按升序置换选择应当怎么做？</summary><p>冻结到下一段。本段后续输出不能更小。冻结可以让别的合格记录继续产生当前归并段。</p></details></article><article id="read-7"><h2>7　指令集与程序翻译</h2><p>两台电脑能运行同一条加法指令，内部执行这条指令的步骤却可能不同。软件需要知道哪些约定？</p><p>机器指令是处理器能识别的一条操作。寄存器是处理器里临时存数的小格子，时钟把动作划分为一拍一拍的周期。</p><h3>同一句加法有三层说明</h3><div class="tablewrap"><table><tr><th>视角</th><th>要回答的问题</th><th>加法示例</th></tr><tr><td>指令集体系结构 ISA</td><td>软件可以用哪些操作、格式、寻址方式、寄存器，I/O 怎样编址</td><td>ADD R3, R1, R2 的效果是把 R1 和 R2 的和放进 R3</td></tr><tr><td>微体系结构，又称微架构</td><td>数据通路和控制器怎么组织，流水线有几级，Cache 分几层，分支怎样预测</td><td>可让一条指令分几拍走完，也可让多条指令重叠执行</td></tr><tr><td>寄存器传输级 RTL</td><td>每个时钟周期数据从哪里出、经哪个功能部件、写到哪里，控制信号如何配合</td><td>某拍令加法器输出送到 R3，同时使能写入，记作 R3 ← R1 + R2</td></tr></table></div><p>同一套 ISA 可以有多种硬件实现。说某个细节“透明”，是说指定的一类用户不用直接处理它。先问对谁透明，再问这个人写程序时需不需要显式指定该细节。</p><blockquote>汇编程序员要按 ISA 选用寄存器和指令，一般不用写出每条指令在第几级流水线执行。对设计控制器的工程师，后一个细节却很重要。</blockquote><h3>文本怎样变成可执行文件</h3><div class="tablewrap"><table><tr><th>处理工具</th><th>主要动作</th><th>典型输出</th></tr><tr><td>预处理器</td><td>展开头文件与宏，按条件选入代码</td><td>.i，文本</td></tr><tr><td>编译器</td><td>分析和翻译高级语言，可产生汇编或直接生成目标代码</td><td>经典分阶段流程产生 .s，文本</td></tr><tr><td>汇编器</td><td>把助记符翻译为机器指令，记下待解决的地址引用</td><td>.o，可重定位的二进制目标文件</td></tr><tr><td>链接器</td><td>合并目标模块与用到的库，解析外部符号，处理地址关联</td><td>可执行的二进制文件</td></tr></table></div><aside>源程序 .c 也是文本，扩展名随工具与系统变化。解释器的经典工作方式是边翻译边执行源语句，不必先产出独立目标程序。可执行文件进入内存还需要装入，见第 24 页。</aside><details><summary>一个新处理器只把流水线从五级改为七级，指令行为不变。这主要属于哪一层的改变？</summary><p>微体系结构。流水线级数属于具体组织方案。已有指令仍可保持原来的软件语义。</p></details><details><summary>哪一步负责把调用的外部函数与它的定义关联？</summary><p>链接。链接器在模块间解析符号。预处理主要处理宏和头文件，汇编负责生成目标代码。</p></details><details><summary>按典型四阶段流程，哪份文件已经是二进制，仍可能留有外部符号引用待处理？</summary><p>.o。可重定位目标文件已含机器码，通常还要链接其他模块。.s 与 .i 是文本。</p></details></article><article id="read-8"><h2>8　性能指标与类型转换</h2><p>处理器每秒 30 亿拍，能不能每秒执行 30 亿条指令？还要知道平均每条指令用了几拍。</p><p>Hz 表示每秒多少个周期。bit 是一个二进制位，字节 B 等于 8 bit。一个数占的位数越多，能表示的不同位模式就越多。</p><h3>把单位一直约掉</h3><p>主频 f 的单位是 Hz，每拍所需时间 T = 1/f。CPI 是平均每条指令需要的周期数。若指令快慢不同，要按实际执行次数占比加权，不能直接对各类 CPI 取算术平均。</p><pre>CPU 执行时间 = 指令条数 × 平均 CPI × T = 指令条数 × 平均 CPI ÷ f</pre><pre>IPS = f ÷ 平均 CPI　　MIPS = IPS ÷ 10<sup>6</sup></pre><blockquote>执行 6 亿条指令，75% 用 1 拍，25% 用 3 拍。平均 CPI 为 0.75×1 + 0.25×3 = 1.5，总周期为 9 亿。主频 3 GHz 时耗时 0.3 s，速度为 2000 MIPS。</blockquote><p>IPS 统计每秒执行多少条指令，MIPS 以百万条为单位。FLOPS 则数每秒完成多少次浮点运算，一条指令可能包含多次这样的运算。不同指令集完成同一工作所需条数也可能不同，比较任务用时最直接。</p><div class="tablewrap"><table><tr><th>前缀</th><th>k / M / G</th><th>T / P</th><th>E / Z</th></tr><tr><td>十进制倍率</td><td>10³ / 10⁶ / 10⁹</td><td>10¹² / 10¹⁵</td><td>10¹⁸ / 10²¹</td></tr></table></div><p>Hz、IPS、FLOPS 的量级按十进制。存储容量应看题设，常见二进制写法为 1 KiB = 2¹⁰ B，1 MiB = 2²⁰ B。把 bit/s 换成 B/s 时还要除以 8。</p><h3>同一串位，为什么会有两个数值</h3><p>8 位无符号数从 0 到 255。8 位有符号补码的最高位权为 −128，其余位权照常为正，范围从 −128 到 127。例如 11111110 作为无符号数是 254，作为补码是 −2。</p><div class="tablewrap"><table><tr><th>教材中的整数转换模型</th><th>位模式怎样处理</th></tr><tr><td>同宽的有符号、无符号互转</td><td>保留原位，改变最高位的解释</td></tr><tr><td>变窄</td><td>丢掉容纳不了的高位，留下低位</td></tr><tr><td>变宽，源为有符号补码</td><td>高位复制旧符号位</td></tr><tr><td>变宽，源为无符号</td><td>高位补 0</td></tr></table></div><aside>这是常见补码机器的题目模型。扩大位宽先看源类型，缩窄时别假定数值仍能保留。具体语言对超出目标有符号类型范围的转换还涉及实现约定。</aside><h3>浮点范围很大，为何整数仍可能变</h3><p>浮点数像科学记数法，指数决定大致范围，有效位决定能写得多细。以常见 32 位 int 与 IEEE 754 单、双精度为例。</p><div class="tablewrap"><table><tr><th>转换</th><th>能否覆盖原范围</th><th>精度</th></tr><tr><td>int → float</td><td>能</td><td>有效位仅 24 位，有些整数会被舍入</td></tr><tr><td>int → double</td><td>能</td><td>53 个有效位足够精确保存 32 位整数</td></tr><tr><td>float → double</td><td>能</td><td>有限数可精确保留</td></tr><tr><td>double → float</td><td>可能超出</td><td>也可能舍入</td></tr><tr><td>float 或 double → int</td><td>可能超出</td><td>可表示时去掉小数，向 0 截断</td></tr></table></div><blockquote>16 777 217 = 2²⁴+1 转成单精度，按最邻近、偶数优先舍入会变成 16 777 216。−3.9 转 int 得 −3，和向下取整得到的 −4 不同。浮点转整数越界不可套用截低位规则。</blockquote><details><summary>主频 2 GHz、平均 CPI 为 4，执行 10 亿条指令需要多久？</summary><p>2 s。共 40 亿个周期，每秒 20 亿个周期，需 2 秒。</p></details><details><summary>把 8 位有符号补码 10000001 扩成 16 位，补入哪一组位？</summary><p>11111111。源是负的有符号补码，扩展时重复符号位 1。</p></details><details><summary>32 位 int 转哪种类型一定可以精确保留所有整数？</summary><p>IEEE 双精度 double。双精度有 53 个二进制有效位。单精度虽覆盖范围，却不能逐个表示全部 32 位整数。</p></details></article><article id="read-9"><h2>9　移位、标志与浮点数</h2><p>一次减法的机器结果最高位是 1，被减数就一定更小吗？位宽有限，溢出会把结果卷回另一端。</p><p>补码用最高位表示负权。8 位计算只留下结果的低 8 位。若真实结果落在能表示的范围之外，就要区分数学结果与机器位模式。</p><h3>左移看溢出，右移看补位</h3><div class="tablewrap"><table><tr><th>固定字长移动 1 位</th><th>移出与补入</th><th>数学效果与条件</th></tr><tr><td>逻辑左移</td><td>扔掉最高位，最低补 0</td><td>无符号数乘 2，移出 1 时越界</td></tr><tr><td>补码算术左移</td><td>同样扔掉最高位，最低补 0</td><td>有符号数乘 2，符号位改变说明溢出</td></tr><tr><td>逻辑右移</td><td>丢最低位，最高补 0</td><td>无符号除以 2 向下取整</td></tr><tr><td>补码算术右移</td><td>丢最低位，最高补原符号</td><td>有符号除以 2 向下取整</td></tr></table></div><blockquote>−5 的 8 位补码为 11111011。算术右移成 11111101，即 −3。逻辑右移得到 01111101，即 125。两种右移若移出 1，都丢掉了半个单位的信息。</blockquote><h3>先做 A − B，再看四面小旗</h3><p>ZF 表示保留的结果是否为零，SF 复制最高位，OF 表示有符号结果越界。按 x86 约定，CF 在无符号加法有进位、减法有借位时置 1。OF 和 CF 可以各自出现，含义不同。</p><div class="tablewrap"><table><tr><th>A 和 B 的关系</th><th>按无符号解释</th><th>按有符号补码解释</th></tr><tr><td>等于</td><td>ZF = 1</td><td>ZF = 1</td></tr><tr><td>不等于</td><td>ZF = 0</td><td>ZF = 0</td></tr><tr><td>小于</td><td>CF = 1</td><td>SF ≠ OF</td></tr><tr><td>小于或等于</td><td>CF = 1 或 ZF = 1</td><td>SF ≠ OF 或 ZF = 1</td></tr><tr><td>大于</td><td>CF = 0 且 ZF = 0</td><td>SF = OF 且 ZF = 0</td></tr><tr><td>大于或等于</td><td>CF = 0</td><td>SF = OF</td></tr></table></div><blockquote>8 位有符号数 127 − (−1) 的真值是 128，超出 127，留下 10000000。此时 SF=1、OF=1，两者相同，且 ZF=0，所以 127 确实大于 −1。无符号解释则是 127 小于 255。</blockquote><h3>IEEE 754 如何用有限的位写小数</h3><p>把位串拆成符号 S、无符号阶码 E、小数字段 F。F 在下面公式里表示二进制小数 0.f₁f₂…，例如 .101₂ = 1/2 + 1/8。偏置值记为 bias，把负指数平移到无符号范围。</p><pre>规格化值 = (−1)<sup>S</sup> × (1 + F) × 2<sup>E − bias</sup></pre><pre>非规格化值 = (−1)<sup>S</sup> × F × 2<sup>1 − bias</sup></pre><div class="tablewrap"><table><tr><th>参数</th><th>单精度 float</th><th>双精度 double</th></tr><tr><td>总位数及 S / E / 小数字段</td><td>32，1 / 8 / 23</td><td>64，1 / 11 / 52</td></tr><tr><td>偏置与规格化有效位数</td><td>127，24 位</td><td>1023，53 位</td></tr><tr><td>规格化真指数</td><td>−126 至 127</td><td>−1022 至 1023</td></tr><tr><td>最小规格化正数</td><td>2<sup>−126</sup></td><td>2<sup>−1022</sup></td></tr><tr><td>最大有限正数</td><td>(2 − 2<sup>−23</sup>) × 2<sup>127</sup></td><td>(2 − 2<sup>−52</sup>) × 2<sup>1023</sup></td></tr><tr><td>最小非规格化正数</td><td>2<sup>−149</sup></td><td>2<sup>−1074</sup></td></tr></table></div><p>先由阶码判断大类，再由小数字段决定具体情况。</p><div class="tablewrap"><table><tr><th>阶码 E</th><th>小数字段</th><th>判定</th></tr><tr><td>全 0</td><td>全 0</td><td>按符号得到 +0 或 −0</td></tr><tr><td>全 0</td><td>非 0</td><td>非规格化，隐藏的整数位为 0</td></tr><tr><td>既非全 0 也非全 1</td><td>任意</td><td>规格化，隐藏的整数位为 1</td></tr><tr><td>全 1</td><td>全 0</td><td>正或负无穷大</td></tr><tr><td>全 1</td><td>非 0</td><td>NaN，非数</td></tr></table></div><aside>最小单精度非规格化正数只保留最末一位，F = 2⁻²³。指数仍用 −126，相乘为 2⁻¹⁴⁹。此时不能照搬规格化数的隐含 1。</aside><details><summary>8 位补码 −3 算术右移 1 位是多少？</summary><p>−2。复制符号位并丢掉末位，相当于 −1.5 向下取整，结果是 −2。</p></details><details><summary>A−B 后 SF=1、OF=1、ZF=0，作为有符号数应怎样比较？</summary><p>A 大于 B。SF 和 OF 一致排除小于。ZF 为 0 又排除了相等。</p></details><details><summary>IEEE 754 单精度的阶码全 1，小数字段只有末位为 1，表示什么？</summary><p>NaN。阶码全 1 且小数字段非 0 属于 NaN。无穷要求小数字段全 0。</p></details><details><summary>单精度规格化数为何能有 24 个有效二进制位？</summary><p>23 位小数字段外还有隐含的 1。规格化数的整数部分必为 1，存储时省掉，计算时补回。</p></details></article><article id="read-10"><h2>10　字节序与存储芯片</h2><p>同一个十六进制数，换台机器看内存，四个字节可能倒过来。数的高低位和内存地址的高低是两件事。</p><p>一个十六进制数字表示 4 位，两个十六进制数字正好占 1 B。这里按字节编址，每个地址对应一个字节。</p><h3>先拆字节，再排地址</h3><p>把 0xA1B2C3D4 从左往右拆成 A1、B2、C3、D4。A1 是最高有效字节 MSB，D4 是最低有效字节 LSB。大端让 A1 住低地址，小端让 D4 住低地址。每个字节内部两个十六进制数码的顺序不变。</p><div class="tablewrap"><table><tr><th>从地址 A 起</th><th>A</th><th>A+1</th><th>A+2</th><th>A+3</th></tr><tr><td>大端</td><td>A1</td><td>B2</td><td>C3</td><td>D4</td></tr><tr><td>小端</td><td>D4</td><td>C3</td><td>B2</td><td>A1</td></tr></table></div><pre>按 b 字节自然对齐时，起始地址 mod b = 0</pre><blockquote>在字长 32 位、采用自然对齐的典型系统里，字节占 1 B，任意地址都可以。半字占 2 B，要从偶数地址开始。一个字占 4 B，起始地址须为 4 的倍数。地址 6 可放对齐的半字，放 4 B 的字却会跨过 7 和 8 的边界。</blockquote><h3>同样是随机访问，为何主存不用全套 SRAM</h3><div class="tablewrap"><table><tr><th>观察点</th><th>SRAM 静态随机存储器</th><th>DRAM 动态随机存储器</th></tr><tr><td>一位靠什么保存</td><td>双稳态电路，供电时可保持状态</td><td>电容里的电荷，会逐渐流失</td></tr><tr><td>读出与刷新</td><td>读出不破坏原值，无须定时刷新</td><td>读出后要再生，还须定期刷新</td></tr><tr><td>速度与成本</td><td>快，单位位成本高</td><td>相对慢，单位位成本低</td></tr><tr><td>密度与用途</td><td>集成度较低、容量通常较小，适合 Cache、TLB 快表</td><td>密度与容量较高，适合大容量主存</td></tr></table></div><aside>静态说的是通电后不必周期刷新。SRAM、DRAM 都是易失性存储器。ROM 及 Flash 断电后仍能保存数据，属于非易失性存储器。</aside><h3>从出厂固化到电擦除</h3><div class="tablewrap"><table><tr><th>种类</th><th>用户能怎样改变内容</th></tr><tr><td>掩膜型 MROM</td><td>制造时确定内容，用户无法重写</td></tr><tr><td>可编程 PROM</td><td>用户可写一次</td></tr><tr><td>可擦可编程 EPROM</td><td>部分型号用紫外线整片擦除，之后再写</td></tr><tr><td>电可擦可编程 EEPROM</td><td>用电信号擦除后再编程</td></tr><tr><td>Flash 闪存</td><td>以块为擦除单位。已有内容的存储位置要先擦除才能重新编程，也可先写其他空闲页</td></tr></table></div><details><summary>把 0x11AABB22 按小端放到 100 至 103 号地址，101 号放什么？</summary><p>BB。从低地址依次是 22、BB、AA、11。逆序的是字节，字节内部不颠倒。</p></details><details><summary>32 位字按 4 B 自然对齐，哪个起始地址合适？</summary><p>12。12 是 4 的整数倍。10 只能满足 2 B 对齐，15 连 2 B 对齐也不满足。</p></details><details><summary>哪类存储器读后通常要再生，还要定期刷新？</summary><p>DRAM。DRAM 以电容存储，读出会影响电荷，平时还会漏电，两类操作都有必要。</p></details></article><article id="read-11"><h2>11　磁盘访问与 RAID</h2><p>磁头已经移到正确的磁道，为什么还要等？目标扇区可能正好转过去，得让盘片再转回来。</p><p>磁道是一圈记录区域，扇区是圈上的一段。盘面旋转，磁头可以沿半径移动。以下使用教材中的理想机械盘模型。</p><h3>三个地址字段，三个耗时阶段</h3><p>传统 CHS 地址中的柱面号 C 选择半径。不同盘面半径相同的磁道叠成一个柱面。磁头号 H 选盘面，扇区号 S 再定位到这一圈的某段。这里以扇区为磁盘读写的基本单位，传输率常用 B/s。</p><pre>访问时间 = 寻道时间 + 旋转等待时间 + 数据传输时间</pre><pre>转速为 r 转/分时，一圈 60/r 秒，平均旋转等待 30/r 秒</pre><blockquote>7200 转/分等于每秒 120 圈。一圈约 8.33 ms，若到达时的目标角度均匀分布，平均等 4.17 ms。假定寻道用 5 ms，再传完 1/8 磁道需 1.04 ms，合计约 10.21 ms。</blockquote><aside>若给定扇区位置就按实际角度计算。若 r 的单位改为转/秒，半圈等待要写成 1/(2r) 秒。两种写法见第 30 页。</aside><h3>多块盘如何协作</h3><p>把连续内容切成条带分给多块盘可以并行工作。镜像直接多存一份，奇偶校验则用一组块共同算出冗余信息。只追求并行不一定能容忍坏盘。</p><div class="tablewrap"><table><tr><th>级别</th><th>组织方式</th><th>辨别线索</th></tr><tr><td>RAID 0</td><td>只分条带，无校验和副本</td><td>并行速度有优势，单盘故障就可能丢失数据</td></tr><tr><td>RAID 1</td><td>两份或更多镜像</td><td>写多份，靠副本保留数据</td></tr><tr><td>RAID 2</td><td>用海明码加入纠错位</td><td>识别关键词“海明纠错”</td></tr><tr><td>RAID 3</td><td>教材按位交叉奇偶校验介绍</td><td>细粒度条带，另设校验盘</td></tr><tr><td>RAID 4</td><td>按块交叉奇偶校验</td><td>校验集中在一块独立盘</td></tr><tr><td>RAID 5</td><td>按块组织并分散各条带校验</td><td>校验块轮换到不同盘，不设固定校验盘</td></tr></table></div><blockquote>一条带只有两份数据 1010 与 1100 时，按位异或得到校验 0110。若第一份丢失，用 1100 异或 0110 可还原 1010。单校验冗余不能同时恢复同一组里任意两个未知值。</blockquote><details><summary>6000 转/分的盘平均需等待旋转多久？</summary><p>5 ms。60/6000=0.01 秒是一整圈，平均取半圈得到 5 ms。</p></details><details><summary>同一半径、不同盘面上的磁道合起来称什么？</summary><p>柱面。柱面选择径向位置，磁头号再选择哪一个面。</p></details><details><summary>想按块校验，但不希望所有校验都集中在一块盘，选哪种？</summary><p>RAID 5。RAID 5 将各条带的校验块分散存放。RAID 4 用独立校验盘，RAID 0 没有冗余。</p></details></article><article id="read-12"><h2>12　Cache 映射与写策略</h2><p>把常翻的书放到小书架，先得知道一本书允许放在哪几格。再看哪本书能被换走，以及改动后要不要马上送回库房。</p><p>Cache 是主存与处理器之间的小容量高速存储器。主存按块装入，Cache 中容纳一块的位置称为行。找到有效副本叫命中。</p><h3>三种映射可以用同一个公式</h3><p>设字节地址共 m 位，块大小 B 字节，共 L 行，分 g 组。每组的行数就是路数。以下 B、L、g 都取 2 的幂。先用地址除以 B，商是主存块号，余数是块内偏移。</p><pre>组号 = 主存块号 mod g　　标记值 = ⌊主存块号 / g⌋</pre><pre>偏移位数 = log₂ B　　索引位数 = log₂ g　　标记位数 = m − log₂ g − log₂ B</pre><div class="tablewrap"><table><tr><th>映射</th><th>候选位置</th><th>从高位到低位</th></tr><tr><td>直接映射</td><td>每组 1 行，g=L。行号是块号 mod L</td><td>标记、行号、块内偏移</td></tr><tr><td>组相联</td><td>组号固定，组内任意一行</td><td>标记、组号、块内偏移</td></tr><tr><td>全相联</td><td>只有 1 组，可放到任意行</td><td>标记、块内偏移，中间索引占 0 位</td></tr></table></div><blockquote>12 位字节地址 0x2B6，块长 16 B，8 行两路，故 4 组。地址为 001010 11 0110，标记是 10，组号 3，偏移 6。在组 3 里并行检查两个标记及有效位。</blockquote><p>每行除了数据块还要存 Tag 和 Valid。标记吻合但有效位为 0 仍是未命中。回写法还要维护 Dirty 脏位。替换信息可以按行或组组织，占多少位要看算法和路数。计算 Cache 总容量时要先确认是否只问数据区。</p><h3>写一次，主存跟着变吗</h3><div class="tablewrap"><table><tr><th>何时判断</th><th>选择</th><th>发生的动作</th></tr><tr><td>写命中</td><td>全写法，也叫直写 write-through</td><td>更新 Cache 并把写操作送往主存，常用写缓冲减小等待</td></tr><tr><td>写命中</td><td>回写 write-back</td><td>先改 Cache 并置脏，被替换的脏块要写回</td></tr><tr><td>写未命中</td><td>写分配 write-allocate</td><td>把所在块放入 Cache，再按相应写策略处理，装入细节依题</td></tr><tr><td>写未命中</td><td>非写分配 no-write-allocate</td><td>本次直接写主存，不调入该块</td></tr></table></div><p>直写常配非写分配，回写常配写分配。前一个问题问两份数据何时同步，后一个问题问发生缺失时要不要取回整块。</p><div class="tablewrap"><table><tr><th>替换算法</th><th>怎样选牺牲者</th></tr><tr><td>RAND 随机</td><td>在候选行中随机选一行</td></tr><tr><td>FIFO 先进先出</td><td>最早被调入的先走，命中不改变到达次序</td></tr><tr><td>LRU 最近最久未使用</td><td>看上一次访问时刻，最久没用的先走</td></tr><tr><td>LFU 最不经常使用</td><td>看规定时段内的累计访问次数，次数最少的先走</td></tr></table></div><aside>先用可用的无效行。组满后才需要在组内挑选。直接映射只有一名候选，不用比较替换优先级。</aside><details><summary>32 位字节地址，64 B 的块、128 行、4 路组相联。标记占几位？</summary><p>21。偏移 6 位，组数 128÷4=32，组号 5 位，标记 32−6−5=21 位。</p></details><details><summary>回写 Cache 中某行有效且脏，被另一块替换时应如何处理？</summary><p>先保存这份已改内容到下一级。下一级尚未得到最新值。换出前需保住脏块内容，可通过写缓冲完成。</p></details><details><summary>某组依次装入 A、B，再次命中 A。现必须淘汰一块，FIFO 和 LRU 各选谁？</summary><p>FIFO 选 A，LRU 选 B。A 入组早但刚被使用。FIFO 看到达时刻，LRU 看最后访问时刻。</p></details></article><article id="read-13"><h2>13　寻址、寄存器与指令</h2><p>一条指令里写着 20。它可能就是数值 20，也可能告诉你“去 20 号格找地址”。先把取数路线画出来，就能数清访存次数。</p><p>形式地址 A 是指令中写的字段。M[x] 表示主存 x 处的内容，R[i] 表示寄存器的值。EA 为最终访问的有效地址。</p><h3>看方括号套了几层</h3><div class="tablewrap"><table><tr><th>寻址方式</th><th>结果从哪里来</th><th>取数访存</th></tr><tr><td>立即</td><td>直接用 A</td><td>0</td></tr><tr><td>直接</td><td>EA=A，读 M[A]</td><td>1</td></tr><tr><td>一次间接</td><td>EA=M[A]，再读 M[EA]</td><td>2</td></tr><tr><td>寄存器</td><td>直接用 R[i]</td><td>0</td></tr><tr><td>寄存器间接</td><td>EA=R[i]，读 M[EA]</td><td>1</td></tr><tr><td>相对</td><td>EA=PC 的内容 + A</td><td>1</td></tr><tr><td>基址</td><td>EA=BR 的内容 + A</td><td>1</td></tr><tr><td>变址</td><td>EA=IX 的内容 + A</td><td>1</td></tr></table></div><blockquote>设 A=20，M[20]=60，M[60]=91。立即得到 20，直接读到 60，一次间接则先取 60 这个地址，再取到 91。若寄存器已经保存 60，就只需访问主存一次。</blockquote><p>三种偏移寻址的算式长得很像。重定位时 BR 是一整段程序的基准，A 是段内偏移。访问数组时 A 常为数组基址，IX 随循环改变。相对寻址以 PC 为基准，方便让转移目标跟随程序移动。</p><aside>表中忽略取指、写回、地址翻译和 Cache 的影响，按需要读一个存储器操作数来计数。相对转移通常从取完当前指令的 PC 起算，注意偏移的符号扩展与按字还是字节计量。若只计算跳转目标，未必真的去那里取数据。</aside><h3>寄存器里放的是地址还是内容</h3><div class="tablewrap"><table><tr><th>寄存器</th><th>作用</th><th>教材中程序员可见</th></tr><tr><td>PC 程序计数器</td><td>后续要取的指令地址</td><td>是</td></tr><tr><td>IR 指令寄存器</td><td>刚取到、正处理的指令</td><td>否</td></tr><tr><td>MAR 存储器地址寄存器</td><td>本次读写的主存地址</td><td>否</td></tr><tr><td>MDR 存储器数据寄存器</td><td>主存刚读出的内容或待写入的数据</td><td>否</td></tr><tr><td>GPRs 通用寄存器组</td><td>操作数、地址、中间结果</td><td>是</td></tr><tr><td>FR / PSW 标志或程序状态字</td><td>运算标志与处理器状态</td><td>是，部分控制位受权限限制</td></tr></table></div><blockquote>取指可简化为 MAR ← PC，MDR ← M[MAR]，IR ← MDR，同时按指令长度推进 PC。能随控制流改变的 PC 不一定能像通用寄存器一样任意直接写入。</blockquote><h3>读懂 x86 常见动作</h3><div class="tablewrap"><table><tr><th>助记符</th><th>关注什么</th></tr><tr><td>mov / lea</td><td>mov 送数据，lea 只算有效地址。例如 lea 取数组元素的地址，不取其值</td></tr><tr><td>push / pop</td><td>入栈 / 出栈，栈后进先出</td></tr><tr><td>cmp / test</td><td>cmp 做减法比较，test 做按位与测试。都更新标志，不留下算术或逻辑结果</td></tr><tr><td>shl / shr</td><td>逻辑左移 / 逻辑右移</td></tr><tr><td>jcc</td><td>按标志条件跳转，je 看相等，jne 看不等</td></tr><tr><td>call / ret</td><td>调用时把返回地址压栈，返回时弹出该地址恢复执行</td></tr></table></div><details><summary>指令内 A=12，M[12]=36，M[36]=5。一次间接寻址的 EA 和操作数各是什么？</summary><p>36 和 5。第一读取得最终地址，第二读取得数据。两次读主存，未算取指。</p></details><details><summary>按字节编址，转移指令从 100 开始占 4 B，取完后 PC 为基准，偏移 −8 B，目标为多少？</summary><p>96。下一条地址 104，叠加 −8 后得到 96。别从 100 开始减。</p></details><details><summary>要得到一个内存操作数的地址而不读它本身，应考虑哪条指令？</summary><p>lea。lea 将地址计算的结果交给目标寄存器。test 更新标志，pop 读取栈顶数据。</p></details></article><article id="read-14"><h2>14　指令风格与控制器</h2><p>把内存中的一个数加 1，可以用一条复杂指令，也可以拆成取数、加法、存回三条。谁来决定每一步该打开哪条通路？</p><p>处理器里有寄存器、算术逻辑单元和连接它们的通路。控制器选择谁输出、做哪种运算、谁写入。</p><h3>精简或复杂，比较的是典型设计</h3><div class="tablewrap"><table><tr><th>维度</th><th>CISC 复杂指令系统</th><th>RISC 精简指令系统</th></tr><tr><td>操作与格式</td><td>操作多样，格式多，常用变长</td><td>较规整，格式少，经典模型常定长</td></tr><tr><td>谁访问主存</td><td>多种运算指令都可带存储器操作数</td><td>通常只有加载 Load 和存储 Store</td></tr><tr><td>通用寄存器数量</td><td>传统设计相对少</td><td>往往较多，方便保留中间量</td></tr><tr><td>控制器倾向</td><td>多见微程序控制</td><td>多见硬布线控制</td></tr><tr><td>流水组织</td><td>也可流水，译码和控制较复杂</td><td>规整有利于流水，不要求一定流水化</td></tr><tr><td>编译器的工作</td><td>可利用专用指令直接表达复杂操作</td><td>更依赖编译优化，组合简单指令完成任务</td></tr></table></div><blockquote>RISC 形式可以写作 LOAD R1,[A] → ADD R1,1 → STORE [A],R1。CISC 风格可以用一个对内存操作数加 1 的指令。条数少并不能单独推出执行时间短，还要看周期数和主频。</blockquote><h3>控制信号从哪里来</h3><p>硬布线控制把指令译码、当前节拍和状态输入逻辑电路，直接生成控制信号，速度快，但改动控制逻辑较难。微程序控制把控制步骤放在控制存储器，逐条读出微指令，通常较慢，但扩展和修改相对方便。</p><p>一条机器指令可对应一段微程序。微程序由多条微指令组成，一条微指令可同时发出多条相容的微命令。例如“允许 R1 输出”和“允许暂存器写入”一起实现“把 R1 送进暂存器”这个微操作。</p><div class="tablewrap"><table><tr><th>格式</th><th>一拍能说明什么</th><th>长度取舍</th></tr><tr><td>水平型</td><td>并排列出多个可同时进行的动作</td><td>一条微指令较长，整段微程序可较短</td></tr><tr><td>垂直型</td><td>常须译码，偏向按顺序完成动作</td><td>一条微指令较短，整段微程序往往较长</td></tr></table></div><p>同一组微命令还可以选择不同的编码办法。</p><div class="tablewrap"><table><tr><th>编码</th><th>怎么选信号</th></tr><tr><td>直接编码</td><td>一个控制位直接连一个微命令，无须先译码</td></tr><tr><td>字段直接编码</td><td>互斥命令放同一字段，相容命令分到不同字段，字段各自译码</td></tr><tr><td>字段间接编码</td><td>某字段须结合另一字段的取值才能确定含义</td></tr></table></div><aside>若 3 个输出命令争用同一总线，一拍最多选一个。字段再预留一个“不输出”，共 4 种状态，用 2 位即可。不互斥且要同时发出的命令不能这样挤在一起。</aside><details><summary>哪项符合典型 Load/Store 设计？</summary><p>先把内存操作数加载到寄存器再运算。典型 RISC 让访存与寄存器运算分工，规整格式恰好有利于流水执行。</p></details><details><summary>7 个互斥微命令，另有全不选状态，字段直接编码至少几位？</summary><p>3。8 种选择用 3 位即可表示。若直接一位对应一个微命令才会用到 7 位。</p></details><details><summary>希望同一拍同时控制多个微操作，允许微指令较长，优先考虑哪种？</summary><p>水平型。水平型能同时列出多组相容动作，以较宽的控制字换取并行能力。</p></details></article><article id="read-15"><h2>15　流水线与并行</h2><p>第一条指令还没写回，第二条已经开始译码。流水线怎样让同一时刻有多条指令在工作，又为什么有时必须停一拍？</p><p>时钟周期简称一拍。流水线把一条指令拆成多段，让不同指令同时使用不同部件。吞吐量表示一段时间能完成多少工作。</p><h3>一条指令走过五站</h3><div class="tablewrap"><table><tr><th>阶段</th><th>做什么</th></tr><tr><td>IF 取指</td><td>按 PC 取下一条指令，更新 PC</td></tr><tr><td>ID 译码</td><td>辨认指令和源操作数，读寄存器</td></tr><tr><td>EX 执行</td><td>算术逻辑运算，或计算有效地址、转移目标</td></tr><tr><td>MEM 访存</td><td>需要时读或写数据存储器</td></tr><tr><td>WB 写回</td><td>需要时把结果送回寄存器</td></tr></table></div><pre>理想单发射流水线完成 n 条指令需 k + n − 1 拍，k 为级数，假定每级一拍且没有停顿</pre><blockquote>五级流水执行 4 条，第一条走完要 5 拍，其余每隔 1 拍完成一条，共 8 拍。吞吐量提高，单条从头到尾仍要经过全部阶段。</blockquote><div class="tablewrap"><table><tr><th>冒险</th><th>为什么等</th><th>处理思路</th></tr><tr><td>结构冒险</td><td>同一拍抢同一件硬件，例如取指和访存共用一个端口</td><td>错开时间，或增加独立资源</td></tr><tr><td>数据冒险</td><td>后面的指令要用前面尚未产生的结果</td><td>能转发就提前送过去，否则停顿</td></tr><tr><td>控制冒险</td><td>条件转移的方向未定，下一条取谁还不确定</td><td>等结果，或预测并在猜错时清除误取指令</td></tr></table></div><h3>多发射、分得更细、流更多</h3><p>超标量由硬件动态安排同一拍发射多条指令。超长指令字 VLIW 让编译器预先把可并行的操作打包，属于静态多发射。超流水线则细分流水段，争取缩短一拍、提高主频。</p><p>Flynn 分类从左到右数指令流 I 与数据流 D，S 表示单个、M 表示多个。一条指令流也可以流水化。</p><div class="tablewrap"><table><tr><th>分类</th><th>指令流 / 数据流</th><th>典型情形</th></tr><tr><td>SISD</td><td>单 / 单</td><td>普通单处理器，也能采用流水线</td></tr><tr><td>SIMD</td><td>单 / 多</td><td>一条向量加法同时处理数组中多对数据，例如向量、阵列处理器</td></tr><tr><td>MISD</td><td>多 / 单</td><td>同一数据流经多条指令流处理，通用计算机中很少见</td></tr><tr><td>MIMD</td><td>多 / 多</td><td>多核、共享存储多处理机、多计算机系统</td></tr></table></div><h3>两个线程能否在同一拍发射</h3><p>细粒度多线程按拍轮换就绪线程，切换开销低。粗粒度遇到长延迟阻塞才换线程，典型模型需要清空并重填流水线。两者每拍都只从一个线程发射。SMT 即同时多线程，才允许同一拍发射不同线程的指令。</p><blockquote>*多核**把多个物理核心集成在一块芯片。超线程是 SMT 的一种实现，为各硬件线程分别保存 PC、寄存器等状态，让它们共享核心内的执行部件、Cache 等资源。</blockquote><aside>共享物理地址空间并不意味着处处一样快。UMA 统一存储访问中，各 CPU 访问各处内存的延迟大致相同。NUMA 非统一存储访问中，延迟与请求处理器、内存位置有关，一般本地快、远端慢。</aside><details><summary>五级理想单发射流水线处理 9 条指令，且总共多停了 2 拍，需要几拍？</summary><p>15。先算 5+9−1=13 拍，再加两个额外的停顿周期。</p></details><details><summary>前条 load 的数据还没取回，后一条加法就要使用它，属于什么冒险？</summary><p>数据冒险。两条指令有数据依赖，读发生得太早。结构冒险强调争用同一个硬件部件。</p></details><details><summary>同一核心某一拍分别向执行部件发射线程 A 和线程 B 的指令，体现什么技术？</summary><p>同时多线程 SMT。按拍轮换仍是每拍选一个线程。同一拍混合多个线程是 SMT 的关键。</p></details><details><summary>一条指令同时为向量中多个数乘 2，按 Flynn 属于什么？</summary><p>SIMD。只有一个指令流，却把相同操作用于多个数据，故为单指令流多数据流。</p></details></article><article id="read-16"><h2>16　总线与异步握手</h2><p>一方发出“请读”，另一方回答“好了”。两方分别在什么时候可以把信号撤掉？这就是三种异步握手的区别。</p><p>总线是一组共享的通信线路。发起本次操作的一方叫主设备，接收请求并配合操作的一方叫从设备。信号置为有效称为发出，恢复无效称为撤销。</p><h3>三组线分别送什么</h3><div class="tablewrap"><table><tr><th>线路</th><th>承载的信息</th></tr><tr><td>地址线</td><td>主设备给出的主存单元位置或 I/O 端口地址</td></tr><tr><td>数据线</td><td>传输指令和数据，某些中断响应周期还传中断类型号</td></tr><tr><td>控制线</td><td>读写命令、总线请求与允许、中断请求与响应、确认等</td></tr></table></div><p>按数据宽度看，串行逐位传送，并行一次传多位。按地址能用几次看，非突发每给一次地址只传一次数据，突发先给首地址，再连续传送多个数据项。</p><blockquote>要读连续 4 个字，非突发通常需要 4 次地址阶段。若支持一次传 4 个字的突发，给一次首地址就能连续取回。这里比较地址阶段数，实际周期还取决于定时。</blockquote><h3>四种办法协调速度</h3><div class="tablewrap"><table><tr><th>定时</th><th>参与者怎样配合</th></tr><tr><td>同步</td><td>共享时钟，按约定节拍进行</td></tr><tr><td>异步</td><td>不用统一时钟，靠请求与回答握手</td></tr><tr><td>半同步</td><td>仍有时钟，慢设备用 WAIT 加入等待周期</td></tr><tr><td>分离式</td><td>请求和应答分成两段，从设备准备期间先释放总线</td></tr></table></div><p>若采用异步握手，决定撤销动作的条件还有三种。</p><div class="tablewrap"><table><tr><th>异步握手</th><th>主设备撤请求</th><th>从设备撤回答</th></tr><tr><td>不互锁</td><td>发出请求后等约定时长</td><td>发出回答后等约定时长</td></tr><tr><td>半互锁</td><td>看到回答以后</td><td>发出回答后等约定时长</td></tr><tr><td>全互锁</td><td>看到回答以后</td><td>看到请求已撤销以后</td></tr></table></div><aside>半同步仍使用统一时钟，半互锁属于异步握手。两者描述的维度不同。</aside><details><summary>从设备须等主设备撤掉请求才撤回答，属于哪种握手？</summary><p>全互锁。全互锁连最后一次撤销也依赖对方信号。半互锁的从方按定时撤销。</p></details><details><summary>使用统一时钟，遇到慢设备还能用 WAIT 延长周期，这是什么定时？</summary><p>半同步。半同步以时钟为基础，允许额外的等待节拍。</p></details><details><summary>中断响应周期内需要传递的中断类型号常走哪组线？</summary><p>数据线。类型号本身是要送入处理器的数据。发起中断请求与传送类型号是两个动作。</p></details></article><article id="read-17"><h2>17　从查询到 DMA</h2><p>从设备读一块数据时，CPU 可能一直盯着设备，也可能收到通知才去搬，还可以把搬运交给专门的控制器。</p><p>I/O 指输入与输出，设备接口用状态位说明是否就绪。中断是让处理器暂时转去处理事件的一种通知机制。</p><h3>围绕“搬运者”读题</h3><div class="tablewrap"><table><tr><th>问题</th><th>程序查询</th><th>程序中断</th><th>直接存储器访问 DMA</th></tr><tr><td>设备准备时</td><td>CPU 反复读取状态，忙等</td><td>CPU 可先算别的，等设备通知</td><td>CPU 可先算别的</td></tr><tr><td>谁搬数据</td><td>CPU 运行查询与传送指令</td><td>CPU 运行中断服务程序</td><td>DMA 控制器与设备、主存交互</td></tr><tr><td>经过 CPU 寄存器吗</td><td>经过</td><td>经过</td><td>数据本身无须经过</td></tr><tr><td>典型对象</td><td>简单接口，少量逐字传送</td><td>中低速设备，按事件搬运</td><td>高速块设备，大批量传送</td></tr><tr><td>计算和搬运是否重叠</td><td>忙等与搬运均占 CPU</td><td>设备准备能重叠，搬运仍占 CPU</td><td>传送可与计算重叠，但可能争用主存</td></tr></table></div><blockquote>读 1 个数据块时，CPU 先填起始地址、方向和传送计数，启动设备。DMA 在设备与主存之间直接传送相应数据。传送结束后，CPU 响应完成中断并检查结果。</blockquote><h3>CPU 和 DMA 都要用内存怎么办</h3><div class="tablewrap"><table><tr><th>方式</th><th>总线或存储周期怎样安排</th></tr><tr><td>停止 CPU 访存</td><td>让 DMA 连续占用一段时间，CPU 暂停主存访问</td></tr><tr><td>周期挪用</td><td>DMA 有需要时拿走一个或若干存储周期，用完就还</td></tr><tr><td>交替访存</td><td>事先划好相间的时间片，双方按固定时隙访问</td></tr></table></div><aside>DMA 直接搬运只说明数据路径。由 CPU 配置 DMA、处理结束中断以及双方可能等待内存，都与此兼容。周期挪用中的周期是存储周期，别直接套成一条 CPU 指令。</aside><details><summary>设备准备好了便发中断，由中断服务程序执行传送，谁实际搬运？</summary><p>CPU。中断只改变通知时机，CPU 执行服务程序进行数据传送。</p></details><details><summary>下面哪一项属于 DMA 启动前的准备？</summary><p>设置主存起始地址、方向和传送计数。DMA 要先知道数据往哪送、从哪里开始、送多少，CPU 预先写好这些参数。</p></details><details><summary>DMA 有需要才占一个主存周期，传一次就释放，属于哪种方式？</summary><p>周期挪用。按需占用、完成后立即归还是挪用。固定交替则事先分好时隙。</p></details></article></div></noscript>
+<div id="root" hidden>
+<a class="skip" href="#main">转至正文</a>
+<header id="header"></header>
+<div class="frame">
+<aside id="sidebar" aria-label="课程目录"></aside>
+<main tabindex="-1" id="main"></main>
+<aside id="rail" aria-label="页内导航"></aside>
+</div>
+<nav id="dock" aria-label="手机端导航"></nav>
+<dialog id="panel" aria-labelledby="panelTitle"></dialog>
+<div role="status" id="notice" aria-atomic="true"></div>
+</div>
+<script>
+(()=>{'use strict';
+const pages=[{"n":1,"sub":0,"title":"树的存储与遍历","scope":"双亲数组、孩子链表与查找方向；左孩子右兄弟转换、树与森林的两种遍历对应及命名","refs":["168—169","172"],"links":[2,3,4],"lead":"一本家谱里，找到小林的父亲和找齐小林的孩子，哪件事更快？答案取决于每个人的记录里写了谁。","key":"树只看关系，存储要看指针指向谁。树的后根，对应二叉树的中序。","pre":"树是一组有层次的结点。最上面的根没有双亲，向下直接相连的是孩子，同一双亲的孩子互为兄弟。","blocks":[["l","tree","从一张家谱读出两种存法","点一个结点，再切换要找的人。比较两种存法实际检查了几项。"],["#","把一条关系存在哪一端"],["p","在纸上，A 和 B 之间的一条线可以向上看也可以向下看。计算机里的指针只记一个方向。假设已知结点的数组下标，找到它自己的记录只花常数时间。"],["t",[["表示法","每项写什么","向上找双亲","向下找孩子"],["双亲表示法","数据和双亲下标，根可记作 −1","直接读出，O(1)","检查所有项，O(n)"],["孩子表示法","数组中放数据和链表头指针，链上依次是孩子","最坏扫过数组和各链，O(n)","找到表头后顺链列出 k 个孩子，O(1+k)"]]],["*","若 parent = [−1, 0, 0, 1, 1, 2]，从 4 往上读到 1。反过来找 1 的孩子，要找到所有值为 1 的位置，得到 3 和 4。别把数组下标和下标里存的数混在一起。"],["#","把一棵多叉树折成二叉树"],["p","森林是若干棵互不相交的树。把每个结点的**第一个孩子放到左边，下一个兄弟放到右边**。多棵树的根也看成兄弟，便能连成一棵二叉树。转完以后，右指针表示同一代的关系。"],["l","traverse","左孩子、右兄弟","切换访问顺序。每走一步，两幅图都点亮同一个结点。"],["t",[["何时访问根","单棵树","森林","对应的二叉树"],["先访问根，再处理孩子","先根","先序","先序，根左右"],["处理完孩子，再访问根","后根","中序","中序，左根右"]]],["*","假设 A 的孩子依次是 B、C，B 又有孩子 D。树的后根序列是 D B C A。转成二叉树后，B 的右边接 C，先走完 B 的左边 D，再访问 B、C，最后访问 A，仍是 D B C A。"],["!","部分教材把森林中序叫作森林后序。判断时看访问动作。二叉树的右边还连着兄弟，若套用二叉后序，兄弟会被排到当前结点之前。"]],"questions":[{"id":"1-0","p":1,"q":"已知结点下标，要频繁求双亲，应优先选哪种存法？","opts":["孩子链表","只保留每层的结点数","双亲数组"],"ans":2,"why":"双亲数组每项已存上级下标。孩子链表从上往下指，层数则不能唯一确定关系。"},{"id":"1-1","p":1,"q":"一棵树的后根遍历，对应左孩子右兄弟二叉树的哪种遍历？","opts":["后序","中序","先序"],"ans":1,"why":"左边囊括孩子们，访问完它们应先访问自己，再沿右边转到兄弟，即左、根、右。"},{"id":"1-2","p":1,"q":"双亲数组从 0 编号，值为 [−1,0,0,2,2,3]，谁是 2 的直接孩子？","opts":["3 和 4","0","3、4 和 5"],"ans":0,"why":"检查值等于 2 的数组位置。5 的双亲是 3，它是 2 的孙辈。"}]},{"n":2,"sub":0,"title":"哈夫曼编码与并查集","scope":"权、码长、WPL、平均长度、前缀与唯一译码、结点数；初始化、查根、合并、大小优化与路径压缩","refs":["180—182","183—185"],"links":[1,3,6],"lead":"输入法中常用字若能少敲一下，整段话就会缩短。哈夫曼树把这种直觉变成了一套可计算的规则。","key":"哈夫曼合并最轻的两棵树。并查集合并不同代表，查找时可以顺手压缩路径。","pre":"从根走到一片叶子，经过的边数是路径长度。把左、右两种走法分别记作 0、1，这条路就成了一串二进制码。","blocks":[["l","huffman","亲手合并最轻的两项","改变字符的出现次数，逐步合并。翻转编码方向后，观察总长度是否改变。"],["#","怎样把常见字符放在浅处"],["p","定长编码给每个字符相同的位数。变长编码允许常见字符走短路。**前缀编码**让所有字符都停在叶子上，任一码字都不会是另一个码字的开头。读到叶子就可输出一个字符，再回根继续。"],["p","若从权为 w 的叶子向上多走一条边，它对总长度的贡献就增加 w。每轮合并权最小的两棵树，相当于把这次加深的代价尽量压低。二进制哈夫曼算法得到最优前缀编码。等权时的选择和左右安排都可能改变码字，最小代价不变。"],[">","WPL = Σ(wᵢ × lᵢ) = 各次合并的新权值之和"],[">","平均码长 = WPL ÷ Σwᵢ"],["*","出现次数为 2、3、7、8。先合 2 与 3 得 5，再与 7 合成 12，最后与 8 合成 20。WPL = 5 + 12 + 20 = 37 bit。四个码长依次是 3、3、2、1，均长 37 ÷ 20 = 1.85 bit/字符。定长需要 20 × 2 = 40 bit。"],["!","权值是出现次数时，WPL 才直接表示总比特数。前缀编码一定唯一可译，逆命题不成立。例如 {0, 01} 可从末尾唯一解码，末位为 1 就取 01，否则取 0，但 0 是 01 的前缀。"],["p","二叉哈夫曼树每次都让两棵树变成一棵。n 个叶子合到只剩一棵须做 n−1 次，新增 n−1 个分支结点，共 2n−1 个结点，没有只带一个孩子的结点。"],["#","并查集怎样知道两个人是否同组"],["p","把每个小组画成一棵沿双亲指针向上走的树，根是代表。集合互不重叠。初始化 Initial 让每人自成一组，Find 从某人向上找根，Union 先找两个根，再把不同的根连起来。同根时什么都不改。"],["l","union","从长链到直达根结点","逐步合并，最后查找最深的结点。比较压缩前后的双亲数组。"],["t",[["优化","发生在何时","省在哪里"],["按大小合并","合并两个根时，让小树的根挂到大树的根下","被加深的结点所在树至少翻倍，树高不易失控"],["路径压缩","Find 返回时，把沿途非根结点的双亲改为根","同一条路下次可以少走几步，集合成员不变"]]],["*","判断新边会不会闭合回路，只需看它的两端是否已经同组。这就是下一页 Kruskal 算法使用并查集的原因。"]],"questions":[{"id":"2-0","p":2,"q":"有 7 个字符的二叉哈夫曼树共有几个结点？","opts":["7","13","14"],"ans":1,"why":"起初有 7 片叶，6 次合并各添一个内部结点，合计 13。"},{"id":"2-1","p":2,"q":"字符出现 1、2、5 次，最小 WPL 是多少？","opts":["16","11","8"],"ans":1,"why":"先把 1 和 2 合成 3，再把 3 与 5 合成 8。两轮代价 3 + 8 = 11。"},{"id":"2-2","p":2,"q":"Find(x) 对路径做了压缩，一定不变的是哪一项？","opts":["整棵树的高度","x 所属集合及这次查找的根","路径上每个结点的直接双亲"],"ans":1,"why":"压缩只在组内改连线。中间双亲可变，树高也可能变小。"}]},{"n":3,"sub":0,"title":"图的存储与最小生成树","scope":"矩阵、邻接表、十字链表、邻接多重表及指针；Prim、Kruskal、复杂度、唯一性和最短路径树","refs":["202—206","226—229"],"links":[2,4,41],"lead":"公交线路可以记成一张站点对照表，也可以只记实际开通的路。存图的选择，往往取决于接下来最常问的问题。","key":"十字链表让一条弧同时进入两条链。Prim 扩一棵树，Kruskal 把多棵树连起来。","pre":"点是顶点，连接是边。有方向的边叫弧，箭头从弧尾指向弧头。V 表示顶点数，E 表示边数，边上的权可以表示费用。","blocks":[["l","cross","沿着入弧和出弧找邻居","切换链的方向或选一个顶点。注意同一条弧在两条链中的身份。"],["#","空间花在空位还是指针上"],["t",[["图的存法","适用场景","怎么找边","空间量级"],["邻接矩阵","有向、无向，尤其稠密图","行列定位。简单无向图对一行或一列数相邻点即可求度","O(V²)"],["邻接表","有向、无向，尤其稀疏图","每个点只串起邻边。有向图普通出边表求入度需另找","O(V+E)"],["十字链表","有向图，常查两个方向","每条弧同时进弧尾的出链、弧头的入链","O(V+E)"],["邻接多重表","无向图，需要共同维护一条边","一条边挂在两个端点的链上，只存一份","O(V+E)"]]],["p","无向图的普通邻接表把一条边登记两次。多重表让两端共享同一个边结点，改变边的信息只用改一处。权为 0 也可能是合法边，统计带权矩阵时要按题目给出的无边标记判断。"],["t",[["结构","顶点里有什么","弧或边里有什么"],["十字链表","data、firstin 首条入弧、firstout 首条出弧","tailvex 弧尾、headvex 弧头、hlink 接同头、tlink 接同尾、info 附加信息"],["邻接多重表","data、firstedge 首条关联边","ivex 与 jvex 为两端，ilink 跟 i 端走，jlink 跟 j 端走，info 存边信息"]]],["#","最少花多少钱能把所有站连通"],["p","对带权、连通的无向图，要把 V 个点连起来且不绕圈，恰好需要 V−1 条边。在所有这种生成树里找**边权总和最小**的一棵，即最小生成树，简称 MST。"],["l","mst","让两种算法修同一张路网","切换 Prim 和 Kruskal，逐边看选择依据。虚线表示这一步被拒绝的边。"],["t",[["方法","起步与每轮选择","典型时间与选用"],["Prim","任选一点。只看一端在树内、一端在树外的边，把最便宜的一条连同新点收入","矩阵实现 O(V²)，适合稠密图"],["Kruskal","先让各点独立。按权从小到大看边，两个端点属于不同连通分量才合并","排序主导 O(E log₂ E)，适合稀疏图"]]],["*","三角形 AB=2、BC=2、AC=3。修最省钱的路选 AB 和 BC，总价 4。从 A 去 C 沿树走要 4，直达只要 3。最短路径树以某个源点为起点，保证去各点的路径最短，目标不同。"],["!","同一张图的所有 MST 总权值相同。边权全异足以保证唯一，出现相同权值仍可能唯一，例如上面的三角形。原图若就是一棵树，删哪条边都会断开。"]],"questions":[{"id":"3-0","p":3,"q":"在十字链表中，从一条入弧继续找同一顶点的下一条入弧，要跟哪个字段？","opts":["firstout","hlink","tlink"],"ans":1,"why":"同一顶点的入弧有相同弧头，head 对应 h。firstout 只定位首条出弧。"},{"id":"3-1","p":3,"q":"无向简单图有 12 条边，普通邻接表与邻接多重表的边结点数分别是多少？","opts":["12 和 24","均为 12","24 和 12"],"ans":2,"why":"普通邻接表在两个端点各登记一次。多重表只存一个共享的边结点。"},{"id":"3-2","p":3,"q":"一个带权连通无向图只有 5 个顶点、4 条边，且有两条边等权。关于 MST 哪句成立？","opts":["还需增加一条边","唯一，就是原图","等权使 MST 不唯一"],"ans":1,"why":"连通且边数为 V−1，原图已经是一棵树，没有可替换的边。"}]},{"n":4,"sub":0,"title":"搜索树的平衡","scope":"二叉排序树与中序、复杂度、AVL 平衡因子；红黑树约束、外部结点与黑高","refs":["279—287"],"links":[1,5],"lead":"把 1 到 7 依次插入普通搜索树，每次都往右走，最后就得到一条长链。怎样让查找始终只走少数几层？","key":"先检查二叉排序关系。AVL 看每处高度差，红黑树看颜色与每条路的黑结点数。","pre":"从一个结点连同它下面的所有结点，可以取出一棵子树。这里按层数记高度，空树高 0，单个结点高 1。","blocks":[["l","balance","同一串数字，两种树形","逐个插入关键字，比较普通搜索树与 AVL 树。观察旋转前后的中序序列。"],["#","有次序还要控制高度"],["p","二叉排序树 BST 的每个结点都满足，左子树**所有**关键字小于它，右子树**所有**关键字大于它。这里假设关键字互异。按左、根、右做中序遍历，自然得到递增序列。查找只沿一条路径走，比较次数受树高限制。"],["t",[["结构","限制树高的办法","查找时间"],["普通 BST","没有额外平衡约束。随机排列插入时通常较均衡","平均 O(log₂ n)，最坏 O(n)"],["AVL 平衡二叉树","每处平衡因子 BF = 左高 − 右高，必须是 −1、0 或 1","最坏 O(log₂ n)"],["红黑树","用红黑配色限制最长路径与最短路径的比例","最坏 O(log₂ n)"]]],["*","依次插入 30、20、10 后，30 的左高为 2，右高为 0。以 30 为轴右旋，让 20 当根，10 与 30 分居左右。中序仍为 10、20、30，最长查找路径缩短了。"],["#","红黑树沿路数黑色"],["p","先看搜索次序，再逐项检查颜色。根为黑色，每个空孩子都看成一个黑色的外部叶结点 NULL。红结点的孩子必须黑，因而不能连续出现两个红结点。从任何结点走向它下方的任一 NULL，沿途经过的黑结点数要一致。"],["l","black","点亮一条黑高路径","选择起点和终点，试着给一个结点改色，找出失效的约束。"],[">","黑高 bh(x) 从 x 下方开始数，计入终点黑 NULL，bh(NULL) = 0"],["*","从黑根 8 走到黑 4，再经过红 2 到 NULL，计入 4 与 NULL，黑高为 2。若从 2 出发，下面只有黑 NULL，黑高为 1。红结点不连续，黑结点数相同，所以最长路径不会任意拉长。"],["!","有数据的末端结点也可以是红色。“叶黑”里的叶是外部空结点。只检查根的平衡因子也无法断言整棵树是 AVL。"]],"questions":[{"id":"4-0","p":4,"q":"AVL 树某结点左高 2、右高 3，平衡因子是多少？","opts":["−1","1","5"],"ans":0,"why":"按左减右，2−3=−1，满足该处的高度约束。"},{"id":"4-1","p":4,"q":"红黑树中一个有数据的结点左右孩子都为空，它的黑高是多少？","opts":["取决于它自身的颜色","1","0"],"ans":1,"why":"不计起点，无论沿哪一支，都只数到一个黑 NULL。"},{"id":"4-2","p":4,"q":"只知道一棵互异关键字 BST 的中序序列，能确定什么？","opts":["树形唯一","序列严格递增","树高一定为对数级"],"ans":1,"why":"不同形状可有相同的中序。单链也可以满足搜索次序。"}]},{"n":5,"sub":0,"title":"多路查找与内部排序","scope":"B 树与 B+ 树阶数、根、记录与叶链；八类排序的过程、三种时间、辅助空间与稳定性","refs":["305、308—309","336、343、366、374"],"links":[4,6,26],"lead":"一本字典的目录若写着“到 30 为止”，查 30 能直接停在目录吗？关键取决于目录里有没有记录本身。","key":"B+ 树在叶层读记录。排序的稳定性要给相同关键字贴上原始编号再判断。","pre":"一个结点可以装多个有序的关键字，每个关键字用于划分查找范围。m 阶表示最多 m 个分支。⌈x⌉ 是向上取整。","blocks":[["l","multiway","在索引里找一条记录","切换树的种类，再查同一个关键字。试试恰好出现在根上的值。"],["#","一个关键字管一个区间，还是隔开两个区间"],["p","B 树把 n 个关键字当作分隔线，划出 n+1 个区间。B+ 树这里采用教材的**子树最大值作索引**的约定，每个关键字负责一棵子树。两者都是平衡多路查找树，同一结点下各子树等高。"],["t",[["m 阶，n 为关键字数","B 树","B+ 树"],["分支结点的子树数","n+1","n"],["非根内部结点","⌈m/2⌉−1 ≤ n ≤ m−1","⌈m/2⌉ ≤ n ≤ m"],["非叶根结点","1 ≤ n ≤ m−1","2 ≤ n ≤ m"],["记录与索引","有关键字处就能存对应记录，每个记录键只出现一次","记录集中在叶层，上层索引键会在叶层再次出现"],["查找和扫描","内部命中即可停。通常无叶链，不能沿叶链扫描","内部命中仍下行。沿有序叶链可连续读一个区间"]]],["*","5 阶树的非根内部结点至少分 3 路，因此 B 树至少 2 个键，B+ 树至少 3 个键。B+ 树常保留根指针用于查找、最左叶指针用于顺序扫描。"],["!","有的定义把 B 树的失败结点叫叶。做题遇到“叶结点”先检查图和题意，真题常指最下层含记录的终端结点。"],["#","同分的人排完后会交换位置吗"],["p","给两个值同为 4 的元素贴上甲、乙。如果输入中甲在乙前，排序后对所有输入都保证甲仍在乙前，就称算法稳定。偶然一次没交换，不能证明稳定。"],["l","sort","跟踪两张同分的卡片","逐步执行一种排序。甲和乙数字相同，留意两者有没有越过彼此。"],["t",[["算法与核心动作","最好","平均","最坏","平均辅助空间","稳定"],["直接插入，插进有序区","O(n)","O(n²)","O(n²)","O(1)","是"],["冒泡，相邻逆序交换","O(n)","O(n²)","O(n²)","O(1)","是"],["简单选择，选最小换到前面","O(n²)","O(n²)","O(n²)","O(1)","否"],["希尔，按间隔分组插入","看增量","看增量","看增量","O(1)","否"],["快速，围绕枢轴划分","O(n log₂ n)","O(n log₂ n)","O(n²)","O(log₂ n)","否"],["堆，反复取堆顶","O(n log₂ n)","O(n log₂ n)","O(n log₂ n)","O(1)","否"],["二路归并，合并有序段","O(n log₂ n)","O(n log₂ n)","O(n log₂ n)","O(n)","是"],["基数，逐位分配与收集","O(d(n+r))","O(d(n+r))","O(d(n+r))","O(r)","是"]]],["p","表中按常考实现。冒泡带提前停止标志，归并相等时先取左段，基数排序用链式桶且每一趟保持顺序，d 是位数，r 是基数。快排若每次只分出一个元素，普通递归最坏要 O(n) 栈空间。希尔的速度取决于增量序列。"],["*","在 [4甲, 4乙, 1] 中，简单选择第一趟把 1 和 4甲 交换，得到 [1, 4乙, 4甲]。一个反例就能说明不稳定。"]],"questions":[{"id":"5-0","p":5,"q":"7 阶 B 树非根内部结点最少有几个关键字？","opts":["3","4","6"],"ans":0,"why":"至少 ⌈7/2⌉=4 棵子树，关键字比子树少 1。"},{"id":"5-1","p":5,"q":"按本页 B+ 树约定，在根索引命中某个键，应当怎样做？","opts":["继续到对应叶结点读记录","直接从根取出记录","重启查找"],"ans":0,"why":"内部索引只告诉你往哪走。叶层才存记录。"},{"id":"5-2","p":5,"q":"要求排序稳定，而且最坏时间为 O(n log₂ n)，下面选谁？","opts":["二路归并","堆排序","快速排序"],"ans":0,"why":"归并在等键时优先左段可保序。堆排序不稳定，常规快排还可能退化为平方时间。"},{"id":"5-3","p":5,"q":"基数排序的 d 和 r 各指什么？","opts":["关键字位数和基数","结点度数和根数","递归深度和段数"],"ans":0,"why":"十进制四位整数可取 d=4、r=10，每一位分配收集一次。"}]},{"n":6,"sub":0,"title":"外部排序","scope":"多路归并、趟数、缓冲区、败者树的存储与更新、置换选择、最佳归并树","refs":["380—384"],"links":[2,5,11],"lead":"数据多到内存放不下时，最耗时的往往是反复读写磁盘。先把小段排好，再想办法少搬几趟。","key":"多路归并少走几趟，败者树减少每次比较，置换选择拉长初始段，最佳归并树降低总搬运量。","pre":"一条归并段是一段已排好序的数据。工作区暂存待排序记录，输入和输出缓冲区则在内存里成批接送磁盘数据。","blocks":[["l","external","一次合几路更省趟数","改变初始段数和归并路数。看每趟还剩几段，以及至少要准备多少缓冲区。"],["#","先看趟数，再看每次选谁"],["p","一次从 k 个有序段各看一个最前面的数，输出最小者，再从它所在段补一个。平衡归并每趟后段数至多按需要分组合并为 ⌈r/k⌉，重复到只剩一段。这里不把生成初始段算进归并趟数。"],[">","r ≥ 1，k ≥ 2 时，归并趟数 S = ⌈log_{k} r⌉，至少 k 个输入缓冲区和 1 个输出缓冲区"],["*","17 段做 4 路归并，段数 17 → 5 → 2 → 1，共 3 趟。若只有 16 段则 16 → 4 → 1。增大 k 可能减少趟数，代价是需要更多缓冲区。"],["l","loser","败者留下，冠军补位","观察每场比赛留下的是段号还是数值。输出冠军后只重赛它走过的路径。"],["p","朴素做法每次扫描 k 个候选，花 O(k)。败者树的叶子放各段当前的关键字，每场比较把败者的**段号**留在内部结点，胜者继续向上，冠军位置记录最小者的段号。补入新值后沿原路径重赛，调整只需 O(log₂ k)。"],["#","初始段能不能比工作区更长"],["p","置换—选择排序每输出一个当前最小值就补进一条。新值若不小于本段最后输出值，继续参赛。更小的先冻结，等本段没有可用记录，再解冻开始下一段。"],["*","工作区只容 3 个数，先放 2、5、9，后续输入为 4、1、8。输出 2 补 4，输出 4 补 1 并冻结，输出 5 补 8。继续输出 8、9，首段已长到 5，下一段从 1 开始。"],["#","不等长的段，谁先合并"],["p","一个段越早合并，就可能被反复读写越多次。**最佳归并树**让长段尽量靠近根。二路时反复合并两个最短段，与哈夫曼树同理。k 路时可补最少的零长虚段，使 (段数−1) 能被 (k−1) 整除，再每次取最短的 k 段。"],["*","长度 2、3、10。先合小段，参与归并的长度总和为 5 + 15 = 20，先合 3、10 则为 13 + 15 = 28。每次都读写各一遍时，对应 40 与 56 个单位的 I/O。"]],"questions":[{"id":"6-0","p":6,"q":"有 26 个初始段，三路平衡归并需要几趟？","opts":["9","3","4"],"ans":1,"why":"26 → 9 → 3 → 1。第一趟得到 9 段，初始段的生成不计入归并趟数。"},{"id":"6-1","p":6,"q":"败者树取出最小元素后，哪些地方必须重新比较？","opts":["原冠军所在叶到根的路径","全部叶子之间","只需改冠军位置"],"ans":0,"why":"只有冠军段换了候选，沿途和之前留下的败者重赛即可。"},{"id":"6-2","p":6,"q":"工作区已输出 12，新读进 7，按升序置换选择应当怎么做？","opts":["冻结到下一段","立即输出 7","丢弃 7"],"ans":0,"why":"本段后续输出不能更小。冻结可以让别的合格记录继续产生当前归并段。"}]},{"n":7,"sub":1,"title":"指令集与程序翻译","scope":"ISA、微架构、RTL 与透明性；预处理、编译、汇编、链接、文件类型与解释","refs":["5—6、19、149","5、7—8"],"links":[13,14,24],"lead":"两台电脑能运行同一条加法指令，内部执行这条指令的步骤却可能不同。软件需要知道哪些约定？","key":"ISA 约定软件看得见的行为，微架构负责实现，RTL 写清每一拍怎样搬数据。","pre":"机器指令是处理器能识别的一条操作。寄存器是处理器里临时存数的小格子，时钟把动作划分为一拍一拍的周期。","blocks":[["l","compile","跟踪一行 C 代码","按步骤查看文件内容和类型。观察什么时候开始出现机器指令，什么时候才能独立启动。"],["#","同一句加法有三层说明"],["t",[["视角","要回答的问题","加法示例"],["指令集体系结构 ISA","软件可以用哪些操作、格式、寻址方式、寄存器，I/O 怎样编址","ADD R3, R1, R2 的效果是把 R1 和 R2 的和放进 R3"],["微体系结构，又称微架构","数据通路和控制器怎么组织，流水线有几级，Cache 分几层，分支怎样预测","可让一条指令分几拍走完，也可让多条指令重叠执行"],["寄存器传输级 RTL","每个时钟周期数据从哪里出、经哪个功能部件、写到哪里，控制信号如何配合","某拍令加法器输出送到 R3，同时使能写入，记作 R3 ← R1 + R2"]]],["p","同一套 ISA 可以有多种硬件实现。说某个细节“透明”，是说指定的一类用户不用直接处理它。先问对谁透明，再问这个人写程序时需不需要显式指定该细节。"],["*","汇编程序员要按 ISA 选用寄存器和指令，一般不用写出每条指令在第几级流水线执行。对设计控制器的工程师，后一个细节却很重要。"],["#","文本怎样变成可执行文件"],["t",[["处理工具","主要动作","典型输出"],["预处理器","展开头文件与宏，按条件选入代码",".i，文本"],["编译器","分析和翻译高级语言，可产生汇编或直接生成目标代码","经典分阶段流程产生 .s，文本"],["汇编器","把助记符翻译为机器指令，记下待解决的地址引用",".o，可重定位的二进制目标文件"],["链接器","合并目标模块与用到的库，解析外部符号，处理地址关联","可执行的二进制文件"]]],["!","源程序 .c 也是文本，扩展名随工具与系统变化。解释器的经典工作方式是边翻译边执行源语句，不必先产出独立目标程序。可执行文件进入内存还需要装入，见第 24 页。"]],"questions":[{"id":"7-0","p":7,"q":"一个新处理器只把流水线从五级改为七级，指令行为不变。这主要属于哪一层的改变？","opts":["源语言语法","指令集约定","微体系结构"],"ans":2,"why":"流水线级数属于具体组织方案。已有指令仍可保持原来的软件语义。"},{"id":"7-1","p":7,"q":"哪一步负责把调用的外部函数与它的定义关联？","opts":["链接","预处理","汇编"],"ans":0,"why":"链接器在模块间解析符号。预处理主要处理宏和头文件，汇编负责生成目标代码。"},{"id":"7-2","p":7,"q":"按典型四阶段流程，哪份文件已经是二进制，仍可能留有外部符号引用待处理？","opts":[".o",".s",".i"],"ans":0,"why":"可重定位目标文件已含机器码，通常还要链接其他模块。.s 与 .i 是文本。"}]},{"n":8,"sub":1,"title":"性能指标与类型转换","scope":"主频、周期、CPI、IPS、MIPS、FLOPS、量级与单位；整数扩缩、浮点范围与精度","refs":["11—12、59","25—27、58—59"],"links":[7,9,32],"lead":"处理器每秒 30 亿拍，能不能每秒执行 30 亿条指令？还要知道平均每条指令用了几拍。","key":"执行时间等于总周期数除以主频。类型转换要分别检查数值范围和能精确留下的有效位数。","pre":"Hz 表示每秒多少个周期。bit 是一个二进制位，字节 B 等于 8 bit。一个数占的位数越多，能表示的不同位模式就越多。","blocks":[["l","cpu","用同一个计算任务比较 CPU","改变指令数、平均 CPI 和主频。试试主频翻倍而 CPI 也翻倍，运行时间怎样变。"],["#","把单位一直约掉"],["p","主频 f 的单位是 Hz，每拍所需时间 T = 1/f。CPI 是平均每条指令需要的周期数。若指令快慢不同，要按实际执行次数占比加权，不能直接对各类 CPI 取算术平均。"],[">","CPU 执行时间 = 指令条数 × 平均 CPI × T = 指令条数 × 平均 CPI ÷ f"],[">","IPS = f ÷ 平均 CPI　　MIPS = IPS ÷ 10^{6}"],["*","执行 6 亿条指令，75% 用 1 拍，25% 用 3 拍。平均 CPI 为 0.75×1 + 0.25×3 = 1.5，总周期为 9 亿。主频 3 GHz 时耗时 0.3 s，速度为 2000 MIPS。"],["p","IPS 统计每秒执行多少条指令，MIPS 以百万条为单位。FLOPS 则数每秒完成多少次浮点运算，一条指令可能包含多次这样的运算。不同指令集完成同一工作所需条数也可能不同，比较任务用时最直接。"],["t",[["前缀","k / M / G","T / P","E / Z"],["十进制倍率","10³ / 10⁶ / 10⁹","10¹² / 10¹⁵","10¹⁸ / 10²¹"]]],["p","Hz、IPS、FLOPS 的量级按十进制。存储容量应看题设，常见二进制写法为 1 KiB = 2¹⁰ B，1 MiB = 2²⁰ B。把 bit/s 换成 B/s 时还要除以 8。"],["#","同一串位，为什么会有两个数值"],["p","8 位无符号数从 0 到 255。8 位有符号补码的最高位权为 −128，其余位权照常为正，范围从 −128 到 127。例如 11111110 作为无符号数是 254，作为补码是 −2。"],["l","cast","同一字节的两种读法","调节原始位模式，再改源类型。观察扩展为 16 位时高 8 位如何填写。"],["t",[["教材中的整数转换模型","位模式怎样处理"],["同宽的有符号、无符号互转","保留原位，改变最高位的解释"],["变窄","丢掉容纳不了的高位，留下低位"],["变宽，源为有符号补码","高位复制旧符号位"],["变宽，源为无符号","高位补 0"]]],["!","这是常见补码机器的题目模型。扩大位宽先看源类型，缩窄时别假定数值仍能保留。具体语言对超出目标有符号类型范围的转换还涉及实现约定。"],["#","浮点范围很大，为何整数仍可能变"],["p","浮点数像科学记数法，指数决定大致范围，有效位决定能写得多细。以常见 32 位 int 与 IEEE 754 单、双精度为例。"],["t",[["转换","能否覆盖原范围","精度"],["int → float","能","有效位仅 24 位，有些整数会被舍入"],["int → double","能","53 个有效位足够精确保存 32 位整数"],["float → double","能","有限数可精确保留"],["double → float","可能超出","也可能舍入"],["float 或 double → int","可能超出","可表示时去掉小数，向 0 截断"]]],["*","16 777 217 = 2²⁴+1 转成单精度，按最邻近、偶数优先舍入会变成 16 777 216。−3.9 转 int 得 −3，和向下取整得到的 −4 不同。浮点转整数越界不可套用截低位规则。"]],"questions":[{"id":"8-0","p":8,"q":"主频 2 GHz、平均 CPI 为 4，执行 10 亿条指令需要多久？","opts":["4 s","2 s","0.5 s"],"ans":1,"why":"共 40 亿个周期，每秒 20 亿个周期，需 2 秒。"},{"id":"8-1","p":8,"q":"把 8 位有符号补码 10000001 扩成 16 位，补入哪一组位？","opts":["10000001","11111111","00000000"],"ans":1,"why":"源是负的有符号补码，扩展时重复符号位 1。"},{"id":"8-2","p":8,"q":"32 位 int 转哪种类型一定可以精确保留所有整数？","opts":["16 位有符号整数","IEEE 双精度 double","IEEE 单精度 float"],"ans":1,"why":"双精度有 53 个二进制有效位。单精度虽覆盖范围，却不能逐个表示全部 32 位整数。"}]},{"n":9,"sub":1,"title":"移位、标志与浮点数","scope":"四类移位与溢出；x86 的四个标志、六组关系；IEEE 754 两种精度与特殊值","refs":["35","34、36—38、168、170、175","54—55"],"links":[8,10,13],"lead":"一次减法的机器结果最高位是 1，被减数就一定更小吗？位宽有限，溢出会把结果卷回另一端。","key":"无符号比较看借位，有符号比较联看 SF 和 OF。读浮点数先把全 0 和全 1 的阶码分出来。","pre":"补码用最高位表示负权。8 位计算只留下结果的低 8 位。若真实结果落在能表示的范围之外，就要区分数学结果与机器位模式。","blocks":[["l","shift","让每一位移动一格","挑一个字节，切换逻辑移位与算术移位。跟着箭头看哪一位被丢掉，空位又补了谁。"],["#","左移看溢出，右移看补位"],["t",[["固定字长移动 1 位","移出与补入","数学效果与条件"],["逻辑左移","扔掉最高位，最低补 0","无符号数乘 2，移出 1 时越界"],["补码算术左移","同样扔掉最高位，最低补 0","有符号数乘 2，符号位改变说明溢出"],["逻辑右移","丢最低位，最高补 0","无符号除以 2 向下取整"],["补码算术右移","丢最低位，最高补原符号","有符号除以 2 向下取整"]]],["*","−5 的 8 位补码为 11111011。算术右移成 11111101，即 −3。逻辑右移得到 01111101，即 125。两种右移若移出 1，都丢掉了半个单位的信息。"],["#","先做 A − B，再看四面小旗"],["p","ZF 表示保留的结果是否为零，SF 复制最高位，OF 表示有符号结果越界。按 x86 约定，CF 在无符号加法有进位、减法有借位时置 1。OF 和 CF 可以各自出现，含义不同。"],["l","flags","一条减法，两套比较结论","调 A、B 的原始字节。尝试 A=127、B=255，观察为什么 SF 要和 OF 一起看。"],["t",[["A 和 B 的关系","按无符号解释","按有符号补码解释"],["等于","ZF = 1","ZF = 1"],["不等于","ZF = 0","ZF = 0"],["小于","CF = 1","SF ≠ OF"],["小于或等于","CF = 1 或 ZF = 1","SF ≠ OF 或 ZF = 1"],["大于","CF = 0 且 ZF = 0","SF = OF 且 ZF = 0"],["大于或等于","CF = 0","SF = OF"]]],["*","8 位有符号数 127 − (−1) 的真值是 128，超出 127，留下 10000000。此时 SF=1、OF=1，两者相同，且 ZF=0，所以 127 确实大于 −1。无符号解释则是 127 小于 255。"],["#","IEEE 754 如何用有限的位写小数"],["p","把位串拆成符号 S、无符号阶码 E、小数字段 F。F 在下面公式里表示二进制小数 0.f₁f₂…，例如 .101₂ = 1/2 + 1/8。偏置值记为 bias，把负指数平移到无符号范围。"],[">","规格化值 = (−1)^{S} × (1 + F) × 2^{E − bias}"],[">","非规格化值 = (−1)^{S} × F × 2^{1 − bias}"],["l","float","拆开一个浮点数","选择单精度或双精度，查看 1.5、极小正数、无穷大等位模式。切换符号后再看数值。"],["t",[["参数","单精度 float","双精度 double"],["总位数及 S / E / 小数字段","32，1 / 8 / 23","64，1 / 11 / 52"],["偏置与规格化有效位数","127，24 位","1023，53 位"],["规格化真指数","−126 至 127","−1022 至 1023"],["最小规格化正数","2^{−126}","2^{−1022}"],["最大有限正数","(2 − 2^{−23}) × 2^{127}","(2 − 2^{−52}) × 2^{1023}"],["最小非规格化正数","2^{−149}","2^{−1074}"]]],["p","先由阶码判断大类，再由小数字段决定具体情况。"],["t",[["阶码 E","小数字段","判定"],["全 0","全 0","按符号得到 +0 或 −0"],["全 0","非 0","非规格化，隐藏的整数位为 0"],["既非全 0 也非全 1","任意","规格化，隐藏的整数位为 1"],["全 1","全 0","正或负无穷大"],["全 1","非 0","NaN，非数"]]],["!","最小单精度非规格化正数只保留最末一位，F = 2⁻²³。指数仍用 −126，相乘为 2⁻¹⁴⁹。此时不能照搬规格化数的隐含 1。"]],"questions":[{"id":"9-0","p":9,"q":"8 位补码 −3 算术右移 1 位是多少？","opts":["−2","−1","126"],"ans":0,"why":"复制符号位并丢掉末位，相当于 −1.5 向下取整，结果是 −2。"},{"id":"9-1","p":9,"q":"A−B 后 SF=1、OF=1、ZF=0，作为有符号数应怎样比较？","opts":["A 等于 B","A 大于 B","A 小于 B"],"ans":1,"why":"SF 和 OF 一致排除小于。ZF 为 0 又排除了相等。"},{"id":"9-2","p":9,"q":"IEEE 754 单精度的阶码全 1，小数字段只有末位为 1，表示什么？","opts":["最小非规格化正数","NaN","正无穷"],"ans":1,"why":"阶码全 1 且小数字段非 0 属于 NaN。无穷要求小数字段全 0。"},{"id":"9-3","p":9,"q":"单精度规格化数为何能有 24 个有效二进制位？","opts":["借用了符号位","阶码的一位也当小数","23 位小数字段外还有隐含的 1"],"ans":2,"why":"规格化数的整数部分必为 1，存储时省掉，计算时补回。"}]},{"n":10,"sub":1,"title":"字节序与存储芯片","scope":"大小端及典型对齐；SRAM、DRAM 的结构与读写、五类 ROM 及易失性","refs":["59—60","78、82、85、95、105"],"links":[9,11,12],"lead":"同一个十六进制数，换台机器看内存，四个字节可能倒过来。数的高低位和内存地址的高低是两件事。","key":"大端将最高有效字节放在低地址，小端反过来。DRAM 需要刷新，SRAM 断电同样会丢数据。","pre":"一个十六进制数字表示 4 位，两个十六进制数字正好占 1 B。这里按字节编址，每个地址对应一个字节。","blocks":[["l","endian","把一个数放进内存","切换端序和起始地址。观察哪些字节属于同一个 4 B 对齐的字，以及何时跨界。"],["#","先拆字节，再排地址"],["p","把 0xA1B2C3D4 从左往右拆成 A1、B2、C3、D4。A1 是最高有效字节 MSB，D4 是最低有效字节 LSB。大端让 A1 住低地址，小端让 D4 住低地址。每个字节内部两个十六进制数码的顺序不变。"],["t",[["从地址 A 起","A","A+1","A+2","A+3"],["大端","A1","B2","C3","D4"],["小端","D4","C3","B2","A1"]]],[">","按 b 字节自然对齐时，起始地址 mod b = 0"],["*","在字长 32 位、采用自然对齐的典型系统里，字节占 1 B，任意地址都可以。半字占 2 B，要从偶数地址开始。一个字占 4 B，起始地址须为 4 的倍数。地址 6 可放对齐的半字，放 4 B 的字却会跨过 7 和 8 的边界。"],["#","同样是随机访问，为何主存不用全套 SRAM"],["t",[["观察点","SRAM 静态随机存储器","DRAM 动态随机存储器"],["一位靠什么保存","双稳态电路，供电时可保持状态","电容里的电荷，会逐渐流失"],["读出与刷新","读出不破坏原值，无须定时刷新","读出后要再生，还须定期刷新"],["速度与成本","快，单位位成本高","相对慢，单位位成本低"],["密度与用途","集成度较低、容量通常较小，适合 Cache、TLB 快表","密度与容量较高，适合大容量主存"]]],["!","静态说的是通电后不必周期刷新。SRAM、DRAM 都是易失性存储器。ROM 及 Flash 断电后仍能保存数据，属于非易失性存储器。"],["#","从出厂固化到电擦除"],["t",[["种类","用户能怎样改变内容"],["掩膜型 MROM","制造时确定内容，用户无法重写"],["可编程 PROM","用户可写一次"],["可擦可编程 EPROM","部分型号用紫外线整片擦除，之后再写"],["电可擦可编程 EEPROM","用电信号擦除后再编程"],["Flash 闪存","以块为擦除单位。已有内容的存储位置要先擦除才能重新编程，也可先写其他空闲页"]]]],"questions":[{"id":"10-0","p":10,"q":"把 0x11AABB22 按小端放到 100 至 103 号地址，101 号放什么？","opts":["22","BB","AA"],"ans":1,"why":"从低地址依次是 22、BB、AA、11。逆序的是字节，字节内部不颠倒。"},{"id":"10-1","p":10,"q":"32 位字按 4 B 自然对齐，哪个起始地址合适？","opts":["15","12","10"],"ans":1,"why":"12 是 4 的整数倍。10 只能满足 2 B 对齐，15 连 2 B 对齐也不满足。"},{"id":"10-2","p":10,"q":"哪类存储器读后通常要再生，还要定期刷新？","opts":["DRAM","SRAM","MROM"],"ans":0,"why":"DRAM 以电容存储，读出会影响电荷，平时还会漏电，两类操作都有必要。"}]},{"n":11,"sub":1,"title":"磁盘访问与 RAID","scope":"CHS、扇区、寻道、旋转和传输；RAID 0 到 5 的条带、镜像、纠错和校验","refs":["103—104","104"],"links":[12,29,30],"lead":"磁头已经移到正确的磁道，为什么还要等？目标扇区可能正好转过去，得让盘片再转回来。","key":"磁盘访问依次考虑寻道、等待旋转和传输。磁盘阵列要分开判断并行速度与故障冗余。","pre":"磁道是一圈记录区域，扇区是圈上的一段。盘面旋转，磁头可以沿半径移动。以下使用教材中的理想机械盘模型。","blocks":[["l","disk","等半圈究竟有多久","改变转速、寻道时间与读取量，再播放一次。观察哪个阶段会随转速改变。"],["#","三个地址字段，三个耗时阶段"],["p","传统 CHS 地址中的柱面号 C 选择半径。不同盘面半径相同的磁道叠成一个柱面。磁头号 H 选盘面，扇区号 S 再定位到这一圈的某段。这里以扇区为磁盘读写的基本单位，传输率常用 B/s。"],[">","访问时间 = 寻道时间 + 旋转等待时间 + 数据传输时间"],[">","转速为 r 转/分时，一圈 60/r 秒，平均旋转等待 30/r 秒"],["*","7200 转/分等于每秒 120 圈。一圈约 8.33 ms，若到达时的目标角度均匀分布，平均等 4.17 ms。假定寻道用 5 ms，再传完 1/8 磁道需 1.04 ms，合计约 10.21 ms。"],["!","若给定扇区位置就按实际角度计算。若 r 的单位改为转/秒，半圈等待要写成 1/(2r) 秒。两种写法见第 30 页。"],["#","多块盘如何协作"],["p","把连续内容切成条带分给多块盘可以并行工作。镜像直接多存一份，奇偶校验则用一组块共同算出冗余信息。只追求并行不一定能容忍坏盘。"],["l","raid","看数据与冗余放在哪","切换阵列级别，模拟一块盘失效。观察镜像、独立校验与分布校验的区别。"],["t",[["级别","组织方式","辨别线索"],["RAID 0","只分条带，无校验和副本","并行速度有优势，单盘故障就可能丢失数据"],["RAID 1","两份或更多镜像","写多份，靠副本保留数据"],["RAID 2","用海明码加入纠错位","识别关键词“海明纠错”"],["RAID 3","教材按位交叉奇偶校验介绍","细粒度条带，另设校验盘"],["RAID 4","按块交叉奇偶校验","校验集中在一块独立盘"],["RAID 5","按块组织并分散各条带校验","校验块轮换到不同盘，不设固定校验盘"]]],["*","一条带只有两份数据 1010 与 1100 时，按位异或得到校验 0110。若第一份丢失，用 1100 异或 0110 可还原 1010。单校验冗余不能同时恢复同一组里任意两个未知值。"]],"questions":[{"id":"11-0","p":11,"q":"6000 转/分的盘平均需等待旋转多久？","opts":["5 ms","10 ms","0.5 ms"],"ans":0,"why":"60/6000=0.01 秒是一整圈，平均取半圈得到 5 ms。"},{"id":"11-1","p":11,"q":"同一半径、不同盘面上的磁道合起来称什么？","opts":["扇区","磁头","柱面"],"ans":2,"why":"柱面选择径向位置，磁头号再选择哪一个面。"},{"id":"11-2","p":11,"q":"想按块校验，但不希望所有校验都集中在一块盘，选哪种？","opts":["RAID 5","RAID 4","RAID 0"],"ans":0,"why":"RAID 5 将各条带的校验块分散存放。RAID 4 用独立校验盘，RAID 0 没有冗余。"}]},{"n":12,"sub":1,"title":"Cache 映射与写策略","scope":"三种定位、地址拆分、行字段；写命中与写缺失策略、四类淘汰算法","refs":["111—114、116","114—116"],"links":[10,13,25],"lead":"把常翻的书放到小书架，先得知道一本书允许放在哪几格。再看哪本书能被换走，以及改动后要不要马上送回库房。","key":"块内偏移选字节，索引找候选组，标记辨认是哪一块。写命中和写未命中分别做决定。","pre":"Cache 是主存与处理器之间的小容量高速存储器。主存按块装入，Cache 中容纳一块的位置称为行。找到有效副本叫命中。","blocks":[["l","cache","把地址切成三段","拖动字节地址或切换映射方式。看同一块能进入哪些行，低位何时只改变块内位置。"],["#","三种映射可以用同一个公式"],["p","设字节地址共 m 位，块大小 B 字节，共 L 行，分 g 组。每组的行数就是路数。以下 B、L、g 都取 2 的幂。先用地址除以 B，商是主存块号，余数是块内偏移。"],[">","组号 = 主存块号 mod g　　标记值 = ⌊主存块号 / g⌋"],[">","偏移位数 = log₂ B　　索引位数 = log₂ g　　标记位数 = m − log₂ g − log₂ B"],["t",[["映射","候选位置","从高位到低位"],["直接映射","每组 1 行，g=L。行号是块号 mod L","标记、行号、块内偏移"],["组相联","组号固定，组内任意一行","标记、组号、块内偏移"],["全相联","只有 1 组，可放到任意行","标记、块内偏移，中间索引占 0 位"]]],["*","12 位字节地址 0x2B6，块长 16 B，8 行两路，故 4 组。地址为 001010 11 0110，标记是 10，组号 3，偏移 6。在组 3 里并行检查两个标记及有效位。"],["p","每行除了数据块还要存 Tag 和 Valid。标记吻合但有效位为 0 仍是未命中。回写法还要维护 Dirty 脏位。替换信息可以按行或组组织，占多少位要看算法和路数。计算 Cache 总容量时要先确认是否只问数据区。"],["#","写一次，主存跟着变吗"],["l","cachewrite","从改一份副本到把它换出","切换命中与否、写命中和缺失策略，逐步查看主存与 Cache 里的值。"],["t",[["何时判断","选择","发生的动作"],["写命中","全写法，也叫直写 write-through","更新 Cache 并把写操作送往主存，常用写缓冲减小等待"],["写命中","回写 write-back","先改 Cache 并置脏，被替换的脏块要写回"],["写未命中","写分配 write-allocate","把所在块放入 Cache，再按相应写策略处理，装入细节依题"],["写未命中","非写分配 no-write-allocate","本次直接写主存，不调入该块"]]],["p","直写常配非写分配，回写常配写分配。前一个问题问两份数据何时同步，后一个问题问发生缺失时要不要取回整块。"],["t",[["替换算法","怎样选牺牲者"],["RAND 随机","在候选行中随机选一行"],["FIFO 先进先出","最早被调入的先走，命中不改变到达次序"],["LRU 最近最久未使用","看上一次访问时刻，最久没用的先走"],["LFU 最不经常使用","看规定时段内的累计访问次数，次数最少的先走"]]],["!","先用可用的无效行。组满后才需要在组内挑选。直接映射只有一名候选，不用比较替换优先级。"]],"questions":[{"id":"12-0","p":12,"q":"32 位字节地址，64 B 的块、128 行、4 路组相联。标记占几位？","opts":["21","19","25"],"ans":0,"why":"偏移 6 位，组数 128÷4=32，组号 5 位，标记 32−6−5=21 位。"},{"id":"12-1","p":12,"q":"回写 Cache 中某行有效且脏，被另一块替换时应如何处理？","opts":["直接覆盖","只清空有效位","先保存这份已改内容到下一级"],"ans":2,"why":"下一级尚未得到最新值。换出前需保住脏块内容，可通过写缓冲完成。"},{"id":"12-2","p":12,"q":"某组依次装入 A、B，再次命中 A。现必须淘汰一块，FIFO 和 LRU 各选谁？","opts":["都选 A","都选 B","FIFO 选 A，LRU 选 B"],"ans":2,"why":"A 入组早但刚被使用。FIFO 看到达时刻，LRU 看最后访问时刻。"}]},{"n":13,"sub":1,"title":"寻址、寄存器与指令","scope":"八种寻址、有效地址、访存次数、三种偏移；寄存器的用途与可见性、x86 助记符","refs":["157—160、194","172—175、196—197"],"links":[7,9,15],"lead":"一条指令里写着 20。它可能就是数值 20，也可能告诉你“去 20 号格找地址”。先把取数路线画出来，就能数清访存次数。","key":"有效地址指向最终操作数。计算得到地址与真正去主存读出内容是两个动作。","pre":"形式地址 A 是指令中写的字段。M[x] 表示主存 x 处的内容，R[i] 表示寄存器的值。EA 为最终访问的有效地址。","blocks":[["l","address","沿着地址找到数据","挑一种寻址，逐步看运算、读寄存器与读主存。只统计取出一个操作数的访存。"],["#","看方括号套了几层"],["t",[["寻址方式","结果从哪里来","取数访存"],["立即","直接用 A","0"],["直接","EA=A，读 M[A]","1"],["一次间接","EA=M[A]，再读 M[EA]","2"],["寄存器","直接用 R[i]","0"],["寄存器间接","EA=R[i]，读 M[EA]","1"],["相对","EA=PC 的内容 + A","1"],["基址","EA=BR 的内容 + A","1"],["变址","EA=IX 的内容 + A","1"]]],["*","设 A=20，M[20]=60，M[60]=91。立即得到 20，直接读到 60，一次间接则先取 60 这个地址，再取到 91。若寄存器已经保存 60，就只需访问主存一次。"],["p","三种偏移寻址的算式长得很像。重定位时 BR 是一整段程序的基准，A 是段内偏移。访问数组时 A 常为数组基址，IX 随循环改变。相对寻址以 PC 为基准，方便让转移目标跟随程序移动。"],["!","表中忽略取指、写回、地址翻译和 Cache 的影响，按需要读一个存储器操作数来计数。相对转移通常从取完当前指令的 PC 起算，注意偏移的符号扩展与按字还是字节计量。若只计算跳转目标，未必真的去那里取数据。"],["#","寄存器里放的是地址还是内容"],["t",[["寄存器","作用","教材中程序员可见"],["PC 程序计数器","后续要取的指令地址","是"],["IR 指令寄存器","刚取到、正处理的指令","否"],["MAR 存储器地址寄存器","本次读写的主存地址","否"],["MDR 存储器数据寄存器","主存刚读出的内容或待写入的数据","否"],["GPRs 通用寄存器组","操作数、地址、中间结果","是"],["FR / PSW 标志或程序状态字","运算标志与处理器状态","是，部分控制位受权限限制"]]],["*","取指可简化为 MAR ← PC，MDR ← M[MAR]，IR ← MDR，同时按指令长度推进 PC。能随控制流改变的 PC 不一定能像通用寄存器一样任意直接写入。"],["#","读懂 x86 常见动作"],["t",[["助记符","关注什么"],["mov / lea","mov 送数据，lea 只算有效地址。例如 lea 取数组元素的地址，不取其值"],["push / pop","入栈 / 出栈，栈后进先出"],["cmp / test","cmp 做减法比较，test 做按位与测试。都更新标志，不留下算术或逻辑结果"],["shl / shr","逻辑左移 / 逻辑右移"],["jcc","按标志条件跳转，je 看相等，jne 看不等"],["call / ret","调用时把返回地址压栈，返回时弹出该地址恢复执行"]]]],"questions":[{"id":"13-0","p":13,"q":"指令内 A=12，M[12]=36，M[36]=5。一次间接寻址的 EA 和操作数各是什么？","opts":["12 和 36","5 和 36","36 和 5"],"ans":2,"why":"第一读取得最终地址，第二读取得数据。两次读主存，未算取指。"},{"id":"13-1","p":13,"q":"按字节编址，转移指令从 100 开始占 4 B，取完后 PC 为基准，偏移 −8 B，目标为多少？","opts":["92","112","96"],"ans":2,"why":"下一条地址 104，叠加 −8 后得到 96。别从 100 开始减。"},{"id":"13-2","p":13,"q":"要得到一个内存操作数的地址而不读它本身，应考虑哪条指令？","opts":["pop","lea","test"],"ans":1,"why":"lea 将地址计算的结果交给目标寄存器。test 更新标志，pop 读取栈顶数据。"}]},{"n":14,"sub":1,"title":"指令风格与控制器","scope":"RISC 与 CISC 典型差异；控制器、微程序层次、水平与垂直格式、三类编码","refs":["191—192","229—234"],"links":[7,13,15],"lead":"把内存中的一个数加 1，可以用一条复杂指令，也可以拆成取数、加法、存回三条。谁来决定每一步该打开哪条通路？","key":"指令系统描述软件能说什么，控制器把它变成硬件动作。微命令是信号，微操作是动作。","pre":"处理器里有寄存器、算术逻辑单元和连接它们的通路。控制器选择谁输出、做哪种运算、谁写入。","blocks":[["l","micro","给一条加法排微操作","在微程序的几个节拍间切换，观察源寄存器、运算器和结果寄存器的控制信号。"],["#","精简或复杂，比较的是典型设计"],["t",[["维度","CISC 复杂指令系统","RISC 精简指令系统"],["操作与格式","操作多样，格式多，常用变长","较规整，格式少，经典模型常定长"],["谁访问主存","多种运算指令都可带存储器操作数","通常只有加载 Load 和存储 Store"],["通用寄存器数量","传统设计相对少","往往较多，方便保留中间量"],["控制器倾向","多见微程序控制","多见硬布线控制"],["流水组织","也可流水，译码和控制较复杂","规整有利于流水，不要求一定流水化"],["编译器的工作","可利用专用指令直接表达复杂操作","更依赖编译优化，组合简单指令完成任务"]]],["*","RISC 形式可以写作 LOAD R1,[A] → ADD R1,1 → STORE [A],R1。CISC 风格可以用一个对内存操作数加 1 的指令。条数少并不能单独推出执行时间短，还要看周期数和主频。"],["#","控制信号从哪里来"],["p","硬布线控制把指令译码、当前节拍和状态输入逻辑电路，直接生成控制信号，速度快，但改动控制逻辑较难。微程序控制把控制步骤放在控制存储器，逐条读出微指令，通常较慢，但扩展和修改相对方便。"],["p","一条机器指令可对应一段微程序。微程序由多条微指令组成，一条微指令可同时发出多条相容的微命令。例如“允许 R1 输出”和“允许暂存器写入”一起实现“把 R1 送进暂存器”这个微操作。"],["t",[["格式","一拍能说明什么","长度取舍"],["水平型","并排列出多个可同时进行的动作","一条微指令较长，整段微程序可较短"],["垂直型","常须译码，偏向按顺序完成动作","一条微指令较短，整段微程序往往较长"]]],["p","同一组微命令还可以选择不同的编码办法。"],["t",[["编码","怎么选信号"],["直接编码","一个控制位直接连一个微命令，无须先译码"],["字段直接编码","互斥命令放同一字段，相容命令分到不同字段，字段各自译码"],["字段间接编码","某字段须结合另一字段的取值才能确定含义"]]],["!","若 3 个输出命令争用同一总线，一拍最多选一个。字段再预留一个“不输出”，共 4 种状态，用 2 位即可。不互斥且要同时发出的命令不能这样挤在一起。"]],"questions":[{"id":"14-0","p":14,"q":"哪项符合典型 Load/Store 设计？","opts":["一定不能采用流水线","先把内存操作数加载到寄存器再运算","每条算术指令都直接访问主存"],"ans":1,"why":"典型 RISC 让访存与寄存器运算分工，规整格式恰好有利于流水执行。"},{"id":"14-1","p":14,"q":"7 个互斥微命令，另有全不选状态，字段直接编码至少几位？","opts":["7","2","3"],"ans":2,"why":"8 种选择用 3 位即可表示。若直接一位对应一个微命令才会用到 7 位。"},{"id":"14-2","p":14,"q":"希望同一拍同时控制多个微操作，允许微指令较长，优先考虑哪种？","opts":["垂直型","把所有命令塞进一个互斥字段","水平型"],"ans":2,"why":"水平型能同时列出多组相容动作，以较宽的控制字换取并行能力。"}]},{"n":15,"sub":1,"title":"流水线与并行","scope":"五级流水、三种冒险、多发射与超流水；Flynn、三种硬件多线程、多核、UMA 与 NUMA","refs":["247、251—255","267—270"],"links":[13,14,22],"lead":"第一条指令还没写回，第二条已经开始译码。流水线怎样让同一时刻有多条指令在工作，又为什么有时必须停一拍？","key":"流水线叠加不同阶段。多发射看同一拍能开始几条指令，SMT 还允许这些指令来自不同线程。","pre":"时钟周期简称一拍。流水线把一条指令拆成多段，让不同指令同时使用不同部件。吞吐量表示一段时间能完成多少工作。","blocks":[["l","pipe","逐拍追踪五级流水线","选择正常流水或三类冒险，跟踪同一拍中各指令所在的位置。观察停顿和作废的格子。"],["#","一条指令走过五站"],["t",[["阶段","做什么"],["IF 取指","按 PC 取下一条指令，更新 PC"],["ID 译码","辨认指令和源操作数，读寄存器"],["EX 执行","算术逻辑运算，或计算有效地址、转移目标"],["MEM 访存","需要时读或写数据存储器"],["WB 写回","需要时把结果送回寄存器"]]],[">","理想单发射流水线完成 n 条指令需 k + n − 1 拍，k 为级数，假定每级一拍且没有停顿"],["*","五级流水执行 4 条，第一条走完要 5 拍，其余每隔 1 拍完成一条，共 8 拍。吞吐量提高，单条从头到尾仍要经过全部阶段。"],["t",[["冒险","为什么等","处理思路"],["结构冒险","同一拍抢同一件硬件，例如取指和访存共用一个端口","错开时间，或增加独立资源"],["数据冒险","后面的指令要用前面尚未产生的结果","能转发就提前送过去，否则停顿"],["控制冒险","条件转移的方向未定，下一条取谁还不确定","等结果，或预测并在猜错时清除误取指令"]]],["#","多发射、分得更细、流更多"],["p","超标量由硬件动态安排同一拍发射多条指令。超长指令字 VLIW 让编译器预先把可并行的操作打包，属于静态多发射。超流水线则细分流水段，争取缩短一拍、提高主频。"],["p","Flynn 分类从左到右数指令流 I 与数据流 D，S 表示单个、M 表示多个。一条指令流也可以流水化。"],["t",[["分类","指令流 / 数据流","典型情形"],["SISD","单 / 单","普通单处理器，也能采用流水线"],["SIMD","单 / 多","一条向量加法同时处理数组中多对数据，例如向量、阵列处理器"],["MISD","多 / 单","同一数据流经多条指令流处理，通用计算机中很少见"],["MIMD","多 / 多","多核、共享存储多处理机、多计算机系统"]]],["#","两个线程能否在同一拍发射"],["l","threads","一颗核心的两个发射槽","切换粗粒度、细粒度和同时多线程。看颜色代表的两个线程能否在同一列出现。"],["p","细粒度多线程按拍轮换就绪线程，切换开销低。粗粒度遇到长延迟阻塞才换线程，典型模型需要清空并重填流水线。两者每拍都只从一个线程发射。SMT 即同时多线程，才允许同一拍发射不同线程的指令。"],["*","*多核**把多个物理核心集成在一块芯片。超线程是 SMT 的一种实现，为各硬件线程分别保存 PC、寄存器等状态，让它们共享核心内的执行部件、Cache 等资源。"],["!","共享物理地址空间并不意味着处处一样快。UMA 统一存储访问中，各 CPU 访问各处内存的延迟大致相同。NUMA 非统一存储访问中，延迟与请求处理器、内存位置有关，一般本地快、远端慢。"]],"questions":[{"id":"15-0","p":15,"q":"五级理想单发射流水线处理 9 条指令，且总共多停了 2 拍，需要几拍？","opts":["45","15","11"],"ans":1,"why":"先算 5+9−1=13 拍，再加两个额外的停顿周期。"},{"id":"15-1","p":15,"q":"前条 load 的数据还没取回，后一条加法就要使用它，属于什么冒险？","opts":["控制冒险","结构冒险","数据冒险"],"ans":2,"why":"两条指令有数据依赖，读发生得太早。结构冒险强调争用同一个硬件部件。"},{"id":"15-2","p":15,"q":"同一核心某一拍分别向执行部件发射线程 A 和线程 B 的指令，体现什么技术？","opts":["同时多线程 SMT","细粒度多线程","粗粒度多线程"],"ans":0,"why":"按拍轮换仍是每拍选一个线程。同一拍混合多个线程是 SMT 的关键。"},{"id":"15-3","p":15,"q":"一条指令同时为向量中多个数乘 2，按 Flynn 属于什么？","opts":["SISD","MISD","SIMD"],"ans":2,"why":"只有一个指令流，却把相同操作用于多个数据，故为单指令流多数据流。"}]},{"n":16,"sub":1,"title":"总线与异步握手","scope":"数据地址控制三类线、四种定时、三种握手、串并行与突发","refs":["274—275、283—286"],"links":[15,17],"lead":"一方发出“请读”，另一方回答“好了”。两方分别在什么时候可以把信号撤掉？这就是三种异步握手的区别。","key":"异步握手先看主方撤请求要不要等回答，再看从方撤回答要不要等请求消失。","pre":"总线是一组共享的通信线路。发起本次操作的一方叫主设备，接收请求并配合操作的一方叫从设备。信号置为有效称为发出，恢复无效称为撤销。","blocks":[["l","handshake","请求与回答何时拉低","切换握手方式，改变从设备开始回答的时刻。看谁的撤销时刻跟着变化。"],["#","三组线分别送什么"],["t",[["线路","承载的信息"],["地址线","主设备给出的主存单元位置或 I/O 端口地址"],["数据线","传输指令和数据，某些中断响应周期还传中断类型号"],["控制线","读写命令、总线请求与允许、中断请求与响应、确认等"]]],["p","按数据宽度看，串行逐位传送，并行一次传多位。按地址能用几次看，非突发每给一次地址只传一次数据，突发先给首地址，再连续传送多个数据项。"],["*","要读连续 4 个字，非突发通常需要 4 次地址阶段。若支持一次传 4 个字的突发，给一次首地址就能连续取回。这里比较地址阶段数，实际周期还取决于定时。"],["#","四种办法协调速度"],["t",[["定时","参与者怎样配合"],["同步","共享时钟，按约定节拍进行"],["异步","不用统一时钟，靠请求与回答握手"],["半同步","仍有时钟，慢设备用 WAIT 加入等待周期"],["分离式","请求和应答分成两段，从设备准备期间先释放总线"]]],["p","若采用异步握手，决定撤销动作的条件还有三种。"],["t",[["异步握手","主设备撤请求","从设备撤回答"],["不互锁","发出请求后等约定时长","发出回答后等约定时长"],["半互锁","看到回答以后","发出回答后等约定时长"],["全互锁","看到回答以后","看到请求已撤销以后"]]],["!","半同步仍使用统一时钟，半互锁属于异步握手。两者描述的维度不同。"]],"questions":[{"id":"16-0","p":16,"q":"从设备须等主设备撤掉请求才撤回答，属于哪种握手？","opts":["不互锁","全互锁","半互锁"],"ans":1,"why":"全互锁连最后一次撤销也依赖对方信号。半互锁的从方按定时撤销。"},{"id":"16-1","p":16,"q":"使用统一时钟，遇到慢设备还能用 WAIT 延长周期，这是什么定时？","opts":["分离式","半同步","异步"],"ans":1,"why":"半同步以时钟为基础，允许额外的等待节拍。"},{"id":"16-2","p":16,"q":"中断响应周期内需要传递的中断类型号常走哪组线？","opts":["数据线","地址线","中断请求控制线"],"ans":0,"why":"类型号本身是要送入处理器的数据。发起中断请求与传送类型号是两个动作。"}]},{"n":17,"sub":1,"title":"从查询到 DMA","scope":"查询、中断、DMA 的搬运者与并行性，传送三阶段与三种共享主存方式","refs":["299—300、305—309"],"links":[16,21,29],"lead":"从设备读一块数据时，CPU 可能一直盯着设备，也可能收到通知才去搬，还可以把搬运交给专门的控制器。","key":"中断能免去反复查询，仍由 CPU 搬数据。DMA 把成块传送交给控制器，CPU 负责开始与收尾。","pre":"I/O 指输入与输出，设备接口用状态位说明是否就绪。中断是让处理器暂时转去处理事件的一种通知机制。","blocks":[["l","io","谁在等，谁在搬","切换程序查询、程序中断和 DMA，在时间轴上观察 CPU、设备与主存各自的工作。"],["#","围绕“搬运者”读题"],["t",[["问题","程序查询","程序中断","直接存储器访问 DMA"],["设备准备时","CPU 反复读取状态，忙等","CPU 可先算别的，等设备通知","CPU 可先算别的"],["谁搬数据","CPU 运行查询与传送指令","CPU 运行中断服务程序","DMA 控制器与设备、主存交互"],["经过 CPU 寄存器吗","经过","经过","数据本身无须经过"],["典型对象","简单接口，少量逐字传送","中低速设备，按事件搬运","高速块设备，大批量传送"],["计算和搬运是否重叠","忙等与搬运均占 CPU","设备准备能重叠，搬运仍占 CPU","传送可与计算重叠，但可能争用主存"]]],["*","读 1 个数据块时，CPU 先填起始地址、方向和传送计数，启动设备。DMA 在设备与主存之间直接传送相应数据。传送结束后，CPU 响应完成中断并检查结果。"],["#","CPU 和 DMA 都要用内存怎么办"],["t",[["方式","总线或存储周期怎样安排"],["停止 CPU 访存","让 DMA 连续占用一段时间，CPU 暂停主存访问"],["周期挪用","DMA 有需要时拿走一个或若干存储周期，用完就还"],["交替访存","事先划好相间的时间片，双方按固定时隙访问"]]],["!","DMA 直接搬运只说明数据路径。由 CPU 配置 DMA、处理结束中断以及双方可能等待内存，都与此兼容。周期挪用中的周期是存储周期，别直接套成一条 CPU 指令。"]],"questions":[{"id":"17-0","p":17,"q":"设备准备好了便发中断，由中断服务程序执行传送，谁实际搬运？","opts":["一定是 DMA 控制器","设备直接修改通用寄存器","CPU"],"ans":2,"why":"中断只改变通知时机，CPU 执行服务程序进行数据传送。"},{"id":"17-1","p":17,"q":"下面哪一项属于 DMA 启动前的准备？","opts":["等待传送结束才决定传输方向","设置主存起始地址、方向和传送计数","逐字把全部数据抄入 CPU 寄存器"],"ans":1,"why":"DMA 要先知道数据往哪送、从哪里开始、送多少，CPU 预先写好这些参数。"},{"id":"17-2","p":17,"q":"DMA 有需要才占一个主存周期，传一次就释放，属于哪种方式？","opts":["长期停止 CPU 访存","周期挪用","固定交替访存"],"ans":1,"why":"按需占用、完成后立即归还是挪用。固定交替则事先分好时隙。"}]}];
+const $=(sel,el=document)=>el.querySelector(sel), $$=(sel,el=document)=>[...el.querySelectorAll(sel)];
+const pad=n=>String(n).padStart(2,'0'), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\^\{([^{}]+)\}/g,'<sup>$1</sup>').replace(/_\{([^{}]+)\}/g,'<sub>$1</sub>');
+const clamp=(x,l,h)=>Math.max(l,Math.min(h,x)), seq=(n,a=0)=>Array.from({length:n},(_,i)=>i+a), num=(v,k=3)=>String(+v.toFixed(k));
+const icons={
+  cube:'M3 6.8 12 2l9 4.8v10.4L12 22l-9-4.8ZM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5',
+  book:'M12 6c-3-2-6-2-10-2v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2Zm0 0v15',
+  list:'M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3',
+  search:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Zm-2.2 5.3L21 21',
+  down:'m6 9 6 6 6-6',up:'m6 15 6-6 6 6',next:'m9 5 7 7-7 7',prev:'m15 5-7 7 7 7',left:'M21 12H3m8-8-8 8 8 8',right:'M3 12h18m-8-8 8 8-8 8',
+  star:'M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18l-6-4-6 4Z',
+  half:'M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9Zm-9-9v18M4 9h8m-9 3h9m-8 3h8M6 18h6M6 6h6',
+  sun:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19',
+  moon:'M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z',
+  check:'m4 12 5 5L20 6',close:'M5 5l14 14M19 5 5 19',note:'M4 3h16v14l-4 4H4ZM8 8h8M8 12h6m2 9v-4h4',edit:'m15 5 4 4m-15 7 13-13 4 4-13 13-5 1Z',
+  grid:'M3 3h7v7H3Zm11 0h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z',
+  learn:'M5 3h14a1 1 0 0 1 1 1v16H6a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1ZM4 18a2 2 0 0 1 2-2h14M8 8h8',
+  tree:'M9 2h6v5H9ZM2 17h6v5H2Zm14 0h6v5h-6ZM12 7v5m-7 5v-5h14v5',
+  chip:'M5 5h14v14H5Zm4 4h6v6H9ZM9 2v3m6-3v3m-6 14v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',
+  os:'M2 4h20v13H2ZM12 17v4m-5 0h10M6 8l3 2-3 2m6 0h4',
+  network:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM2.5 12h19M12 2.5c-6 5-6 14 0 19 6-5 6-14 0-19Z',
+  layer:'m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5',
+  lab:'M8 3h8m-6 0v6l-6 10a1.5 1.5 0 0 0 1.4 2h13.2a1.5 1.5 0 0 0 1.4-2L14 9V3M7.6 13h8.8',
+  quiz:'M9 5H5v16h14V5h-4M9 3h6v4H9Zm-1 11 3 3 5-6',
+  review:'M3 5v5h5M3.5 10a8.8 8.8 0 1 1 1.6 7M12 7v5l3 2',
+  play:'M6 3v18l14-9Z',pause:'M7.5 4v16M16.5 4v16',reset:'M3 4v6h6M3.5 10a9 9 0 1 1 1 7',
+  focus:'M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M7 12h10',
+  info:'M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM12 11v5m0-9v.4',
+  warn:'M12 3 2 21h20ZM12 10v4m0 3v.1',download:'M12 3v12m-5-5 5 5 5-5M3 15v6h18v-6',
+  upload:'M12 15V3m-5 5 5-5 5 5M3 15v6h18v-6',
+  copy:'M8 8h13v13H8Zm8 0V3H3v13h5',
+  bulb:'M8 17v-2a7 7 0 1 1 8 0v2Zm1 4h6m-3-4v-5l-2-2m2 2 2-2',
+  tall:'M2 19 7 5l5 14M4 15h6m5-5c4-2 6-.7 6 2v7m0-6c-10 0-6 9 0 4',
+  print:'M6 9V3h12v6M6 17H2V9h20v8h-4M6 14h12v7H6ZM17 11h1',
+  dot:'M15.5 12a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0Z',dots:'M5 12v.1m7-.1v.1m7-.1v.1',
+  hit:'M12 2v3m0 14v3M2 12h3m14 0h3M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z'
+};
+const ico=(name,size=18,fill=false)=>`<svg aria-hidden="true" class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="${name==='dots'?4:1.8}" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[name]||icons.dot}"/></svg>`;
+const subs=['数据结构','计算机组成原理','操作系统','计算机网络'], codes=['DS','CO','OS','CN'], signs=['tree','chip','os','network'], begins=[1,7,18,31],ends=[6,17,30,48];
+const allQ=pages.flatMap(p=>p.questions), qmap=Object.fromEntries(allQ.map(q=>[q.id,q]));
+const btn=(action,label,icon,cls='',extra='')=>`<button type="button" class="${cls}" data-act="${action}" ${extra}>${icon?ico(icon):''}${label}</button>`;
+const ibtn=(action,label,icon,cls='',extra='')=>`<button type="button" data-act="${action}" aria-label="${esc(label)}" title="${esc(label)}" class="iconbtn ${cls}" ${extra}>${ico(icon,20)}</button>`;
+function table(rows,style='',caption='信息对照'){
+ const [heads,...body]=rows;
+ return `<div class="tablewrap ${heads.length>3?'long':''} ${style}" tabindex="0" role="region" aria-label="${esc(caption)}"><table><thead><tr>${heads.map(h=>`<th scope="col">${fmt(h)}</th>`).join('')}</tr></thead><tbody>${body.map(r=>`<tr>${r.map((s,i)=>i?`<td data-th="${esc(heads[i])}">${fmt(s)}</td>`:`<th scope="row">${fmt(s)}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+const storageKey='exam408.graphic.v1', blank=()=>({version:1,done:[],book:[],notes:{},history:{},last:1,size:0,theme:'light',resume:{},pace:1});
+let S=blank(), hasStore=true, toastID;
+function clean(raw){
+ if(!raw||raw.version!==1||!Array.isArray(raw.done)||!Array.isArray(raw.book)||typeof raw.notes!=='object'||typeof raw.history!=='object')throw Error('文件格式不匹配');
+ const x=blank();
+ for(let name of ['done','book'])x[name]=[...new Set(raw[name])].filter(n=>Number.isInteger(n)&&pages[n-1]);
+ for(let p of pages)if(typeof raw.notes[p.n]==='string'&&raw.notes[p.n].trim())x.notes[p.n]=raw.notes[p.n].slice(0,6000);
+ for(let q of allQ){
+  const h=raw.history[q.id];
+  if(h&&Number.isInteger(h.choice)&&h.choice>=0&&h.choice<3)x.history[q.id]={choice:h.choice,tries:clamp(parseInt(h.tries)||1,1,100000),missed:Boolean(h.missed)||h.choice!==q.ans,ts:Number(h.ts)||0};
+ }
+ x.last=Number.isInteger(raw.last)&&pages[raw.last-1]?raw.last:1;
+ if(['light','dark','auto'].includes(raw.theme))x.theme=raw.theme;
+ x.size=[0,1,2].includes(raw.size)?raw.size:0;
+ x.pace=[0.5,1,2].includes(raw.pace)?raw.pace:1;
+ return x;
+}
+try{const stored=localStorage.getItem(storageKey);if(stored)S=clean(JSON.parse(stored));}catch(e){hasStore=false}
+function save(){
+ try{localStorage.setItem(storageKey,JSON.stringify(S));hasStore=true;}catch(e){hasStore=false;toast('未能写入浏览器，请在「我的复习」中导出记录。')}
+}
+function toast(msg){const box=$('#notice');box.textContent=msg;box.classList.add('visible');clearTimeout(toastID);toastID=setTimeout(()=>box.classList.remove('visible'),3000)}
+function appearance(){
+ const dark=S.theme==='dark'||S.theme==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches;
+ document.documentElement.dataset.theme=dark?'dark':'light';
+ document.documentElement.style.setProperty('--scale',String([1,1.1,1.2][S.size]));
+ $('meta[name=theme-color]').content=dark?'#121a1b':'#fafaf7';
+}
+const labs=Object.create(null);
+
+/* Every demonstration is a pure renderer of a small local state.
+   A single controller owns playback, keyboard input and cleanup. */
+const pick=(s,key,labels,caption='')=>`<div class="pickline">${caption?`<span class="fieldlabel">${esc(caption)}</span>`:''}<div class="pick" role="group" aria-label="${esc(caption||labels.join('、'))}">${labels.map((a,i)=>`<button type="button" data-set="${key}" data-val="${i}" aria-pressed="${(s[key]??0)===i}">${esc(a)}</button>`).join('')}</div></div>`;
+const menu=(s,key,labels,caption='算法')=>`<label class="menuline">${esc(caption)}<select data-field="${key}">${labels.map((a,i)=>`<option value="${i}" ${(s[key]??0)===i?'selected':''}>${esc(a)}</option>`).join('')}</select></label>`;
+const range=(s,key,label,min,max,step=1,unit='')=>`<label class="range"><span>${esc(label)} <output data-out="${key}">${esc(s[key])}${esc(unit)}</output></span><input data-field="${key}" type="range" min="${min}" max="${max}" step="${step}" value="${s[key]}" aria-label="${esc(label)}" aria-valuetext="${esc(s[key]+unit)}"></label>`;
+const field=(s,key,label,len=48)=>`<label class="menuline textline">${esc(label)}<input data-field="${key}" type="text" maxlength="${len}" value="${esc(s[key])}" autocomplete="off" spellcheck="false"></label>`;
+const inputList=(s,key,label='访问序列',len=100)=>`<form class="inputList" data-list="${key}"><label>${esc(label)}<input name="series" maxlength="${len}" value="${esc(s[key])}" autocomplete="off" spellcheck="false"></label><button type="submit" class="minor">应用</button></form>`;
+const opt=(key,val,text,sel=false,title='')=>`<button type="button" data-set="${key}" data-val="${val}" aria-pressed="${sel}" ${title?`aria-label="${esc(title)}"`:''} class="choice">${esc(text)}</button>`;
+const controls=(...a)=>`<div class="controls">${a.join('')}</div>`;
+const stats=(...list)=>`<div class="stats">${list.map(([k,v,c])=>`<div class="${c||''}"><span>${esc(k)}</span><b>${fmt(v)}</b></div>`).join('')}</div>`;
+const cells=(values,styles=[],caption='',asIndex=0)=>`<div class="cellline">${caption?`<span>${esc(caption)}</span>`:''}<div class="cells">${values.map((v,i)=>`<span class="${styles[i]||''}">${asIndex?`<small>${i+asIndex-1}</small>`:''}${fmt(v)}</span>`).join('')}</div></div>`;
+const flow=(names,current=-1,arrow='→')=>`<div class="flow">${names.map((n,i)=>`${i?`<span class="arrow">${esc(arrow)}</span>`:''}<div class="${i===current?'on':i<current?'seen':''}">${fmt(n)}</div>`).join('')}</div>`;
+const split=(...parts)=>`<div class="split">${parts.map(p=>`<div>${p}</div>`).join('')}</div>`;
+const label=(s)=>`<div class="diagram-label">${fmt(s)}</div>`;
+const lines=(rows,idx=-1)=>`<div class="lines">${rows.map((r,i)=>`<div class="${i===idx?'on':''}">${r.map((v,j)=>j?`<span>${fmt(v)}</span>`:`<b>${fmt(v)}</b>`).join('')}</div>`).join('')}</div>`;
+const legend=(...rows)=>`<div class="legend">${rows.map(([c,t])=>`<span><i class="${c}"></i>${esc(t)}</span>`).join('')}</div>`;
+const fig=(w,h,body,title,max=780,cls='')=>`<svg class="figure ${cls}" style="max-width:${max}px" role="group" aria-label="${esc(title)}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg"><title>${esc(title)}</title>${body}</svg>`;
+const textAt=(x,y,t,cls='',size=14,anchor='middle')=>`<text x="${x}" y="${y}" class="${cls}" font-size="${size}" text-anchor="${anchor}" dominant-baseline="central">${esc(t)}</text>`;
+const line=(x1,y1,x2,y2,c='wire',width=2,dash='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${c}" fill="none" stroke-width="${width}" ${dash?`stroke-dasharray="${dash}"`:''} stroke-linecap="round"/>`;
+const path=(d,c='wire',width=2,dash='')=>`<path d="${d}" class="${c}" fill="none" stroke-width="${width}" ${dash?`stroke-dasharray="${dash}"`:''} stroke-linejoin="round" stroke-linecap="round"/>`;
+const arrow=(x,y,u,v,c='wire',w=2,dash='',a=7)=>{
+ const z=Math.atan2(v-y,u-x),d=z+0.48,e=z-0.48;
+ return line(x,y,u,v,c,w,dash)+path(`M${u-a*Math.cos(d)} ${v-a*Math.sin(d)} L${u} ${v} L${u-a*Math.cos(e)} ${v-a*Math.sin(e)}`,c,w);
+};
+const box=(x,y,w,h,t='',c='node',r=7,size=14)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" class="${c}" stroke-width="1.5"/>`+(t!==''?textAt(x+w/2,y+h/2,t,`t-${c.split(' ')[0]}`,size):'');
+const circ=(x,y,r,t='',c='node',size=15)=>`<circle cx="${x}" cy="${y}" r="${r}" stroke-width="1.8" class="${c}"/>`+(t!==''?textAt(x,y,t,`t-${c.split(' ')[0]}`,size):'');
+const target=(key,val,name,content,selected=false)=>`<g tabindex="0" role="button" aria-label="${esc(name)}" aria-pressed="${selected}" data-set="${key}" data-val="${val}" class="svg-action">${content}</g>`;
+const stack=(arr,idx,reverse=false)=>`<div class="stack">${arr.map(([a,b,c],i)=>`<div class="${i===idx?'on':c||''}"><b>${esc(a)}</b>${b?`<span>${esc(b)}</span>`:''}</div>`).join('')}</div>`;
+const playFrames=(s,arr)=>arr[clamp(s.t,0,arr.length-1)];
+function lab(def,render,onChange=null,validate=null){return {def,render,onChange,validate}}
+function labBox(k,title,hint,idx){
+ return `<section class="lab" id="lab-${k}" data-lab="${k}" aria-label="${esc(title)}"><div class="labhead"><div><div class="labname"><i>${ico('lab',18)}</i><span>动手试试 <em>${pad(idx)}</em></span></div><h2>${fmt(title)}</h2><p>${fmt(hint)}</p></div>${ibtn('lab-reset','恢复初始参数','reset','muted')}</div><div class="labctrl"></div><div class="labvisual"></div><div class="labplayer"></div><div class="labexplain" aria-live="polite"></div></section>`;
+}
+const running=new Set();
+function stopAll(){for(const x of running)x.pause();running.clear()}
+function mountLab(el){
+ const demo=labs[el.dataset.lab];
+ if(!demo){el.querySelector('.labvisual').textContent='此页演示尚在制作';return}
+ let s={t:0,...demo.def},msid=0,limit=0,frames=0;
+ const c=$('.labctrl',el),v=$('.labvisual',el),u=$('.labplayer',el),e=$('.labexplain',el);
+ function pause(){
+  if(!msid)return;
+  clearInterval(msid);msid=0;running.delete(controller);
+  const key=$('[data-cmd="play"]',u);
+  if(key){key.innerHTML=ico('play',16,true)+'播放';key.setAttribute('aria-label','播放演示')}
+ }
+ const controller={pause};
+ function draw(keepC=false){
+  const a=document.activeElement,focusInside=el.contains(a);
+  let focusSel='';
+  if(focusInside){
+   if(a.dataset.set)focusSel=`[data-set="${a.dataset.set}"][data-val="${a.dataset.val}"]`;
+   if(a.dataset.cmd)focusSel=`[data-cmd="${a.dataset.cmd}"]`;
+   if(a.dataset.field)focusSel=`[data-field="${a.dataset.field}"]`;
+  }
+  let view=demo.render(s);
+  limit=Math.max(0,view.max||0);
+  if(s.t>limit||s.t<0){s.t=clamp(s.t,0,limit);view=demo.render(s)}
+  if(!keepC&&c.innerHTML!==(view.c||''))c.innerHTML=view.c||'';
+  v.innerHTML=view.v;
+  if(view.caption)v.insertAdjacentHTML('beforeend',`<div class="caption">${fmt(view.caption)}</div>`);
+  v.classList.toggle('plainstage',!!view.plain);
+  if(s.t>=limit)pause();
+  if(limit){
+   if(frames!==limit||!u.childElementCount)u.innerHTML=`<button type="button" data-cmd="play" class="play"></button><button type="button" class="iconbtn" data-cmd="prev" title="上一步" aria-label="上一步">${ico('prev')}</button><input type="range" class="timeline" data-cmd="seek" min="0" max="${limit}" value="0" aria-label="演示进度"><span class="counter"></span><button type="button" class="iconbtn" data-cmd="next" title="下一步" aria-label="下一步">${ico('next')}</button>`;
+   const pl=$('[data-cmd="play"]',u);
+   pl.innerHTML=msid?ico('pause',16)+'暂停':s.t>=limit?ico('reset',16)+'重播':ico('play',16,true)+'播放';
+   pl.setAttribute('aria-label',msid?'暂停演示':s.t>=limit?'重新播放':'播放演示');
+   $('[data-cmd="seek"]',u).value=s.t;
+   $('.counter',u).textContent=`${s.t} / ${limit}`;
+   $('[data-cmd="prev"]',u).disabled=!s.t;
+   $('[data-cmd="next"]',u).disabled=s.t===limit;
+  }else u.innerHTML='';
+  frames=limit;
+  e.innerHTML=`<span class="whyicon">${ico('bulb',18)}</span><div>${view.t?`<b>${fmt(view.t)}</b>`:''}${fmt(view.d||'')}</div>`;
+  if(focusInside&&!a.isConnected&&focusSel)$(focusSel,el)?.focus({preventScroll:true});
+ }
+ function setValue(key,val,stay=false){
+  pause();
+  const old=s[key];s[key]=val;
+  if(demo.onChange)demo.onChange(s,key,val,old);else s.t=0;
+  draw(stay);
+ }
+ el.addEventListener('click',ev=>{
+  const b=ev.target.closest('[data-set],[data-cmd],[data-act="lab-reset"]');
+  if(!b)return;
+  const {set,val,cmd,act}=b.dataset;
+  if(set)return setValue(set,Number(val));
+  if(act==='lab-reset'){pause();s={t:0,...demo.def};draw();return}
+  if(cmd==='play'){
+   if(msid){pause();return}
+   stopAll();
+   if(s.t===limit)s.t=0;
+   running.add(controller);
+   msid=setInterval(()=>{if(!el.isConnected||document.hidden){pause();return}s.t++;draw(true)},1150/S.pace);
+   draw(true);return;
+  }
+  if(cmd==='prev'||cmd==='next'){pause();s.t=clamp(s.t+(cmd==='next'?1:-1),0,limit);draw(true)}
+ });
+ el.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('g[data-set]')){ev.preventDefault();ev.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+ el.addEventListener('input',ev=>{
+  const a=ev.target,k=a.dataset.field;
+  if(a.dataset.cmd==='seek'){pause();s.t=+a.value;draw(true);return}
+  if(!k)return;
+  if(a.type==='range'){
+   const out=$(`[data-out="${k}"]`,el);
+   if(out){out.textContent=a.value+out.textContent.replace(/^-?\d+(\.\d+)?/,'');a.setAttribute('aria-valuetext',out.textContent)}
+  }
+  setValue(k,a.type==='text'?a.value:+a.value,a.type==='range'||a.type==='text');
+ });
+ el.addEventListener('change',ev=>{if(ev.target.matches('input[type="range"][data-field]'))draw()});
+ el.addEventListener('submit',ev=>{
+  const form=ev.target.closest('[data-list]');if(!form)return;
+  ev.preventDefault();const key=form.dataset.list,raw=form.elements.series.value.trim();
+  const err=demo.validate?.(raw,key,s);
+  if(err){toast(err);form.elements.series.focus();return}
+  setValue(key,raw);
+ });
+ draw();
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAll()});
+
+const bin=(i,width=8)=>Math.trunc(i).toString(2).padStart(width,'0'),hex=(i,width=2)=>Math.trunc(i).toString(16).toUpperCase().padStart(width,'0');
+const signed=(b,n=8)=>b>=2**(n-1)?b-2**n:b;
+const bitsRow=(label,bits,classes=[],dense=false)=>`<div class="bitline ${dense?'dense':''}"><div>${esc(label)}</div><div>${[...bits].map((v,i)=>`<span class="${classes[i]||''}">${esc(v)}</span>`).join('')}</div></div>`;
+function ticks(names,rows,t,style={},head='周期',labels=null){
+ const len=Math.max(...rows.map(row=>row.length));
+ return `<div class="ticks" style="--cols:${len}"><div class="tickhead"><b>${esc(head)}</b>${seq(len).map(i=>`<span class="${t===i+1?'on':''}">${esc(labels?labels[i]:i+1)}</span>`).join('')}</div>${rows.map((row,j)=>`<div><b>${esc(names[j])}</b>${seq(len).map(i=>{const v=row[i],type=v&&typeof v==='object'?v.cls:style[v];return `<span class="${!v?'emptytick':t===i+1&&!['bad','hot','alt'].includes(type)?'on':type||'seen'} ${i>=t&&t&&t<=len?'future':''}">${esc(v&&typeof v==='object'?v.txt:v||'')}</span>`}).join('')}</div>`).join('')}</div>`;
+}
+function bars(rows){
+ const total=rows.reduce((a,r)=>a+r[1],0);
+ return `<div class="bar-chart" aria-label="比例图"><div class="barstrip">${rows.map(([n,count,c])=>`<span class="${c||'on'}" style="width:${total?count*100/total:0}%" title="${esc(n)}"></span>`).join('')}</div>${legend(...rows.map(([n,v,c])=>[c||'on',n]))}</div>`;
+}
+labs.compile=lab({source:0},s=>{
+ const list=['sum.c','sum.i','sum.s','sum.o','sum'],tools=['源程序','预处理','编译','汇编','链接'];
+ const v=s.source?8:4;
+ const code=[`#define N ${v}\nint main(void) { return N + 3; }`,`int main(void) { return ${v} + 3; }`,`mov eax, ${v+3}\nret`,`B8 ${hex(v+3)} 00 00 00 C3`,`启动代码  +  main  +  运行库`];
+ const expl=['程序员定义了一个宏 N。源文件还保留人写的名字。','宏 N 在此处被展开。它在代码里的位置换成具体数值。','编译器可预先算好常量之和。这里展示 x86 风格的简化汇编。','汇编器把指令变成二进制。图中用十六进制显示机器码片段，还未链接。','把运行时启动模块和目标文件连接起来。执行时仍需操作系统装入。'];
+ return {c:controls(pick(s,'source',['N = 4','N = 8'],'改宏定义')),v:flow(list,s.t)+`<div class="sample-code"><div>${list[s.t]}<span>${s.t<3?'文本文件':'二进制文件'}</span></div><code>${esc(code[s.t])}</code></div>`+stats(['当前阶段',tools[s.t]],['函数最终返回',v+3]),max:4,t:tools[s.t],d:expl[s.t],caption:'示意流水中仅展示关键片段，实际编译器与平台可能选择不同指令和后缀。'};
+},()=>{});
+labs.cpu=lab({count:6,cpi:1.5,freq:3},s=>{
+ const cycles=s.count*s.cpi,secs=cycles/s.freq/10,ips=s.freq*1000/s.cpi;
+ const w=291;
+ const data=[['参考机',s.count*1.5/30],['调节后',secs]],limit=Math.max(...data.map(a=>a[1]));
+ let chart=data.map(([n,d],i)=>textAt(4,25+51*i,n,'bold',12,'start')+box(58,10+i*51,Math.max(2,w*.54*d/limit),30,'',i?'active':'tint',5)+textAt(222,24+51*i,num(d,4)+' s',i?'strong':'',13,'start')).join('');
+ return {c:controls(range(s,'count','指令数',1,20,1,' 亿'),range(s,'cpi','平均 CPI',.5,5,.25),range(s,'freq','主频',.5,5,.25,' GHz')),v:fig(295,105,chart,'两颗处理器的执行时间对比',510)+stats(['总时钟周期',num(cycles)+' 亿'],['每拍时长',num(1/s.freq)+' ns'],['百万条/秒',num(ips,2)+' MIPS']),t:`用时 ${num(secs,5)} s。`,d:`${s.count} 亿条 × ${s.cpi} 周期/条 ÷ ${s.freq*10} 亿周期/秒。与参考机完成相同任务时，速度为它的 ${num(data[0][1]/secs)} 倍。`,caption:'两台机器执行相同条数的指令。参考机固定为 3 GHz、平均 1.5 CPI。'};
+});
+labs.cast=lab({raw:254,kind:0},s=>{
+ const high=s.kind||s.raw<128?'00000000':'11111111',v=s.kind?s.raw:signed(s.raw);
+ return {c:controls(pick(s,'kind',['有符号补码','无符号'],'源类型'),range(s,'raw','原始字节',0,255)),v:bitsRow('原始 8 位',bin(s.raw),['on'])+bitsRow('扩到 16 位',high+bin(s.raw),seq(8).map(()=>s.kind?'seen':'on'),true)+bitsRow('截到 4 位',bin(s.raw).slice(-4),Array(4).fill('hot'))+stats(['源数值',v],['扩展后十六进制','0x'+hex(parseInt(high+bin(s.raw),2),4)],['低 4 位按无符号读',s.raw%16]),t:high[0]==='1'?'高位补 1。':'高位补 0。',d:`${s.kind?'无符号源数按零扩展。':'补码源数复制原来的最高位。'}缩窄到 4 位只保留末尾 4 位。若按补码读这 4 位，值为 ${signed(s.raw%16,4)}。`};
+});
+function shiftOne(raw,mode){
+ const left=mode%2===0,ar=mode>=2,before=ar?signed(raw):raw;
+ const fill=left?0:ar?raw>>7:0,drop=left?raw>>7:raw&1;
+ const after=left?(raw*2)&255:(raw>>1)+(fill<<7),v=ar?signed(after):after;
+ const overflow=left&&v!==before*2;
+ return {after,v,left,ar,before,fill,drop,overflow};
+}
+labs.shift=lab({raw:251,mode:3},s=>{
+ const r=shiftOne(s.raw,s.mode),bits=bin(s.raw),dest=bin(r.after),dir=r.left?-1:1;
+ let a='';
+ for(let j=0;j<8;j++){
+  const x=21+j*39,k=j+dir;
+  if(k>=0&&k<8)a+=arrow(x,42,x+39*dir,90,'wire',1.7);
+  a+=box(x-16,9,32,32,bits[j],k<0||k>7?'notice':'node',6,16)+box(x-16,93,32,32,dest[j],j-dir<0||j-dir>7?'active':'tint',6,16);
+ }
+ return {c:controls(pick(s,'mode',['逻辑左移','逻辑右移','算术左移','算术右移']))+controls(range(s,'raw','字节的无符号值',0,255)),v:fig(315,133,a,'固定八位移位前后对应图',510)+legend(['hot','移出 '+r.drop],['on','补入 '+r.fill])+stats(['原值',r.before],['移位后',r.v],['状态',r.overflow?'发生溢出':!r.left&&r.drop?'丢失低位':'结果精确',r.overflow?'bad':'']),t:`${r.ar?'按补码':'按无符号数'}读。`,d:r.overflow?`数学结果 ${r.before*2} 超出本机 8 位范围。${r.ar?'移位前后符号位不同。':'最高位 1 被挤掉。'}`:r.left?'低位补 0，得到原数的两倍。':`最高位补${r.ar?'原符号位':' 0'}，${r.before} ÷ 2 向下取整得到 ${r.v}。`};
+});
+function subtract8(a,b){
+ const result=(a-b)&255,z=+(result===0),sf=result>>7,cf=+(a<b),of=+(((a^b)&(a^result)&128)!==0);
+ return {z,sf,cf,of,result};
+}
+labs.flags=lab({a:127,b:255},s=>{
+ const {z,sf,cf,of,result}=subtract8(s.a,s.b),sym=cond=>z?'=':cond?'<':'>';
+ return {c:controls(range(s,'a','A',0,255),range(s,'b','B',0,255)),v:bitsRow('A − B 留下的低 8 位',bin(result),['on'])+stats(['ZF 零',z],['SF 符号',sf],['CF 借位',cf],['OF 溢出',of])+lines([['无符号',`${s.a} ${sym(cf)} ${s.b}`,'看 CF、ZF'],['有符号',`${signed(s.a)} ${sym(sf!==of)} ${signed(s.b)}`,'看 SF、OF、ZF']]),t:`机器结果 0x${hex(result)}`,d:`有符号真值为 ${signed(s.a)-signed(s.b)}，${of?'越界，必须用 OF 修正符号判断。':'未越界。'}${z?'ZF 为 1，两个字节完全相同。':sf!==of?'SF 与 OF 不等，有符号 A 更小。':'SF 与 OF 相等且 ZF 为 0，有符号 A 更大。'}`};
+});
+const floatScenarios=['1.5','5.25','零','最小非规格化数','最小规格化数','最大有限数','无穷大','NaN'];
+function floatData(double,kind,negative){
+ const w=double?64:32,buf=new ArrayBuffer(w/8),v=new DataView(buf),el=double?11:8,bias=double?1023:127;
+ const nums=[1.5,5.25,0,2**(double?-1074:-149),2**(1-bias),double?Number.MAX_VALUE:(2-2**-23)*2**127,Infinity,NaN];
+ const n=nums[kind];if(double)v.setFloat64(0,n);else v.setFloat32(0,n);
+ const bits=(negative?'1':'0')+Array.from(new Uint8Array(buf)).map(i=>bin(i)).join('').slice(1);
+ const e=bits.slice(1,el+1),frac=bits.slice(el+1),E=parseInt(e,2),exp=E?E-bias:1-bias;
+ return {bits,e,frac,E,exp,bias,n};
+}
+labs.float=lab({double:0,kind:0,negative:0},s=>{
+ const {bits,e,frac,E,exp,bias,n}=floatData(s.double,s.kind,s.negative);
+ const special=s.kind>=6,zero=s.kind===2;
+ const msg=['1.1₂ × 2⁰','1.0101₂ × 2²','阶码和小数字段全 0，符号位区分正零和负零。','阶码为 0，尾数只有最低位为 1。','存储阶码为 1，隐藏的整数位为 1。','阶码离全 1 差 1，小数字段则已全为 1。','阶码全 1，小数字段全 0。','阶码全 1，小数字段非 0。这只是众多 NaN 位型中的一种。'][s.kind];
+ const value=s.kind===7?'NaN':(s.negative?'−':'+')+(s.kind===6?'∞':s.kind>2?n.toExponential(5):n);
+ return {c:controls(pick(s,'double',['单精度','双精度']),pick(s,'negative',['S = 0','S = 1']),menu(s,'kind',floatScenarios,'数值')),v:`<div class="floatbits"><div><b>S · 1 位</b><code class="hot">${bits[0]}</code></div><div><b>E · ${e.length} 位</b><code class="on">${e}</code></div><div><b>小数字段 · ${frac.length} 位</b><code class="seen">${frac.match(/.{1,8}/g).join(' ')}</code></div></div>`+stats(['存储阶码',E],['实际指数',special||zero?'—':exp],['隐藏位',special||zero?'—':E?'1':'0'])+label('十六进制位型　0x'+bits.match(/.{4}/g).map(s=>parseInt(s,2).toString(16)).join('').toUpperCase()),t:value,d:msg+(!zero&&!special?` 这里的指数为 ${E||1} − ${bias} = ${exp}。`:'')};
+});
+labs.endian=lab({little:1,start:4,width:2},s=>{
+ const size=2**s.width,bytes=['A1','B2','C3','D4'].slice(-size),data=s.little?[...bytes].reverse():bytes;
+ let draw='';
+ for(let i=0;i<12;i++){
+  const x=65+i%4*61,y=27+Math.floor(i/4)*78,value=data[i-s.start];
+  if(i%4===0)draw+=textAt(23,y+20,'字 '+(i/4),'faint',13);
+  draw+=textAt(x+24,y-11,i,'faint',12)+box(x,y,49,43,value||'·',value===bytes[0]?'active':value?'tint':'node',7,17);
+ }
+ const count=Math.floor((s.start+size-1)/4)-Math.floor(s.start/4)+1;
+ return {c:controls(pick(s,'little',['大端','小端']),pick(s,'width',['1 B','2 B','4 B'],'宽度'),range(s,'start','起始地址',0,8)),v:fig(315,233,draw,'每行 4 个字节，地址由左向右递增',420)+stats(['原数值','0x'+bytes.join('')],['自然对齐',s.start%size?'否':'是'],['涉及的字',count]),t:`最低地址 ${s.start} 放 ${data[0]}。`,d:`深色标出最高有效字节 ${bytes[0]}。${size===1?'只有一个字节时不分大小端。':s.little?'小端让最低有效字节在前。':'大端让最高有效字节在前。'}${count===2?'读写跨越两个字，具体代价取决于硬件。':''}`};
+});
+const diskTime=(rpm,seek,ratio)=>[seek,30000/rpm,60000/rpm*ratio];
+const ptPolar=(x,y,r,ang)=>[x+r*Math.cos(ang),y+r*Math.sin(ang)];
+function arcPath(x,y,r,a,b){return `M${ptPolar(x,y,r,a).join(' ')} A${r} ${r} 0 ${b-a>Math.PI?1:0} 1 ${ptPolar(x,y,r,b).join(' ')}`}
+labs.disk=lab({rpm:7200,seek:5,units:2,t:0},s=>{
+ const p=diskTime(s.rpm,s.seek,s.units/16),total=p.reduce((a,b)=>a+b,0),i=s.t;
+ const axis=-Math.PI/2,phase=i<2?Math.PI:i<7?(7-i)/5*Math.PI:0;
+ let disk=circ(133,122,110,'','node')+circ(133,122,18,'','tint');
+ for(const r of [36,52,68,84,100])disk+=`<circle cx="133" cy="122" r="${r}" class="wire" fill="none" stroke-width="1.4"/>`;
+ for(let j=0;j<16;j++)disk+=line(...ptPolar(133,122,28,phase+Math.PI*j/8),...ptPolar(133,122,106,phase+Math.PI*j/8),'gridwire',1.2);
+ disk+=path(arcPath(133,122,68,axis+phase,axis+phase+Math.PI*s.units/8),'hotwire',11);
+ if(i>7)disk+=path(arcPath(133,122,68,axis,axis+Math.PI*s.units/8*(i-7)/3),'warmwire',11);
+ const heady=22+Math.min(i,2)*16;
+ disk+=line(133,heady,252,15,'wire2',9)+circ(133,heady,8,'','notice')+textAt(258,35,'磁头','warmtext',13);
+ const stage=i<2?0:i<7?1:2;
+ const parts=p.map((v,k)=>[['寻道','旋转','传输'][k]+' '+num(v,2)+' ms',v,['on','cold','alt'][k]]);
+ return {c:controls(range(s,'rpm','转速',3600,10800,600,' rpm'),range(s,'seek','寻道',1,14,.5,' ms'),range(s,'units','读取扇区',1,12,1,' / 16')),v:split(fig(288,248,disk,'机械盘寻道、等待转过半圈、传输',350),lines([['寻道',num(p[0])+' ms'],['旋转等待',num(p[1])+' ms'],['数据传输',num(p[2])+' ms']],stage))+bars(parts),max:10,t:`总时间 ${num(total)} ms。`,d:['移动磁头到目标磁道。图中深色弧段是目标数据。',`用半圈模拟平均等待，即 30 ÷ ${s.rpm} 秒。`,`本磁道等分为 16 个扇区。读 ${s.units} 个扇区的时间占一圈的 ${s.units}/16。`][stage],caption:'假设连续读同一磁道，忽略控制开销。动画按动作分步，时长比例看下方色条。'};
+},()=>{});
+labs.raid=lab({level:5,lost:0},s=>{
+ const lvl=s.level,N=lvl===2?7:4,rows=4;
+ let body='';
+ for(let i=0;i<N;i++){
+  const broken=s.lost===i+1;
+  body+=textAt((i+.5)*304/N,15,'盘'+(i+1),broken?'badtext':'faint',12);
+  for(let j=0;j<rows;j++){
+   const par=lvl===5?3-j%4:3;
+   let value='D'+(j*4+i+1),c='node';
+   if(lvl===1){value='D'+(j*2+Math.floor(i/2)+1);if(i%2){c='tint';value+='′'}}
+   if(lvl===2){value=i>3?'H'+(i-3):'d'+(i+1);if(i>3)c='notice'}
+   if(lvl>=3){
+    const idx=j*3+(i>par?i-1:i)+1;
+    value=i===par?'P'+(j+1):(lvl===3?'b':'D')+idx;if(i===par)c='notice';
+   }
+   body+=box(3+i*304/N,32+j*42,304/N-6,35,broken?'×':value,broken?'err':c,6,14);
+  }
+ }
+ const infos=['没有冗余，无法恢复故障盘上的数据。','让每对盘互为镜像，另一盘保留相同数据。','图示为每行四个数据位和三个海明校验位，可纠正一个比特错误。','各盘交叉保存细粒度数据，最后一列集中存奇偶校验。','各盘以块为单位，最后一列依然是固定的校验盘。','每条带只有一个校验块，位置在不同盘间轮换。'];
+ return {c:controls(menu(s,'level',seq(6).map(x=>'RAID '+x),'级别'),menu(s,'lost',['完好',...seq(N,1).map(i=>'盘 '+i+' 失效')],'状态')),v:fig(304,207,body,'RAID 冗余组织，红色叉表示故障盘',440)+legend(['','数据'],...(lvl===1?[['seen','镜像副本']]:lvl>=2?[['hot',lvl===2?'海明校验位':'奇偶校验']]:[]),['bad','故障盘']),t:s.lost?(lvl?'单盘失效有冗余可用。':'单盘失效将丢失数据。'):`RAID ${lvl}`,d:infos[lvl],caption:'按行看同一组数据。RAID 1 使用两对独立镜像，RAID 2 的校验位为便于观察集中画在右侧。'};
+},(s,k)=>{if(k==='level')s.lost=0});
+function cacheFields(address,mode,exp=4){
+ const ways=[1,2,4,8][mode],sets=8/ways,block=address>>exp,offset=address%(1<<exp),idx=block%sets,tag=Math.floor(block/sets),len=Math.log2(sets);
+ return {ways,sets,block,offset,idx,tag,len};
+}
+labs.cache=lab({address:694,mode:1,exp:4},s=>{
+ const {ways,sets,block,offset,idx,tag,len}=cacheFields(s.address,s.mode,s.exp),tagLen=12-s.exp-len;
+ let pic='';
+ for(let i=0;i<8;i++){
+  const x=11+(i%4)*78,y=14+Math.floor(i/4)*71,g=Math.floor(i/ways),lit=g===idx;
+  pic+=box(x,y,66,52,'',lit?'active':'node',8)+textAt(x+33,y+16,'行 '+i,lit?'t-active':'bold',13)+textAt(x+33,y+36,'组 '+g,lit?'t-active':'faint',12);
+ }
+ return {c:controls(pick(s,'mode',['直接映射','两路','四路','全相联']))+controls(range(s,'address','字节地址',0,4095),range(s,'exp','块长指数 log₂ B',2,6)),v:bitsRow('12 位地址 · 0x'+hex(s.address,3),bin(s.address,12),seq(12).map(i=>i<tagLen?'on':i<tagLen+len?'hot':'seen'),true)+legend(['on',`标记 ${tagLen} 位`],['hot',`索引 ${len} 位`],['seen',`偏移 ${s.exp} 位`])+fig(322,153,pic,'Cache 8 行中深色为候选行',530)+stats(['主存块号',block],['标记',tag],['组号',idx],['块内偏移',offset+' B']),t:`${sets} 组，每组 ${ways} 行。`,d:`每块 ${2**s.exp} B，主存块号为 ⌊${s.address} / ${2**s.exp}⌋ = ${block}。${sets>1?`候选组为 ${block} mod ${sets} = ${idx}。`:'全相联没有索引字段，所有行都能选。'}还需比较有效位和标记才知道是否命中。`};
+});
+labs.cachewrite=lab({hit:0,write:1,alloc:1},s=>{
+ const load=s.hit||s.alloc,stage=s.t,dirty=load&&s.write&&stage===2;
+ const mem=stage<2||dirty?5:9,cache=stage===3||!load||!s.hit&&!stage?'—':stage>=2?9:5;
+ const descriptions=[s.hit?'已命中，Cache 里有该块的干净副本。':'写缺失。先看是否要把所在块调入。',s.hit?'命中时写分配选项不影响结果。':s.alloc?'执行写分配，把包含 5 的块调入 Cache。':'非写分配，本次绕过 Cache。',!load?'数据直接送到主存。':s.write?'回写只改 Cache，打上脏标记。':'直写同步更新 Cache 与主存，这里忽略写缓冲延迟。',!load?'没有装入该块，无须替换。':s.write?'脏块被换出，必须先把 9 保存到主存。':'副本干净，换出时主存已是 9。'];
+ return {c:controls(pick(s,'hit',['写缺失','写命中'],'初始'),pick(s,'write',['直写','回写'],'更新'),pick(s,'alloc',['非写分配','写分配'],'缺失时')),v:flow(['准备写 9','决定调入','写入','换出该块'],stage)+stats(['Cache 数据',cache],['Dirty',cache==='—'||!s.write?'—':dirty?1:0],['主存数据',mem]),max:3,t:`第 ${stage+1} 阶段`,d:descriptions[stage],caption:'只追踪同一块里的一个字，初值为 5，目标值为 9。横线表示没有副本或无须该位。'};
+});
+function eaTrace(m){
+ const names=['立即','直接','一次间接','寄存器','寄存器间接','相对','基址','变址'];
+ const mapping={20:60,60:91,120:38,220:72,24:19};
+ const ea=[null,20,60,null,60,120,220,24][m];
+ const ops=[
+ [['直接取用 A',20,0]],
+ [['EA = A',20,0],['M[20]',60,1]],
+ [['读 M[20] 得到 EA',60,1],['读 M[60] 得到数据',91,1]],
+ [['读寄存器 R1',60,0]],
+ [['EA = R1 的内容',60,0],['读 M[60]',91,1]],
+ [['EA = 100 + 20',120,0],['读 M[120]',38,1]],
+ [['EA = 200 + 20',220,0],['读 M[220]',72,1]],
+ [['EA = 20 + 4',24,0],['读 M[24]',19,1]]
+ ][m];
+ return {names,mapping,ea,ops};
+}
+labs.address=lab({mode:2},s=>{
+ const {names,mapping,ea,ops}=eaTrace(s.mode),t=Math.min(s.t,ops.length),last=ops[t-1],count=ops.slice(0,t).filter(x=>x[2]).length;
+ const addr=last?.[2]?(s.mode===2&&t===1?20:ea):null;
+ return {c:controls(menu(s,'mode',names,'寻址方式')),v:split(label('已知信息')+lines([['A','20'],['R1','60'],['PC','100（取指后）'],['BR','200'],['IX','4']],[0,0,0,1,1,2,3,4][s.mode]),label('主存 · 地址与内容')+lines(Object.entries(mapping).map(([k,v])=>['M['+k+']',v]),Object.keys(mapping).findIndex(k=>+k===addr)))+flow(ops.map(o=>o[0]),t-1)+stats(['有效地址',t&&ea!==null?ea:'—'],['最终取数',t===ops.length?last[1]:'—'],['已访存',count+' 次']),max:ops.length,t:t?last[0]+' = '+last[1]:names[s.mode]+'寻址',d:!t?'先看 A 是数据、地址还是位移，再按步骤寻找。':last[2]?'这里读取了真实主存，访存次数增加 1。':'这里只用到了指令字段或寄存器，无须读取主存。'};
+});
+labs.micro=lab({r1:4,r2:7},s=>{
+ const t=s.t,total=s.r1+s.r2;
+ let graph=box(8,10,90,40,'R1 = '+s.r1,t===1?'active':'node')+box(211,10,90,40,'R2 = '+s.r2,t===2?'active':'node');
+ graph+=arrow(53,52,53,84,t===1?'hotwire':'wire')+box(8,88,90,38,'X = '+(t>=1?s.r1:'—'),t===1?'tint':'node');
+ graph+=arrow(99,107,133,139,t===2?'hotwire':'wire')+arrow(256,52,182,139,t===2?'hotwire':'wire');
+ graph+=box(109,142,98,38,'ALU 加法',t===2?'active':'node')+arrow(158,181,158,206,t===2?'hotwire':'wire')+box(111,209,94,37,'Z = '+(t>=2?total:'—'),t===2?'tint':'node')+arrow(206,227,232,227,t===3?'hotwire':'wire')+box(235,209,74,37,'R3 '+(t>=3?total:'—'),t===3?'active':'node');
+ const signals=[['待执行','R3 ← R1 + R2'],['第 1 拍','R1 输出，X 写入'],['第 2 拍','R2 输出，加法，Z 写入'],['第 3 拍','Z 输出，R3 写入']];
+ return {c:controls(range(s,'r1','R1',0,30),range(s,'r2','R2',0,30)),v:split(fig(318,260,graph,'加法指令的寄存器数据通路',385),label('每拍发出的微命令')+lines(signals,t)),max:3,t:['准备执行 ADD','X ← R1','Z ← X + R2','R3 ← Z'][t],d:['这是一个简化的单总线执行例子，已完成取指与译码。','同一拍让 R1 给出数，X 锁存它，得到第一个操作数。','运算器把 X 和 R2 相加，临时放进 Z。','把加法器先前产生的结果送入目的寄存器，指令执行完毕。'][t],caption:'X、Z 是临时寄存器。图中只画与本次加法相关的数据通路。'};
+});
+function pipeline(which){
+ const st=['IF','ID','EX','M','W'],shift=n=>[...Array(n).fill(''),...st];
+ if(which===1)return [st,shift(1),shift(2),['','','','停',...st]];
+ if(which===2)return [st,['','IF','ID','等','EX','M','W'],['','','IF','等','ID','EX','M','W'],shift(4)];
+ if(which===3)return [st,['','IF','弃'],['','','弃'],shift(3)];
+ return seq(4).map(shift);
+}
+labs.pipe=lab({haz:0,t:4},s=>{
+ const rows=pipeline(s.haz),n=Math.max(...rows.map(a=>a.length)),k=s.t;
+ const desc=['无冲突时，每拍都有新指令进入，填满后每拍可完成一条。','假定取指与数据共用一个端口。第 4 拍 I1 读数据，I4 不能同时取指，只好延后。','I1 是加载指令，到第 4 拍末尾才有数据。I2 依赖该值，即便有转发仍要停 1 拍，前端一起冻结。','假定第 3 拍末在 EX 发现分支预测失败。误取的 I2、I3 作废，第 4 拍才取目标 T。'];
+ const busy=rows.map((r,i)=>r[k-1]?((s.haz===3&&i===3?'T':'I'+(i+1))+' · '+r[k-1]):'').filter(Boolean);
+ return {c:controls(pick(s,'haz',['理想流水','结构冒险','数据冒险','控制冒险'])),v:ticks(['I1','I2','I3',s.haz===3?'目标 T':'I4'],rows,k,{停:'hot',等:'hot',弃:'bad'})+legend(['seen','所处阶段'],['on','当前周期'],['hot','停顿'],['bad','作废'])+cells(busy.length?busy:['准备取指'],[],k?'第 '+k+' 拍':'开始'),max:n,t:'图示共 '+n+' 拍。',d:desc[s.haz],caption:'M 表示 MEM，W 表示 WB。空白表示尚未开始或已经离开。分支例仅展示到目标指令走完，误取的指令不计为完成。'};
+},(s,k)=>{s.t=s.haz===3?3:4});
+labs.threads=lab({kind:0,stall:0,t:2},s=>{
+ const desc=['每个周期轮换一个就绪线程。若 A 阻塞，选择仍在就绪的 B。','优先一直发射 A，只有长延迟阻塞才换到 B。此例用 1 拍表现清空和重填的切换开销。','同一周期能从 A、B 两个线程取指令填满两个槽。如果 A 阻塞，仍有 B 可以发射。'];
+ const a=[],b=[];let na=0,nb=0;
+ for(let i=0;i<6;i++){
+  const blocked=s.stall&&i>=2;
+  let x='',y='';
+  if(s.kind===0)x=blocked||i%2?'B'+(++nb):'A'+(++na);
+  if(s.kind===1)x=!blocked?'A'+(++na):i===2?'换':'B'+(++nb);
+  if(s.kind===2){if(!blocked)x='A'+(++na);y='B'+(++nb)}
+  a.push(x);b.push(y);
+ }
+ const style=Object.fromEntries([...a,...b].map(x=>[x,x==='换'?'hot':x.startsWith('B')?'alt':'seen']));
+ return {c:controls(pick(s,'kind',['细粒度','粗粒度','SMT']),pick(s,'stall',['始终就绪','A 第 3 拍起阻塞'])),v:ticks(['槽 1','槽 2'],[a,b],s.t,style)+legend(['seen','线程 A'],['alt','线程 B'],['hot','切换'])+stats(['共展示',6+' 拍'],['A 发射',na+' 条'],['B 发射',nb+' 条']),max:6,t:s.t?'第 '+s.t+' 拍 · '+([a[s.t-1],b[s.t-1]].filter(Boolean).join('、')||'空闲'):'从左向右按拍读图',d:desc[s.kind],caption:'同一核心每拍有两个发射槽，假设每线程每拍最多提供一条，B 始终就绪。槽位空白只表示本例没有发射，不能据此推断硬件上限。'};
+},()=>{});
+labs.handshake=lab({mode:2,delay:2,t:4},s=>{
+ const start=1,ack=1+s.delay,reqOff=s.mode===0?5:ack+1,ackOff=s.mode===2?reqOff+1:ack+3,scale=t=>49+t*32;
+ const signals=[['请求',start,reqOff],['回答',ack,ackOff]];
+ let pic='';
+ for(let i=0;i<=8;i++){
+  pic+=line(scale(i),11,scale(i),149,i===s.t?'hotwire':'gridwire',i===s.t?1.8:1,'3 4')+textAt(scale(i),160,i,i===s.t?'strong':'faint',12);
+ }
+ signals.forEach(([name,left,right],idx)=>{
+  const y=64+idx*72;
+  pic+=textAt(21,y-17,name,'bold',13)+path(`M49 ${y} H${scale(left)} v-38 H${scale(right)} v38 H305`,idx?'warmwire':'hotwire',3)+circ(scale(s.t),s.t>=left&&s.t<right?y-38:y,4,'',idx?'notice':'active');
+ });
+ return {c:controls(pick(s,'mode',['不互锁','半互锁','全互锁']),range(s,'delay','回答延迟',1,3)),v:fig(320,177,pic,'请求与回答的电平变化，横轴为示意时间',590)+stats(['请求撤销','t = '+reqOff],['回答撤销','t = '+ackOff]),t:['各自计时。','主方等待回答。','撤销也要握手。'][s.mode],d:['请求固定保持 4 个时间单位，回答从发出起保持 3 个单位。改变回答延迟不会改变请求撤销时刻。','主方收到回答后再撤请求，从方仍按约定时长撤回答。','主方见到回答才撤请求，从方又在见到请求撤掉后才撤回答。'][s.mode],max:8,caption:'高电平表示有效。横轴为相对时间，各方无统一时钟。半互锁与全互锁中，假定主方见回答后用 1 单位撤请求。'};
+},()=>{});
+labs.io=lab({kind:2,t:4},s=>{
+ const k=s.kind,cpu=[['启','查','查','查','搬','搬','搬','完'],['启','算','算','算','入','搬','搬','返'],['启','算','算','算','算','算','算','验']][k];
+ const dev=[['启','备','备','备','送','送','送','完'],['启','备','备','备','报','送','送','完'],['启','备','备','备','传','传','传','报']][k];
+ const pathNames=[['设备','CPU 寄存器','主存'],['设备','CPU 寄存器','主存'],['设备','DMA 控制器','主存']][k];
+ const n=s.t;
+ return {c:controls(pick(s,'kind',['程序查询','程序中断','DMA'])),v:ticks(['CPU','设备'],[cpu,dev],n,{查:'hot',搬:'hot',入:'hot',返:'hot',传:'alt',报:'hot',验:'hot'},'时刻')+flow(pathNames,n>=5&&n<=7?1:n>7?2:0)+stats(['CPU 可计算',cpu.filter(x=>x==='算').length+' 格'],['数据经 CPU 寄存器',k===2?'否':'是']),t:['忙等后再搬。','设备通知，CPU 搬。','控制器负责搬运。'][k],d:['启是启动，查是读状态。设备准备时 CPU 仍反复检查，结束后再逐次搬运。','算表示其他计算。设备准备好后发出中断，CPU 进入服务程序搬运，最后返回。','传表示控制器正在传送。CPU 可以同时计算，假设这段计算不争用主存。最后用中断通知 CPU 检查结果。'][k],max:8,caption:'每格只代表一个示意阶段。设备行的备、送、报分别表示准备、送数据、发通知。示例不比较三种设备的绝对耗时。'};
+},()=>{});
+
+const namesDS='ABCDEF',parDS=[-1,0,0,1,1,2],posDS=[[154,29],[83,113],[244,113],[36,199],[132,199],[244,199]];
+function treePic(points,parents,labels,styles=[],edgeStyles=[],action='',w=314,h=230,r=21,head='树形结构'){
+ let body=parents.map((p,i)=>p<0?'':line(...points[p],...points[i],edgeStyles[i]||'wire',edgeStyles[i]?3.4:2)).join('');
+ body+=labels.map((name,i)=>{
+  const item=circ(...points[i],r,name,styles[i]||'node',r>17?16:13);
+  return action?target(action,i,'选择结点 '+name,item,styles[i]==='active'):item;
+ }).join('');
+ return fig(w,h,body,head,370);
+}
+const dsKids=i=>seq(6).filter(j=>parDS[j]===i);
+labs.tree=lab({who:1,goal:1},s=>{
+ const i=s.who,g=s.goal,p=parDS[i],kids=dsKids(i),matched=g?kids:p<0?[]:[p];
+ const color=j=>j===i?'active':matched.includes(j)?'tint':'node';
+ const picture=treePic(posDS,parDS,[...namesDS],seq(6).map(color),seq(6).map(j=>(g?parDS[j]===i:j===i)?'hotwire':''),'who',305,231,22,'点选 A 到 F，深色是起点，浅色是目标');
+ const matrix='<div class="family-table"><div class="ftop"><b>结点</b><b>双亲下标</b><b>孩子链表</b></div>'+seq(6).map(j=>`<button type="button" data-set="who" data-val="${j}" aria-pressed="${i===j}"><span class="${i===j?'on':''}"><b>${namesDS[j]}</b> <small>${j}</small></span><span class="${g?matched.includes(j)?'seen':'':j===i?'on':''}">${parDS[j]}</span><span class="${g?j===i?'on':'':j===p?'seen':''}">${dsKids(j).map(k=>namesDS[k]).join(' → ')||'∅'}</span></button>`).join('')+'</div>';
+ return {c:controls(pick(s,'goal',['找双亲','找孩子'],'查找方向')),v:split(picture,matrix)+legend(['on','当前结点 '+namesDS[i]],['seen','找到的'+(g?'孩子':'双亲')],['','∅ 为空链']),t:`${namesDS[i]} ${matched.length?(g?'的孩子为 ':'的双亲为 ')+matched.map(j=>namesDS[j]).join('、'):'没有'+(g?'孩子':'双亲')+'。'}`,d:g?`双亲数组要检查 6 项，找值等于 ${i} 的位置。孩子表示法直接定位第 ${i} 项，只需再看 ${kids.length} 个链结点。`:`双亲数组只查 1 项，读到 ${p}${p===-1?'，说明它是根':''}。孩子表示法需要反查各条链，最坏要检查全部关系。`};
+});
+labs.traverse=lab({order:1},s=>{
+ const lists=[[0,1,3,4,2,5],[3,4,1,5,2,0]],order=lists[s.order],visited=order.slice(0,s.t),now=visited.at(-1);
+ const st=seq(6).map(i=>i===now?'active':visited.includes(i)?'tint':'node');
+ const tr=treePic(posDS,parDS,[...namesDS],st,[],'',305,231,20);
+ const ps=[[154,24],[95,86],[193,143],[40,143],[96,205],[149,205]],bp=[-1,0,1,1,3,2];
+ let e=bp.map((p,i)=>p<0?'':line(...ps[p],...ps[i],i===2||i===4?'warmwire':'hotwire',2.4,i===2||i===4?'6 4':'')).join('');
+ e+=ps.map(([x,y],i)=>circ(x,y,19,namesDS[i],st[i])).join('');
+ e+=line(207,32,225,32,'hotwire')+textAt(234,32,'孩子','',12,'start')+line(207,53,225,53,'warmwire',2,'4 3')+textAt(234,53,'兄弟','',12,'start');
+ const bin=fig(283,231,e,'对应二叉树，实线为左孩子，虚线为右兄弟',365);
+ const why=s.order?['D 没有孩子，直接访问。','E 是 D 的兄弟。D 访问完，跟随右指针到 E。','B 的孩子 D、E 都已完成，现在访问 B。','B 的右边通往兄弟 C。先处理 C 的左孩子 F。','F 已处理，轮到 C。','A 的全部孩子都完成了，最后才回到根 A。']:['先访问根 A。','从 A 向左到第一个孩子 B。','B 的左指针通往 D。','D 没有孩子，接着访问右兄弟 E。','B 对应的孩子处理完，再到它的右兄弟 C。','访问 C 的左孩子 F，六个结点都访问过了。'];
+ return {c:controls(pick(s,'order',['先根 ↔ 先序','后根 ↔ 中序'])),v:split(label('原树')+tr,label('左孩子右兄弟二叉树')+bin)+cells(order.map((i,j)=>j<s.t?namesDS[i]:'·'),order.map((i,j)=>j===s.t-1?'on':j<s.t?'seen':''),'已访问'),max:6,t:s.t?'第 '+s.t+' 步 · 访问 '+namesDS[now]:'先看 B 右边连谁',d:s.t?why[s.t-1]:'左边 B 和 C 是兄弟，所以右图从 B 出发沿右指针到 C。D 与 E 也一样。'};
+});
+function huffmanData(weights,step,swap){
+ let heap=weights.map((w,i)=>({w,name:'ABCD'[i],id:i})),cost=0,log=[],id=4;
+ for(let j=0;j<step;j++){
+  heap.sort((a,b)=>a.w-b.w||a.id-b.id);
+  const a=heap.shift(),b=heap.shift(),w=a.w+b.w;
+  cost+=w;log.push([a.w,b.w,w]);
+  heap.push({w,id:id++,left:a,right:b});
+ }
+ heap.sort((a,b)=>a.w-b.w||a.id-b.id);
+ const bits={},positions=[],edges=[];
+ let k=0;
+ function walk(node,depth,code,parent){
+  const x=node.name?42+82*k++:0,pt={x,y:25+depth*64,node};
+  if(node.name)bits[node.name]=code;
+  else{
+   const a=walk(node.left,depth+1,code+(swap?'1':'0'),pt),b=walk(node.right,depth+1,code+(swap?'0':'1'),pt);
+   pt.x=(a.x+b.x)/2;
+  }
+  if(parent)edges.push([parent,pt,code.at(-1)]);
+  positions.push(pt);return pt;
+ }
+ heap.forEach(node=>walk(node,0,'',null));
+ let draw=edges.map(([a,b,t])=>line(a.x,a.y,b.x,b.y,'wire',2.3)+textAt((a.x+b.x)/2+(b.x>a.x?10:-10),(a.y+b.y)/2,t,'strong',13)).join('');
+ draw+=positions.map(({x,y,node})=>node.name?box(x-29,y-17,58,34,node.name+' '+node.w,'node',9,14):circ(x,y,19,node.w,node.id===id-1?'active':'tint',14)).join('');
+ return {cost,bits,log,draw,heap};
+}
+labs.huffman=lab({a:2,b:3,c:7,d:8,swap:0,t:3},s=>{
+ const w=[s.a,s.b,s.c,s.d],sum=w.reduce((a,b)=>a+b,0),{cost,bits,log,draw,heap}=huffmanData(w,s.t,s.swap),complete=s.t===3;
+ const diagram=fig(330,245,draw,'哈夫曼森林，合并后产生新的树根',420);
+ return {c:controls(...[...'abcd'].map(k=>range(s,k,k.toUpperCase()+' 次数',1,20)))+controls(pick(s,'swap',['左 0 右 1','左 1 右 0'],'编码方向')),v:split(diagram,complete?lines([...'ABCD'].map((k,i)=>[k+' × '+w[i],bits[k],bits[k].length+' 位'])):lines(heap.map((h,i)=>[h.name||'合并项',h.w,i<2?'下轮选中':'等待'])) )+stats(['合并代价',cost],['总次数',sum],['平均码长',complete?num(cost/sum)+' bit':'待合并']),max:3,t:complete?'总位数 '+log.map(a=>a[2]).join(' + ')+' = '+cost:s.t?'本轮 '+log.at(-1).slice(0,2).join(' + ')+' = '+log.at(-1)[2]:'每个字符先自成一棵树',d:complete?'每个码字的长度等于从根到字符的边数。翻转 0、1 只会改变编码，不改变任何路径长度。点重播可从头观察。':'选当前最小的两项，合成一项后再与其他项一起比较。每次合并只增加这两项权值之和。'};
+},(s,k)=>{if(k!=='swap')s.t=3});
+labs.union=lab({compress:1},s=>{
+ const steps=['初始化，每个结点都是根。','合并 A 与 B，等大时约定 A 做代表。','同样地，把 D 挂到 C。','两组各有两个元素，将 C 的根挂到 A。D 此时仍然指向 C。','E 是单个元素，合并时应挂到四人组的根 A 之下。','从 D 出发，经 C 到 A，找到代表，共走两条边。','沿 D → C → A 的路径回写双亲，以后从 D 直接到 A。'];
+ if(!s.compress)steps[6]='不改动双亲。下次 Find(D) 还要从 C 绕过去。';
+ const ps=[-1,s.t>=1?0:-1,s.t>=3?0:-1,s.t>=2?s.t>=6&&s.compress?0:2:-1,s.t>=4?0:-1];
+ const coords=[[149,28],[37,s.t?104:28],[217,s.t>=3?104:28],[285,s.t<2?28:s.t<3?104:s.t>=6&&s.compress?104:176],[99,s.t>=4?104:28]];
+ let a='';
+ ps.forEach((p,i)=>{if(p>=0){const [x,y]=coords[i],[u,v]=coords[p],z=Math.atan2(v-y,u-x);a+=arrow(x,y,u-20*Math.cos(z),v-20*Math.sin(z),s.t>=5&&(i===3||i===2&&ps[3]===2)?'hotwire':'wire',2.4)}});
+ a+=coords.map(([x,y],i)=>circ(x,y,19,namesDS[i],s.t>=5&&(i===3||i===0)?'active':ps[i]<0?'tint':'node')).join('');
+ return {c:controls(pick(s,'compress',['关闭压缩','路径压缩'])),v:fig(320,202,a,'双亲指针从子结点指向根',430)+cells(ps.map((p,i)=>namesDS[i]+'→'+(p<0?'根':namesDS[p])),ps.map(p=>p<0?'seen':''),'双亲')+stats(['集合个数',ps.filter(p=>p<0).length],['D 到根的边数',ps[3]===-1?0:ps[3]===2&&ps[2]===0?2:1]),max:6,t:s.t===0?'Initial':s.t<=4?'Union':s.t===5?'Find(D)':'查找后的双亲',d:steps[s.t]};
+},()=>{});
+labs.cross=lab({who:0,dir:0},s=>{
+ const arcs=[[0,1],[0,2],[2,1]],coords=[[48,40],[250,40],[48,175],[250,175]],selected=arcs.map((e,i)=>e[s.dir]===s.who?i:-1).filter(i=>i!==-1);
+ let diagram=arcs.map(([u,v],i)=>{
+  const [x,y]=coords[u],[a,b]=coords[v],angle=Math.atan2(b-y,a-x),c=selected.includes(i);
+  return arrow(x,y,a-25*Math.cos(angle),b-25*Math.sin(angle),c?'hotwire':'wire',c?3.5:2)+box(...[[124,23],[23,88],[134,92]][i],50,32,'e'+(i+1),c?'active':'node',8);
+ }).join('');
+ diagram+=coords.map(([x,y],i)=>target('who',i,'查顶点 '+namesDS[i],circ(x,y,23,namesDS[i],i===s.who?'active':'node',18),i===s.who)).join('');
+ const head=namesDS[s.who],chain=`${s.dir?'firstin':'firstout'}(${head})`,field=s.dir?'hlink':'tlink',start=selected.map(i=>'e'+(i+1));
+ return {c:controls(pick(s,'dir',['出弧链','入弧链']),pick(s,'who',['A','B','C','D'],'顶点')),v:split(fig(300,215,diagram,'十字链表中的有向图，点选 A 到 D'),label('弧结点 · 每条弧只存一次')+lines(arcs.map(([u,v],i)=>['e'+(i+1),`${namesDS[u]} → ${namesDS[v]}`,selected.includes(i)?'在链上':'—'])))+flow([chain,...start,'∅'],1),t:selected.length?`${chain} 指向 ${start[0]}。`:`${head} 没有这类弧。`,d:selected.length>1?`再沿 ${field} 找到 ${start[1]}。切到${s.dir?' A 的出弧':' B 的入弧'}，同一个 e1 又能从另一条链找到。`:selected.length?`这一项的 ${field} 为空，链到此结束。`:'首指针为空。顶点 D 虽然孤立，仍有自己的顶点结点。'};
+});
+function mstFrames(prim){
+ const e=[[1,2,1],[0,1,2],[0,2,3],[2,3,4],[1,3,5],[0,3,7]],states=[{keep:[],seen:[0],msg:prim?'从 A 出发，只看一端在树内的边。':'起初每个顶点独立，先看全图最轻的一条边。'}];
+ let keep=[],seen=new Set([0]),groups=[0,1,2,3];
+ for(let k=0;k<6&&keep.length<3;k++){
+  const idx=prim?e.findIndex(([u,v])=>seen.has(u)!==seen.has(v)):k;
+  const [u,v,w]=e[idx],same=groups[u]===groups[v],a=groups[u],b=groups[v];
+  if(!same){groups=groups.map(x=>x===b?a:x);keep.push(idx);seen.add(u);seen.add(v)}
+  states.push({keep:[...keep],seen:[...seen],idx,reject:same,msg:`${namesDS[u]}${namesDS[v]} 的权为 ${w}。`+(same?'两端已连通，再选会出现环，跳过。':prim?'这是跨出当前树的最轻边，加入新点。':'两端分属不同集合，可以合并。')});
+ }
+ return [e,states];
+}
+labs.mst=lab({alg:0},s=>{
+ const [edges,states]=mstFrames(s.alg===0),frame=playFrames(s,states),coords=[[47,39],[270,39],[47,189],[270,189]],marks=[[185,96],[159,39],[47,114],[159,189],[270,114],[105,79]];
+ let pic=edges.map(([u,v],i)=>line(...coords[u],...coords[v],frame.keep.includes(i)?'hotwire':frame.reject&&i===frame.idx?'wrongwire':'wire',frame.keep.includes(i)?4:2,frame.reject&&i===frame.idx?'5 5':'')).join('');
+ pic+=edges.map(([u,v,w],i)=>circ(...marks[i],13,w,frame.keep.includes(i)?'active':frame.reject&&i===frame.idx?'err':'node',13)).join('');
+ pic+=coords.map(([x,y],i)=>circ(x,y,21,namesDS[i],(s.alg?frame.keep.some(k=>edges[k].slice(0,2).includes(i)):frame.seen.includes(i))?'tint':'node',17)).join('');
+ const cost=frame.keep.reduce((a,i)=>a+edges[i][2],0);
+ return {c:controls(pick(s,'alg',['Prim 扩点','Kruskal 选边'])),v:split(fig(317,230,pic,'最小生成树，交叉处无顶点'),lines(edges.map(([u,v,w],i)=>[namesDS[u]+namesDS[v],`权 ${w}`,frame.keep.includes(i)?'已选择':frame.idx===i&&frame.reject?'成环':'候选']),frame.idx))+stats(['已选边',frame.keep.length+' / 3'],['总权值',cost]),max:states.length-1,t:s.t===states.length-1?'已得到最小生成树':'',d:frame.msg+(s.t===states.length-1?' 两种次序最终都选 BC、AB、CD，总权值为 7。':''),caption:'两条斜线的交叉处没有顶点。'};
+});
+function bstBuild(keys,balanced){
+ const height=x=>x?1+Math.max(height(x.l),height(x.r)):0;
+ let last='';
+ function rotate(t,d){const side=d==='l'?'r':'l',r=t[side];t[side]=r[d];r[d]=t;last+=`${t.k} ${d==='l'?'左':'右'}旋 `;return r}
+ function ins(t,k){
+  if(!t)return {k};
+  const d=k<t.k?'l':'r';t[d]=ins(t[d],k);
+  if(balanced){
+   const diff=height(t.l)-height(t.r);
+   if(diff>1){if(k>t.l.k)t.l=rotate(t.l,'l');return rotate(t,'r')}
+   if(diff< -1){if(k<t.r.k)t.r=rotate(t.r,'r');return rotate(t,'l')}
+  }
+  return t;
+ }
+ let t=null;for(const k of keys){last='';t=ins(t,k)}
+ const sort=[...keys].sort((a,b)=>a-b);
+ function view(node,depth=0,parent=null){
+  if(!node)return '';
+  const x=140+(sort.indexOf(node.k)-(sort.length-1)/2)*38,y=21+depth*39;
+  return (parent?line(...parent,x,y,'wire',2.4):'')+view(node.l,depth+1,[x,y])+view(node.r,depth+1,[x,y])+circ(x,y,16,node.k,node.k===keys.at(-1)?'active':'node',14);
+ }
+ return {height:height(t),last,pic:fig(280,Math.max(154,height(t)*39+7),view(t)||textAt(140,72,'等待插入','faint',14),'二叉排序树',360)};
+}
+labs.balance=lab({mode:0,t:3},s=>{
+ const list=[[1,2,3,4,5,6,7],[7,6,5,4,3,2,1],[7,2,4,6,3,5,1]][s.mode],keys=list.slice(0,s.t),a=bstBuild(keys,0),b=bstBuild(keys,1);
+ return {c:controls(pick(s,'mode',['递增','递减','交错'],'插入次序')),v:cells(list,list.map((v,i)=>i===s.t-1?'on':i<s.t?'seen':''),'待插入')+split(label('普通 BST · 高 '+a.height)+a.pic,label('AVL · 高 '+b.height)+b.pic)+cells([...keys].sort((a,b)=>a-b),[],'共同的中序'),max:list.length,t:s.t?'插入 '+keys.at(-1):'空树',d:s.t?(b.last?'AVL 调整了局部关系，依次执行 '+b.last+'。旋转后中序不变。':'当前 AVL 的所有高度差都不超过 1，无须旋转。'):'按给定顺序将相同的关键字依次插入两棵树。'};
+});
+labs.black=lab({origin:0,dest:0,change:0},s=>{
+ const pts=[[163,22],[93,92],[252,92],[43,159],[21,224],[78,224],[142,159],[214,159],[285,159]],pr=[-1,0,0,1,3,3,1,2,2];
+ const names=['8','4','12','2','空','空','空','空','空'],red=[false,false,false,true,false,false,false,false,false];
+ if(s.change)red[s.change]=!red[s.change];
+ const validEnds=[[4,5,6,7,8],[4,5,6],[7,8],[4,5]][s.origin],end=validEnds[s.dest]??validEnds[0],chain=[];
+ for(let i=end;i!==s.origin;i=pr[i])chain.push(i);
+ chain.reverse();
+ const good=!s.change,black=chain.filter(i=>!red[i]).length;
+ let pic=pr.map((p,i)=>p<0?'':line(...pts[p],...pts[i],chain.includes(i)?'hotwire':'wire',chain.includes(i)?4:1.7)).join('');
+ pic+=pts.map(([x,y],i)=>{
+ const c=red[i]?'red':'night';
+ let n=i<4?circ(x,y,18,names[i],c):box(x-19,y-12,38,24,'N'+(i-3),c,5,12);
+ if(i===s.origin||i===end)n+=`<circle cx="${x}" cy="${y}" r="21.5" fill="none" class="hotwire" stroke-width="2"/>`;
+ return i<4?target('origin',i,'以 '+names[i]+' 为起点',n,i===s.origin):n;
+ }).join('');
+ return {c:controls(pick(s,'origin',['8','4','12','2'],'起点'),pick(s,'dest',validEnds.map(i=>'N'+(i-3)),'终点'))+controls(pick(s,'change',['保持原色','4 改红','12 改红','2 改黑'],'试改颜色')),v:split(fig(310,250,pic,'带五个外部空结点的红黑树',390),lines([['起点',names[s.origin]+' 不计入'],['经过',chain.map(i=>i<4?names[i]+(red[i]?'红':'黑'):'N'+(i-3)+' 黑').join(' → ')],['黑结点',black+' 个'],['全树',good?'符合约束':'违反约束']]))+legend(['night','黑，N 代表 NULL'],['red','红'],['seen','外圈标出起点与终点']),t:good?`bh(${names[s.origin]}) = ${black}`:'此时不能按合法红黑树求黑高',d:['在同一起点下切换外部终点，黑结点数始终相等。NULL 自身的黑高是 0。','4 和 2 连续为红，且左右两侧的黑数不同。','经由 12 的路径少了一个黑结点。','经由 2 的路径比从 4 直接走向 N3 多了一个黑结点。'][s.change]};
+},(s,k)=>{if(k==='origin')s.dest=0});
+labs.multiway=lab({kind:1,key:1},s=>{
+ const list=[5,12,18,25,31,38,42,48],v=list[s.key],plus=!!s.kind;
+ const rootKeys=plus?[12,31,48]:[12,31],children=plus?[[5,12],[18,25,31],[38,42,48]]:[[5],[18,25],[38,42,48]];
+ const hit=rootKeys.includes(v),dest=children.findIndex(arr=>arr.includes(v));
+ let pic='';
+ const center=[62,204,345],cell=36;
+ center.forEach((x,i)=>{pic+=arrow(152+52*i,56,x,118,dest===i?'hotwire':'wire',dest===i?3:1.7)});
+ function group(x,y,keys,bright,branch){
+ return keys.map((k,i)=>box(x-cell*keys.length/2+i*cell,y,cell-1,35,k,k===v&&(!branch||!plus)?'active':bright||k===v?'tint':'node',5,15)).join('');
+ }
+ pic+=group(204,21,rootKeys,false,true);
+ center.forEach((x,i)=>{pic+=group(x,120,children[i],i===dest,false)});
+ if(plus)for(let i=0;i<2;i++)pic+=arrow(center[i]+children[i].length*18+2,138,center[i+1]-children[i+1].length*18-3,138,'warmwire',2,'4 4');
+ return {c:controls(pick(s,'kind',['B 树','B+ 树']),menu(s,'key',list,'查找键')),v:fig(407,181,pic,'四阶多路树查找路径',630)+stats(['根的关键字',rootKeys.length],['根的分支',3],['访问结点',dest<0?1:2]),t:plus?'真正的记录在叶层':hit?'在根命中，立即停止':'继续往下查',d:plus?`定位第一个不小于 ${v} 的索引键 ${rootKeys[dest]}，向下读到记录。虚线把相邻的叶结点连成一条链。`:hit?'根中保存了对应记录，已经可以返回。':'两条分隔线把关键字分为三个区间。选中对应的子树继续。',caption:'m = 4，演示采用子树最大键作 B+ 树索引。'};
+});
+const sortNames=['直接插入','冒泡','简单选择','希尔','快速','堆排序','二路归并','基数'];
+function sortLog(type,input){
+ let a=[...input],frames=[],value=x=>parseInt(x),at=i=>value(a[i]);
+ const push=(msg,hi=[])=>frames.push({keys:[...a],msg,hi});
+ const swap=(i,j,msg)=>{if(i!==j){[a[i],a[j]]=[a[j],a[i]];push(msg,[i,j])}};
+ push('甲、乙只标记原来的先后，比较时只看数值。');
+ if(type===0||type===3){
+  for(const gap of type===3?[3,1]:[1]){
+   for(let i=gap;i<a.length;i++){
+    const k=a[i];let j=i;
+    while(j>=gap&&at(j-gap)>value(k)){a[j]=a[j-gap];j-=gap}
+    a[j]=k;push(`间隔 ${gap}，把 ${k} 插入同组的第 ${j+1} 个数组位置。相等时不越过。`,[j]);
+   }
+  }
+ }else if(type===1){
+  for(let i=a.length-1;i>0;i--){
+   let moved=false;
+   for(let j=0;j<i;j++)if(at(j)>at(j+1)){swap(j,j+1,'相邻且逆序，交换两项。');moved=true}
+   if(!moved){push('整趟没有交换，可以提前结束。');break}
+  }
+ }else if(type===2){
+  for(let i=0;i<a.length-1;i++){
+   let j=i;for(let k=i+1;k<a.length;k++)if(at(k)<at(j))j=k;
+   if(j===i)push(`第 ${i+1} 位已经最小。`,[i]);else swap(i,j,`将剩余最小项 ${a[j]} 和 ${a[i]} 交换，可能越过同分项。`);
+  }
+ }else if(type===4){
+  function quick(l,r){
+   if(l>=r)return;
+   const pivot=at(r);let i=l;
+   push(`选区间最右侧的 ${a[r]} 作枢轴。`,[r]);
+   for(let j=l;j<r;j++)if(at(j)<pivot){swap(i,j,'把小于枢轴的数放进左区。');i++}
+   swap(i,r,'枢轴就位，左右两段分别继续划分。');quick(l,i-1);quick(i+1,r);
+  }
+  quick(0,a.length-1);
+ }else if(type===5){
+  function sink(i,len){
+   let best=i;
+   for(const j of [i*2+1,i*2+2])if(j<len&&at(j)>at(best))best=j;
+   if(i!==best){swap(i,best,'较大的孩子上升，维护大根堆。');sink(best,len)}
+  }
+  for(let i=Math.floor(a.length/2)-1;i>=0;i--)sink(i,a.length);
+  for(let i=a.length-1;i>0;i--){swap(0,i,'将堆顶最大项送到无序区末尾，再收缩堆。');sink(0,i)}
+ }else if(type===6){
+  for(let step=1;step<a.length;step*=2){
+   for(let i=0;i+step<a.length;i+=2*step){
+    const left=a.slice(i,i+step),right=a.slice(i+step,i+step*2);
+    const n=left.length+right.length;
+    for(let j=0;j<n;j++)a[i+j]=(!right.length||left.length&&value(left[0])<=value(right[0]))?left.shift():right.shift();
+    push(`合并从位置 ${i+1} 开始的两段。相等时左段先出。`,seq(n,i));
+   }
+  }
+ }else{
+  for(let d=1;d<=Math.max(...a.map(value));d*=10){
+   const buckets=seq(10).map(()=>[]);
+   a.forEach(k=>buckets[Math.floor(value(k)/d)%10].push(k));a=buckets.flat();
+   push(`按${d===1?'个':'十'}位分入 10 个桶，再按桶号由小到大、同桶先进先出收集。`,seq(a.length));
+  }
+ }
+ push('排序完成。看两个同分项的相对位置。');return frames;
+}
+labs.sort=lab({alg:2,seq:0},s=>{
+ const input=[['4甲','4乙','1','6','5','3'],['24甲','12','24乙','11','17','10'],['4甲','4乙','3','2','1','5']][s.seq];
+ const log=sortLog(s.alg,input),fr=playFrames(s,log),stable=[0,1,6,7].includes(s.alg),now=fr.keys.findIndex(x=>x.includes('甲'))<fr.keys.findIndex(x=>x.includes('乙'));
+ const pic=fr.keys.map((v,i)=>{
+  const x=5+i*55,y=146-parseInt(v)/Math.max(...input.map(t=>parseInt(t)))*108,c=v.includes('甲')?'active':v.includes('乙')?'notice':'node';
+  return box(x,y,45,148-y,'',c,5)+textAt(x+22,y-15,v,fr.hi.includes(i)?'strong':'',13)+textAt(x+22,167,i+1,'faint',12)+(fr.hi.includes(i)?line(x+3,153,x+42,153,'hotwire',3):'');
+ }).join('');
+ return {c:controls(menu(s,'alg',sortNames),pick(s,'seq',['示例一','两位数','示例二'],'输入')),v:cells(input,input.map(t=>t.includes('甲')?'on':t.includes('乙')?'hot':''),'原顺序')+fig(330,183,pic,'关键字高度和排序位置',480)+stats(['当前顺序',now?'甲 → 乙':'乙 → 甲'],['算法稳定性',stable?'稳定':'不稳定']),max:log.length-1,t:sortNames[s.alg],d:fr.msg+(s.t===log.length-1&&!stable&&now?' 这次恰好保序，但其他输入可能颠倒。':''),caption:'下划线标记本步处理的位置。柱高表示数值，横轴从位置 1 开始。'};
+});
+labs.external=lab({runs:17,k:4},s=>{
+ let n=s.runs,counts=[n];
+ while(n>1){n=Math.ceil(n/s.k);counts.push(n)}
+ return {c:controls(range(s,'runs','初始段数',1,64),range(s,'k','归并路数',2,10)),v:`<div class="mergepieces">${counts.map((n,i)=>`<div><b>${i?'第 '+i+' 趟':'开始'}</b><div>${'<i></i>'.repeat(n)}</div><strong>${n} 段</strong></div>`).join('')}</div>`+stats(['归并趟数',counts.length-1],['最少缓冲区',s.k+' + 1'],['每轮候选上限',s.k]),t:counts.join(' → '),d:s.runs===1?'已有一段有序数据，无须再归并。图中缓冲区按配置的 k 路归并器标示。':`每趟把至多 ${s.k} 段合成一段。剩下不足一路组的部分也占一段。k 增大不一定立刻减少趟数。`};
+});
+labs.loser=lab({mode:0},s=>{
+ const runs=s.mode?[[3,8,9],[1,4,20],[5,11,16],[2,7,14]]:[[1,6,10],[3,8,13],[2,7,12],[5,9,15]],out=[];
+ const best=(i,j)=>runs[i][0]<=runs[j][0]?i:j;
+ for(let i=0;i<s.t;i++){
+  const j=best(best(0,1),best(2,3));out.push(runs[j].shift());
+ }
+ const a=best(0,1),b=best(2,3),win=best(a,b),lose=(x,y)=>best(x,y)===x?y:x,pt=[[43,215],[128,215],[213,215],[298,215],[86,145],[255,145],[170,82],[170,23]];
+ let pic=[4,4,5,5,6,6,7].map((p,i)=>line(...pt[i],...pt[p],(i===win||i===4+(win>>1)||i===6)?'hotwire':'wire',2.5)).join('');
+ pic+=runs.map(([v],i)=>box(pt[i][0]-36,198,72,35,`段${i+1} · ${v}`,win===i?'tint':'node',7,13)).join('');
+ pic+=[lose(0,1),lose(2,3),lose(a,b),win].map((k,i)=>box(pt[i+4][0]-42,pt[i+4][1]-16,84,32,(i===3?'冠军 ':'败者 ')+'段'+(k+1),i===3?'active':'notice',8,13)).join('');
+ return {c:controls(pick(s,'mode',['序列一','序列二'])),v:split(fig(341,244,pic,'四路败者树，内部存败者段号，冠军单列'),lines(runs.map((r,i)=>['段 '+(i+1),r.join('，')]),win))+cells(out.length?out:['等待输出'],[],'已输出'),t:`下一项是段 ${win+1} 的 ${runs[win][0]}。`,d:s.t?`刚输出了 ${out.at(-1)}，该段补入新值后只需沿所在半区和根进行两次比较。`:'从下往上看，每场较小者晋级，另一方的段号留下。深色路径标出当前冠军。',max:5,caption:'演示前 5 次输出。最上面单列冠军，内部方框保存的是段号。'};
+});
+
+const root=$('#root'),header=$('#header'),main=$('#main'),side=$('#sidebar'),rail=$('#rail'),dock=$('#dock'),panel=$('#panel');
+const paths=['page','atlas','test','review'];
+const navNames=['逐页学习','速查手册','练习','我的复习'];
+const navIcons=['book','layer','quiz','review'];
+let route='page',page=pages[S.last-1]||pages[0],openSub=page.sub,tab=0,quizSet=[],qi=0,session={},testFilter=-1,atlasFilter=-1,atlasKind=0,observer,dialogMode='',pageChoices={},returnFocus=null;
+const subPages=i=>pages.filter(p=>p.sub===i);
+const plink=(n,section='')=>`#p${pad(n)}${section?'/'+section:''}`;
+const link=(p,detail=true)=>`<a href="${plink(p.n)}" class="p-link"><span class="pnum" data-sub="${p.sub}">${pad(p.n)}</span><div><b>${esc(p.title)}</b>${detail?`<p>${esc(p.key)}</p>`:''}</div>${ico('next',16)}</a>`;
+const solved=q=>S.history[q.id]?.choice===q.ans;
+const wrong=()=>allQ.filter(q=>S.history[q.id]&&!solved(q));
+const countDone=(i=-1)=>S.done.filter(n=>i<0||pages[n-1]?.sub===i).length;
+const isDone=n=>S.done.includes(n);
+const markButton=()=>`<button type="button" class="btn ${isDone(page.n)?'secondary':'primary'}" data-act="done" aria-pressed="${isDone(page.n)}">${ico('check')}${isDone(page.n)?'已掌握':'标记已掌握'}</button>`;
+function headerView(){
+ const navs=paths.map((name,i)=>`<a href="${i?'#'+name:plink(S.last)}" ${route===name?'aria-current="page"':''}>${ico(navIcons[i])}${navNames[i]}</a>`);
+ header.innerHTML=`<div class="topbar">${ibtn('contents','展开课程目录','list','mobmenu')}<a class="brand" href="${plink(S.last)}" aria-label="408 图解笔记，继续学习"><span class="brandmark">${ico('cube',25)}</span><strong>408</strong><span>图解笔记</span></a><nav class="topnav" aria-label="主导航">${navs.join('')}</nav><div class="toptools"><button type="button" data-act="search" class="searchbtn" aria-label="搜索知识点">${ico('search',18)}<span>搜索知识点</span><kbd>/</kbd></button>${ibtn('settings','阅读设置与数据备份','tall')}</div></div>`;
+ dock.innerHTML=navs.join('');
+}
+function sidebarView(){
+ return `<div class="sbody"><div class="progresshead"><b>学习进度</b><span>${S.done.length} <em>/ ${pages.length}</em></span></div><div class="progress" role="progressbar" aria-label="掌握页数" aria-valuemin="0" aria-valuemax="${pages.length}" aria-valuenow="${S.done.length}"><i style="width:${S.done.length/pages.length*100}%"></i></div><div class="sidetitle">学科目录</div>${subs.map((name,i)=>{
+ const list=subPages(i),opened=openSub===i;
+ if(!list.length)return '';
+ return `<section class="subgroup" data-sub="${i}"><button type="button" data-act="group" data-i="${i}" class="subhead" aria-expanded="${opened}"><i>${ico(signs[i],18)}</i><b>${name}</b><small>${list.length}</small>${ico(opened?'up':'down',15)}</button>${opened?`<nav aria-label="${name}">${list.map(p=>`<a data-n="${p.n}" href="${plink(p.n)}" ${route==='page'&&p.n===page.n?'aria-current="page"':''}><span>${pad(p.n)}</span><span>${esc(p.title)}</span>${isDone(p.n)?ico('check',15):S.book.includes(p.n)?ico('star',13,true):''}</a>`).join('')}</nav>`:''}</section>`;
+ }).join('')}<div class="sidefoot">${btn('about','使用说明','info','plainbtn')}<small>考前那一页 · 互动版</small></div></div>`;
+}
+function sideView(scroll=false){
+ const st=side.scrollTop;side.innerHTML=sidebarView();side.scrollTop=st;
+ if(scroll){const item=$('[aria-current=page]',side);if(item){const a=item.getBoundingClientRect(),b=side.getBoundingClientRect();if(a.bottom>b.bottom-30||a.top<b.top+5)side.scrollTop+=a.top-b.top-b.height*.35}}
+}
+function toc(){
+ let h=0;
+ return page.blocks.filter(b=>b[0]==='l'||b[0]==='#').map(b=>b[0]==='l'?['lab-'+b[1],b[2],true]:['s'+(++h),b[1],false]).concat([['questions','本页自测',false]]);
+}
+function railView(){
+ observer?.disconnect();
+ if(route!=='page'){rail.innerHTML='';return}
+ rail.innerHTML=`<div class="toc"><h3>本页导览</h3>${toc().map(([id,title,inter])=>`<a href="${plink(page.n,id)}" data-to="${id}">${inter?ico('lab',15):'<i></i>'}<span>${esc(title)}</span></a>`).join('')}</div><div class="railtools">${markButton()}${btn('note',S.notes[page.n]?'编辑笔记':'写笔记','edit','btn secondary')}${btn('print','打印本页','print','plainbtn')}</div><div class="related"><h3>关联知识</h3>${page.links.map(n=>pages[n-1]?`<a href="${plink(n)}"><small>${pad(n)}</small>${esc(pages[n-1].title)}</a>`:'').join('')}</div>`;
+ if('IntersectionObserver'in window){
+ const items=$$('[data-to]',rail),targets=items.map(x=>document.getElementById(x.dataset.to)).filter(Boolean);
+ function active(){let curr=targets.filter(x=>x.getBoundingClientRect().top<=window.innerHeight*.36).pop()||targets[0];for(const x of items)x.classList.toggle('here',x.dataset.to===curr?.id)}
+ observer=new IntersectionObserver(active,{rootMargin:'-10% 0px -64% 0px'});targets.forEach(x=>observer.observe(x));active();
+ }
+}
+function blockHTML(b,order){
+ const [t,v]=b;
+ if(t==='#')return `<h2 class="sec" id="s${++order.h}"><span>${pad(order.h)}</span>${fmt(v)}</h2>`;
+ if(t==='l')return labBox(v,b[2],b[3],++order.l);
+ if(t==='t')return table(v,'',page.title+'对照表');
+ if(t==='*'||t==='!')return `<aside class="tip ${t==='!'?'care':'example'}"><div>${ico(t==='!'?'warn':'bulb',17)}<b>${t==='!'?'辨清条件':'举个例子'}</b></div><p>${fmt(v)}</p></aside>`;
+ if(t==='>')return `<div class="equation">${fmt(v)}</div>`;
+ return `<p>${fmt(v)}</p>`;
+}
+function qhtml(q,i,selected,study=true){
+ const answered=selected!==undefined,right=selected===q.ans;
+ return `<section class="question" data-q="${q.id}"><div class="qhead"><span>${pad(i+1)}</span><h3>${fmt(q.q)}</h3></div><div class="options">${q.opts.map((o,j)=>`<button type="button" data-act="answer" data-j="${j}" ${answered?'disabled':''} class="${answered?(j===q.ans?'correct':j===selected?'incorrect':''):''}"><span>${'ABC'[j]}</span><div>${fmt(o)}</div>${answered&&(j===q.ans||j===selected)?ico(j===q.ans?'check':'close'):''}</button>`).join('')}</div>${answered?`<div role="status" class="feedback ${right?'':'miss'}"><b>${right?'答对了':`正确选项是 ${'ABC'[q.ans]}`}</b>　${fmt(q.why)}${study?btn('retry','再答一次','reset','plainbtn'):`<a href="${plink(q.p)}">复习第 ${pad(q.p)} 页 ${ico('right',14)}</a>`}</div>`:''}</section>`;
+}
+function sectionTitle(kicker,title,d){return `<div class="sectiontitle"><div class="eyebrow">${esc(kicker)}</div><h1>${esc(title)}</h1><p>${esc(d)}</p></div>`}
+function pageView(){
+ const p=page,n=p.n,order={h:0,l:0};
+ const prev=pages[n-2],next=pages[n];
+ main.innerHTML=`<article class="article"><header class="pagehero"><div class="eyeline"><div class="eyebrow">${ico(signs[p.sub],17)}${subs[p.sub]} <i></i> 原稿 P${pad(n)}</div><div class="heroactions">${ibtn('note','本页笔记','edit',S.notes[n]?'has':'')}${ibtn('bookmark',S.book.includes(n)?'取消收藏':'收藏本页','star',S.book.includes(n)?'has':'',`aria-pressed="${S.book.includes(n)}"`)}${ibtn('copy','复制本页链接','copy','copylink')}${ibtn('toc','本页导览','list','smalltoc')}</div></div><h1>${esc(p.title)}</h1><p class="lead">${fmt(p.lead)}</p><div class="prior"><b>先认识</b><span>${fmt(p.pre)}</span></div></header><div class="content">${p.blocks.map(b=>blockHTML(b,order)).join('')}</div><div class="recap"><div>${ico('hit',20)}记住这句</div><p>${fmt(p.key)}</p></div><section id="questions"><div class="qtitle"><h2>${ico('quiz',23)}本页自测</h2><span>${p.questions.length} 题 · 单选</span></div>${p.questions.map((q,i)=>qhtml(q,i,pageChoices[q.id])).join('')}</section><div id="endtools">${markButton()}${btn('note','本页笔记','edit','btn secondary')}</div><div class="endref">对应《考前那一页》原稿第 ${p.n} 页<br>原稿标注的 27 王道${subs[p.sub]}教材页码为 ${p.refs.join('、')} 页</div><nav class="pager" aria-label="前后页">${prev?`<a href="${plink(n-1)}">${ico('left')}<span><small>上一页 · ${pad(prev.n)}</small>${esc(prev.title)}</span></a>`:'<span></span>'}${next?`<a href="${plink(n+1)}"><span><small>下一页 · ${pad(next.n)}</small>${esc(next.title)}</span>${ico('right')}</a>`:`<a href="#review">回到我的复习 ${ico('right')}</a>`}</nav><div class="inline-related"><h3>关联知识</h3>${p.links.map(n=>pages[n-1]?link(pages[n-1],false):'').join('')}</div></article>`;
+ $$('.lab',main).forEach(mountLab);
+}
+const filterBar=(act,value,items,offset=0)=>`<div class="filters">${items.map((t,i)=>`<button type="button" data-act="${act}" data-i="${i+offset}" aria-pressed="${i+offset===value}">${esc(t)}</button>`).join('')}</div>`;
+function atlasView(){
+ const list=pages.filter(p=>atlasFilter<0||p.sub===atlasFilter);
+ main.innerHTML=`<article class="wide">${sectionTitle('按需回看','速查手册','只看一句话，或直接跳到某个公式、对照表和实验。')}${filterBar('atlas-kind',atlasKind,['逐页要点','公式','对照表','互动实验'])}${filterBar('atlas-sub',atlasFilter,['全部学科',...subs],-1)}<div class="atlas-list">${list.map(p=>{
+ if(!atlasKind)return link(p);
+ let bs=p.blocks.filter(b=>b[0]===[null,'>','t','l'][atlasKind]);
+ if(!bs.length)return '';
+ return `<section data-sub="${p.sub}" class="atlas-item"><a class="atlas-title" href="${plink(p.n)}"><span class="pnum">${pad(p.n)}</span>${esc(p.title)}${ico('right',16)}</a>${bs.map(b=>atlasKind===3?`<a href="${plink(p.n,'lab-'+b[1])}" class="explore">${ico('lab')}<span>${esc(b[2])}</span>${ico('next',15)}</a>`:atlasKind===1?`<div class="equation">${fmt(b[1])}</div>`:`<details class="quicktable"><summary>${b[1][0].map(esc).join(' · ')}</summary>${table(b[1],'',p.title)}</details>`).join('')}</section>`;
+ }).join('')}</div></article>`;
+}
+function testLanding(){
+ const pool=allQ.filter(q=>testFilter<0||pages[q.p-1].sub===testFilter);
+ const misses=pool.filter(q=>S.history[q.id]&&!solved(q));
+ main.innerHTML=`<article class="wide">${sectionTitle('随时练习','做一组自测','每道题都有解析。答错的题自动进入错题集，答对后移出。')}${filterBar('test-sub',testFilter,['全部学科',...subs],-1)}<section class="practice-panel"><div>${ico('quiz',36)}<h2>${testFilter===-1?'四科混合':subs[testFilter]}</h2><p>共 ${pool.length} 道题 · 已答对 ${pool.filter(solved).length} 道</p></div><div class="row">${btn('run','随机 10 题','play','btn primary')}${btn('unseen','只做未答题','grid','btn secondary',pool.every(q=>S.history[q.id])?'disabled':'')}${btn('errors',`重练错题 (${misses.length})`,'reset','btn secondary',misses.length?'':'disabled')}</div></section><h2 class="list-heading">按页练习</h2>${pages.filter(p=>testFilter<0||p.sub===testFilter).map(p=>`<a href="${plink(p.n,'questions')}" class="p-link"><span class="pnum" data-sub="${p.sub}">${pad(p.n)}</span><div><b>${esc(p.title)}</b></div><small>${p.questions.filter(solved).length} / ${p.questions.length}</small>${ico('next',16)}</a>`).join('')}</article>`;
+}
+function runTest(act){
+ let pool=allQ.filter(q=>(testFilter<0||pages[q.p-1].sub===testFilter)&&(act==='unseen'?!S.history[q.id]:act==='errors'?S.history[q.id]&&!solved(q):true));
+ if(act==='retry-set')pool=quizSet.filter(q=>session[q.id]!==q.ans);
+ for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+ quizSet=act==='run'?pool.slice(0,10):pool;qi=0;session={};testView();window.scrollTo(0,0);
+}
+function testView(){
+ if(!quizSet.length)return testLanding();
+ const q=quizSet[qi],length=quizSet.length,finished=!q;
+ const ok=quizSet.filter(q=>session[q.id]===q.ans).length;
+ main.innerHTML=`<article class="wide testing">${btn('quit','返回练习','left','plainbtn')}${finished?`${sectionTitle('本轮完成',`${ok} / ${length} 题正确`,ok===length?'本轮全部答对了。':'可以重做本轮错题，或回到对应学习页再推一遍。')}<div class="row">${ok<length?btn('retry-set','再做本轮错题','reset','btn primary'):''}${btn('quit','选择下一组','grid','btn secondary')}</div>${quizSet.filter(q=>session[q.id]!==q.ans).map((q,i)=>qhtml(q,i,session[q.id],false)).join('')}`:`<div class="eyeline"><span class="eyebrow">${subs[pages[q.p-1].sub]} · P${pad(q.p)}</span><b>第 ${qi+1} / ${length} 题</b></div><div class="progress"><i style="width:${(qi+Number(session[q.id]!==undefined))*100/length}%"></i></div>${qhtml(q,qi,session[q.id],false)}<div class="row">${btn('next-q',qi===length-1?'查看结果':'下一题','right','btn primary',session[q.id]===undefined?'disabled':'')}</div>`}</article>`;
+}
+function reviewView(){
+ const weak=wrong();
+ const groups=[S.book,pages.filter(p=>S.notes[p.n]).map(p=>p.n),weak,S.done];
+ const names=['收藏','笔记','错题','已掌握'];
+ main.innerHTML=`<article class="wide">${sectionTitle('本机学习记录','我的复习',hasStore?'记录保存在当前浏览器。换设备或清理浏览器前，可以先导出备份。':'此浏览器无法保存数据，请在关闭前导出。')}<div class="row">${btn('export','导出记录','download','btn secondary')}${btn('import','导入记录','upload','btn secondary')}</div><div class="reviewgrid">${subs.map((t,i)=>`<a href="${plink(begins[i])}" data-sub="${i}"><div>${ico(signs[i])}${t}</div><b>${countDone(i)} <small>/ ${subPages(i).length} 页</small></b><div class="progress"><i style="width:${100*countDone(i)/Math.max(subPages(i).length,1)}%"></i></div></a>`).join('')}</div>${filterBar('review-tab',tab,names.map((x,i)=>x+' '+groups[i].length))}${groups[tab].length?(tab===2?`<div class="row">${btn('review-errors','开始重练','reset','btn primary')}</div>`:'')+groups[tab].map(it=>tab===2?`<a class="p-link" href="${plink(it.p,'q-'+it.id)}"><span class="pnum">${pad(it.p)}</span><div><b>${fmt(it.q)}</b><p>${esc(pages[it.p-1].title)}</p></div>${ico('next',16)}</a>`:tab===1?`<div class="savednote">${link(pages[it-1],false)}<p>${esc(S.notes[it])}</p>${btn('edit-note','编辑','edit','plainbtn',`data-i="${it}"`)}</div>`:link(pages[it-1],false)).join(''):`<div class="empty">${ico(['star','edit','quiz','check'][tab],32)}<b>${['还没有收藏','还没有笔记','当前没有错题','还没有标记掌握的页面'][tab]}</b><p>${['点击学习页标题旁的书签，把想复习的内容放在这里。','在学习页写下自己的推导或容易混淆的条件。','去做一组题，检验一下学到的内容。','读完一页并答完题后，可以手动标记掌握。'][tab]}</p><a class="btn primary" href="${tab===2?'#test':plink(S.last)}">${tab===2?'开始练习':'继续学习'}${ico('right')}</a></div>`}</article>`;
+}
+let stagedImport=null,notePage=1,searchIdx=0;
+const searchData=pages.map(p=>({p,head:p.title+' '+p.scope+' '+subs[p.sub]+' '+codes[p.sub],body:[p.lead,p.key,p.pre,...p.blocks.flat(4),...p.questions.map(q=>q.q)].join(' ')}));
+const normal=s=>s.toLowerCase().normalize('NFKC').replace(/[\s\-－·_]/g,'');
+function results(query){
+ const raw=query.trim(),terms=raw.split(/\s+/).filter(Boolean).map(normal);
+ const no=raw.match(/^(?:p|第)?0?([1-9]\d?)页?$/i);
+ const found=searchData.map(({p,head,body})=>{
+  const h=normal(head),b=normal(body);
+  if(no&&p.n===+no[1])return [p,100,p.key];
+  if(!terms.every(t=>h.includes(t)||b.includes(t)))return null;
+  let article=p.key;
+  const part=p.blocks.find(x=>normal(x.slice(1).flat(4).join(' ')).includes(terms[0]));
+  if(part&&terms.length&&!h.includes(terms[0])){
+   let txt=part.slice(1).flat(4).join(' ').replace(/\*\*/g,'');
+   const at=Math.max(0,txt.toLowerCase().indexOf(raw.toLowerCase())-14);
+   article=(at?'…':'')+txt.slice(at,at+85)+(at+85<txt.length?'…':'');
+  }
+  return [p,terms.reduce((v,t)=>v+(normal(p.title).includes(t)?8:h.includes(t)?4:1),0),article];
+ }).filter(Boolean).sort((a,b)=>b[1]-a[1]);
+ searchIdx=0;
+ $('#results').innerHTML=`<div class="resultcount">${raw?`找到 ${found.length} 页`:'直接输入关键词、缩写或页码'}</div>`+found.map(([p,r,d],i)=>`<a class="p-link ${i?'':'selected'}" href="${plink(p.n)}" data-result="${i}"><span class="pnum" data-sub="${p.sub}">${pad(p.n)}</span><div><b>${esc(p.title)}</b><p>${fmt(d)}</p></div>${ico('right',16)}</a>`).join('')+(found.length?'':'<div class="empty">没有匹配的学习页。试试更短的词，如「页框」或「TCP」。</div>');
+}
+function openPanel(mode,n=page.n){
+ if(!panel.open)returnFocus=document.activeElement;
+ dialogMode=mode;panel.className=mode;
+ let title='',content='',foot='';
+ if(mode==='search'){
+  title='搜索知识点';
+  content=`<div class="searchbox">${ico('search',20)}<input id="query" aria-label="关键词或页码" placeholder="输入「流水线」「TCP」或「P25」" type="search" autocomplete="off" maxlength="100"></div><div class="suggestions">${['哈夫曼','Cache','页面置换','TCP','P30'].map(s=>`<button data-act="suggest" data-text="${s}">${s}</button>`).join('')}</div><div id="results"></div>`;
+ }else if(mode==='contents'){
+  title='学习目录';content=sidebarView();
+ }else if(mode==='toc'){
+  title='本页导览';content=`<div class="contentsList">${toc().map(([id,name,inter])=>`<a href="${plink(page.n,id)}">${ico(inter?'lab':'book')}${esc(name)}</a>`).join('')}</div>`;
+ }else if(mode==='note'){
+  notePage=+n;title=`P${pad(n)} · ${pages[n-1].title}`;content=`<label class="notelabel">我的笔记<textarea id="notes" rows="9" maxlength="6000" placeholder="写下你的推导、例子或还没想清的地方…">${esc(S.notes[n]||'')}</textarea></label><p class="meta">保存在本机浏览器，清空内容再保存可移除笔记。</p>`;foot=btn('save-note','保存笔记','check','btn primary');
+ }else if(mode==='settings'){
+  title='阅读设置';content=`<div class="setrow"><span>外观</span>${filterBar('theme',['light','dark','auto'].indexOf(S.theme),['浅色','深色','跟随系统'])}</div><div class="setrow"><span>正文字号</span>${filterBar('size',S.size,['标准','大','特大'])}</div><div class="setrow"><span>演示速度</span>${filterBar('pace',[.5,1,2].indexOf(S.pace),['0.5×','1×','2×'])}</div><div class="setrow"><span>本地记录</span><div class="row">${btn('export','导出','download','btn secondary')}${btn('import','导入','upload','btn secondary')}</div></div><div class="setrow">${btn('about','使用说明','info','plainbtn')}${btn('print','打印当前内容','print','plainbtn')}</div><p class="meta">自动播放只会在你点按播放后启动。可暂停、拖动进度或用前后按钮逐步查看。</p>`;
+ }else if(mode==='confirm'){
+  title='导入学习记录';content=`<p>备份中有 ${stagedImport.done.length} 个掌握标记、${Object.keys(stagedImport.notes).length} 条笔记和 ${Object.keys(stagedImport.history).length} 条答题记录。</p><p>确认后将覆盖本浏览器中的当前记录和阅读设置。可以先导出当前记录。</p>`;foot=btn('export','先导出当前记录','download','btn secondary')+btn('apply-import','确认导入','check','btn primary');
+ }else{
+  title='关于这份图解笔记';
+  content=`<div class="abouttext"><h3>按原稿页码学习</h3><p>本网站依据王道小智老师的《考前那一页》整理，用新的讲解、示例与交互图重建 48 页知识。每页结尾列有原稿所引教材页码。这里是独立学习笔记，非官方出版物。</p><h3>第一次学习</h3><p>先读页首的基础知识，再动手修改一个条件。播放可以随时暂停和回退。完成自测后，自己决定是否标记掌握。</p><h3>快速复习</h3><p>「速查手册」可按学科看公式、表格和演示。按 / 或 Ctrl / ⌘ + K 搜索，按 Alt + 左右方向键前后翻页。手机点左上角展开目录。</p><h3>学习记录</h3><p>进度、收藏、笔记和练习结果保存在当前浏览器中，不会上传。换设备或迁移站点前，请在阅读设置中导出 JSON，再到另一端导入。</p><p>例题使用页内声明的单位和约定，考试时以题设为准。</p></div>`;
+ }
+ panel.innerHTML=`<div class="panelhead"><h2 id="panelTitle">${esc(title)}</h2>${ibtn('close','关闭','close')}</div><div class="panelbody">${content}</div>${foot?`<div class="panelfoot">${foot}</div>`:''}`;
+ if(!panel.open){panel.showModal();document.body.classList.add('modal')}
+ if(mode==='search'){results('');$('#query').focus()}
+ if(mode==='note')$('#notes').focus();
+ if(mode==='contents')$('[aria-current="page"]',panel)?.scrollIntoView({block:'nearest'});
+}
+function closePanel(){if(panel.open)panel.close();document.body.classList.remove('modal');dialogMode=''}
+panel.addEventListener('close',()=>{if(!panel.open){document.body.classList.remove('modal');dialogMode='';if(returnFocus?.isConnected)returnFocus.focus({preventScroll:true})}});
+panel.addEventListener('click',ev=>{if(ev.target===panel&&dialogMode!=='note'){const b=panel.getBoundingClientRect();if(ev.clientX<b.left||ev.clientX>b.right||ev.clientY<b.top||ev.clientY>b.bottom)closePanel()}});
+panel.addEventListener('input',ev=>{if(ev.target.id==='query'){results(ev.target.value);$('.panelbody',panel).scrollTop=0}});
+function backup(){
+ const blob=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=`408-学习记录-${new Date().toISOString().slice(0,10)}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function importBackup(){
+ const input=document.createElement('input');input.type='file';input.accept='.json,application/json';
+ input.onchange=async()=>{
+  try{const file=input.files[0];if(!file)return;if(file.size>2500000)throw Error('文件过大');stagedImport=clean(JSON.parse(await file.text()));openPanel('confirm')}
+  catch{if(panel.open)closePanel();toast('不是可用的学习备份，请使用本站导出的 JSON。')}
+ };input.click();
+}
+let pendingErrors=false;
+function gotoAnchor(id){
+ if(!id){window.scrollTo(0,0);return}
+ const target=id.startsWith('q-')?$$('.question',main).find(x=>x.dataset.q===id.slice(2)):document.getElementById(id);
+ if(target&&main.contains(target))target.scrollIntoView({block:'start'});else window.scrollTo(0,0);
+}
+function render(force=false){
+ const hash=location.hash.slice(1),[part,section]=hash.split('/'),match=part.match(/^p(\d{1,2})$/i);
+ if(part==='main'){main.focus();return}
+ const n=(match&&pages[+match[1]-1]?+match[1]:S.last),dest=paths.includes(part)?part:'page';
+ if(!force&&dest===route&&dest==='page'&&n===page.n&&$('.article',main)){gotoAnchor(section);return}
+ stopAll();closePanel();route=dest;page=pages[n-1]||pages[0];
+ if(dest==='page'){S.last=page.n;openSub=page.sub;save()}
+ if(dest!=='test'){quizSet=[];session={};qi=0}
+ document.title=(dest==='page'?`${pad(page.n)} · ${page.title}`:navNames[paths.indexOf(dest)])+' | 考前那一页 · 408 图解笔记';
+ root.dataset.sub=page.sub;root.dataset.route=route;
+ headerView();sideView(true);
+ if(route==='page')pageView();
+ else if(route==='atlas')atlasView();
+ else if(route==='review')reviewView();
+ else if(pendingErrors){testFilter=-1;pendingErrors=false;runTest('errors')}
+ else testView();
+ railView();main.focus({preventScroll:true});gotoAnchor(section);
+}
+function answer(b){
+ const box=b.closest('.question'),q=qmap[box.dataset.q],choice=+b.dataset.j,h=S.history[q.id];
+ if(!q||b.disabled)return;
+ S.history[q.id]={choice,tries:(h?.tries||0)+1,missed:!!h?.missed||choice!==q.ans,ts:Date.now()};save();
+ if(route==='page'){
+  pageChoices[q.id]=choice;box.outerHTML=qhtml(q,page.questions.indexOf(q),choice);
+ }else{session[q.id]=choice;testView()}
+ const feedback=$(`[data-q="${q.id}"] .feedback`,main);
+ if(feedback){feedback.tabIndex=-1;feedback.focus({preventScroll:true});if(feedback.getBoundingClientRect().bottom>innerHeight-70)feedback.scrollIntoView({block:'nearest'})}
+}
+document.addEventListener('click',async ev=>{
+ const a=ev.target.closest('a[href^="#"]');
+ if(a&&!ev.ctrlKey&&!ev.metaKey&&!ev.shiftKey){
+  if(panel.open)closePanel();
+  if(a.hash===location.hash){ev.preventDefault();render()}
+ }
+ const b=ev.target.closest('[data-act]');
+ if(!b)return;
+ const act=b.dataset.act,i=+b.dataset.i;
+ if(['contents','toc','search','settings','note','about'].includes(act))return openPanel(act);
+ if(act==='close')return closePanel();
+ if(act==='suggest'){$('#query').value=b.dataset.text;results(b.dataset.text);$('#query').focus();return}
+ if(act==='group'){
+  openSub=openSub===i?-1:i;sideView();
+  if(panel.open){const pb=$('.panelbody',panel);const old=pb.scrollTop;pb.innerHTML=sidebarView();pb.scrollTop=old}
+  $(`[data-act="group"][data-i="${i}"]`,panel.open?panel:side)?.focus({preventScroll:true});return;
+ }
+ if(act==='done'||act==='bookmark'){
+  const k=act==='done'?'done':'book',n=page.n,had=S[k].includes(n);
+  S[k]=had?S[k].filter(x=>x!==n):[...S[k],n];save();
+  sideView();
+  if(k==='done'){$$('[data-act="done"]').forEach(x=>x.outerHTML=markButton());toast(had?'已取消掌握标记':'已标记掌握，进度已更新')}
+  else{b.setAttribute('aria-pressed',String(!had));b.title=had?'收藏本页':'取消收藏';b.setAttribute('aria-label',b.title);b.classList.toggle('has',!had);toast(had?'已取消收藏':'已加入我的收藏')}
+  return;
+ }
+ if(act==='save-note'){
+  const note=$('#notes').value.trim();
+  if(note)S.notes[notePage]=note;else delete S.notes[notePage];save();closePanel();
+  if(route==='review')reviewView();else{railView();$('.heroactions [data-act="note"]')?.classList.toggle('has',!!note)}
+  toast(hasStore?'笔记已更新':'请导出备份以保留笔记');return;
+ }
+ if(act==='edit-note')return openPanel('note',i);
+ if(act==='copy'){
+  const url=location.href.split('#')[0]+plink(page.n);
+  try{await navigator.clipboard.writeText(url);toast('已复制本页链接')}catch{window.prompt('复制本页链接',url)}
+  return;
+ }
+ if(act==='print'){closePanel();stopAll();window.print();return}
+ if(act==='export')return backup();
+ if(act==='import')return importBackup();
+ if(act==='apply-import'&&stagedImport){S=stagedImport;stagedImport=null;pageChoices={};session={};quizSet=[];save();appearance();closePanel();render(true);toast('已载入备份');return}
+ if(['theme','pace','size'].includes(act)){
+  S[act]=act==='theme'?['light','dark','auto'][i]:act==='size'?i:[.5,1,2][i];save();appearance();if(act==='pace')stopAll();openPanel('settings');$(`[data-act="${act}"][data-i="${i}"]`,panel)?.focus();return;
+ }
+ if(act==='answer')return answer(b);
+ if(act==='retry'){
+  const box=b.closest('.question'),q=qmap[box.dataset.q];delete pageChoices[q.id];box.outerHTML=qhtml(q,page.questions.indexOf(q));$(`[data-q="${q.id}"] .options button`,main).focus({preventScroll:true});return;
+ }
+ if(act==='review-tab'){tab=i;reviewView();return}
+ if(act==='review-errors'){pendingErrors=true;location.hash='test';return}
+ if(act==='atlas-kind'||act==='atlas-sub'){if(act==='atlas-kind')atlasKind=i;else atlasFilter=i;atlasView();return}
+ if(act==='test-sub'){testFilter=i;testLanding();return}
+ if(['run','errors','unseen','retry-set'].includes(act))return runTest(act);
+ if(act==='next-q'){qi++;testView();window.scrollTo(0,0);main.focus({preventScroll:true});return}
+ if(act==='quit'){quizSet=[];session={};testLanding();window.scrollTo(0,0);return}
+});
+document.addEventListener('keydown',e=>{
+ if(e.isComposing)return;
+ if(panel.open){
+  if(dialogMode==='search'&&e.target.id==='query'&&['ArrowDown','ArrowUp','Enter'].includes(e.key)){
+   const results=$$('[data-result]',panel);if(!results.length)return;e.preventDefault();
+   if(e.key==='Enter'){results[searchIdx].click();return}
+   results[searchIdx].classList.remove('selected');searchIdx=(searchIdx+(e.key==='ArrowDown'?1:-1)+results.length)%results.length;const item=results[searchIdx];item.classList.add('selected');item.scrollIntoView({block:'nearest'});
+  }
+  return;
+ }
+ if(e.target.matches('input,textarea,select,[contenteditable]'))return;
+ if(e.key==='/'||(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPanel('search')}
+ if(route==='page'&&e.altKey&&['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();const i=page.n+(e.key==='ArrowRight'?1:-1);if(pages[i-1])location.hash=plink(i)}
+});
+window.addEventListener('hashchange',()=>render());
+window.addEventListener('pagehide',stopAll);
+matchMedia('(prefers-color-scheme:dark)').addEventListener?.('change',appearance);
+history.scrollRestoration='manual';
+appearance();root.hidden=false;render(true);
+if(!hasStore)toast('当前浏览器未启用本地存储，请及时导出学习记录。');
+
+})();
+</script>
+</body>
+</html>
